@@ -38,7 +38,7 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-
 nav .links a{color:var(--muted);text-decoration:none;margin-left:26px;font-size:.93rem;font-weight:500}
 nav .links a:hover{color:var(--ink)}
 .hero{position:relative;padding:96px 0 72px;overflow:hidden}
-#net{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
 .hero img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 8px 24px rgba(20,24,36,.12);margin-bottom:26px}
 .status{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:500;color:var(--muted);margin-bottom:22px}
 .status i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
@@ -109,6 +109,17 @@ footer a:hover{color:var(--ink)}
 #top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem;opacity:0;pointer-events:none;transition:.3s;z-index:60;box-shadow:0 8px 20px rgba(20,24,36,.1)}
 #top.show{opacity:1;pointer-events:auto}
 @media(max-width:720px){.proj-head{grid-template-columns:1fr}.visual{min-height:170px;order:-1}nav .links a{margin-left:15px;font-size:.88rem}.row{flex-direction:column;gap:4px}.stats{gap:28px}}
+.hero .wrap>*{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .wrap>*:nth-child(1){animation-delay:.05s}.hero .wrap>*:nth-child(2){animation-delay:.15s}
+.hero .wrap>*:nth-child(3){animation-delay:.25s}.hero .wrap>*:nth-child(4){animation-delay:.35s}
+.hero .wrap>*:nth-child(5){animation-delay:.5s}.hero .wrap>*:nth-child(6){animation-delay:.65s}
+.hero .wrap>*:nth-child(7){animation-delay:.8s}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;background:#fff}
+.marquee-track{display:flex;gap:48px;width:max-content;animation:scroll 26s linear infinite;font-family:'Fraunces',serif;font-size:1.25rem;color:var(--muted);white-space:nowrap}
+.marquee-track b{color:var(--accent);font-weight:600}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.proj{transition:transform .3s,box-shadow .3s,border-color .3s}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -138,6 +149,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </div></header>
 
+<div class="marquee"><div class="marquee-track" id="mq"></div></div>
 <section id="about" class="about"><div class="wrap reveal">
   <div class="sec-head"><span class="no">01</span><h2>About</h2></div>
   <p class="sub">The short version.</p>
@@ -289,15 +301,33 @@ topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 // hero network canvas
 const cv=document.getElementById('net'),ctx=cv.getContext('2d');let W,H,pts=[];
 function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
-  pts=Array.from({length:Math.min(70,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));}
+  pts=Array.from({length:Math.min(70,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.7,vy:(Math.random()-.5)*.7}));}
 size();addEventListener('resize',size);
 (function draw(){ctx.clearRect(0,0,W,H);
   for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
   for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
-    if(d<130){ctx.strokeStyle=`rgba(13,120,115,${(1-d/130)*.35})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
-  ctx.fillStyle='rgba(13,120,115,.6)';
-  for(const p of pts){ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fill();}
+    if(d<150){ctx.strokeStyle=`rgba(13,120,115,${(1-d/150)*.55})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
+  ctx.fillStyle='rgba(13,120,115,.85)';
+  for(const p of pts){ctx.beginPath();ctx.arc(p.x,p.y,2.6,0,7);ctx.fill();}
   requestAnimationFrame(draw);})();
+// marquee
+const words=['Agentic AI','LangGraph','RAG','FastAPI','Python','React','LLMs','GenAI','Supabase','TypeScript'];
+const seq=words.map(w=>`<span>${w} <b>✦</b></span>`).join('');
+document.getElementById('mq').innerHTML=seq+seq;
+// animated counters
+document.querySelectorAll('.stats b').forEach(el=>{
+  const raw=el.textContent,num=parseFloat(raw),suf=raw.replace(/[0-9.]/g,'');
+  if(isNaN(num))return;let start=null;
+  function step(t){if(!start)start=t;const p=Math.min((t-start)/1600,1);
+    el.textContent=(num*(1-Math.pow(1-p,3))).toFixed(raw.includes('.')?1:0)+suf;
+    if(p<1)requestAnimationFrame(step);}
+  setTimeout(()=>requestAnimationFrame(step),700);});
+// card tilt
+document.querySelectorAll('.proj').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(900px) rotateY(${x*3}deg) rotateX(${-y*3}deg)`;});
+  c.addEventListener('pointerleave',()=>c.style.transform='');});
 </script>
 </body>
 </html>
