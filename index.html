@@ -165,12 +165,6 @@ html{scroll-behavior:smooth}
   font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;opacity:0;will-change:transform,opacity}
 html.tc-hide,html.tc-hide *{cursor:none !important}
 
-/* ---------- neon glyphs (React Bits NeonGlyphs, vanilla) — About background only ---------- */
-#notes{overflow:hidden}
-#neonGlyphs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-#notes .wrap{position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){#neonGlyphs{display:none}}
-
 /* ---------- light tunnel (React Bits LightTunnel, vanilla) — introduction only ---------- */
 #lightTunnel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 @media (prefers-reduced-motion:reduce){#lightTunnel{display:none}}
@@ -604,7 +598,7 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
   </div>
 </div></section>
 
-<section id="notes"><canvas id="neonGlyphs" aria-hidden="true"></canvas><div class="wrap">
+<section id="notes"><div class="wrap">
   <div class="sec-head reveal">
     <div class="sec-num">04</div>
     <div><p class="kicker">Field notes</p><h2>Notes from <em>the lab</em></h2></div>
@@ -1201,95 +1195,6 @@ window.addEventListener("scroll",function(){ if(inside){target=findTarget(px,py)
 function leave(){inside=false;pressed=false;target=null;document.documentElement.classList.remove("tc-hide");wake();}
 document.documentElement.addEventListener("pointerleave",leave);
 window.addEventListener("blur",leave);
-})();
-</script>
-<script>
-/* NeonGlyphs (React Bits) adapted to vanilla JS — About (#notes) background only.
-   colors #000000/#7eafff/#94a3b8, cellSize 16, depth 15, tilt 25, perspective 57,
-   density 0.12, speed 0.15, trails 0.46, glow 0.45, scramble 0.5, fade 0.75,
-   aberration 0.5, mouseInteraction, burstOnClick, characters "01", light ink. */
-(function(){
-"use strict";
-if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-var section=document.getElementById("notes"), canvas=document.getElementById("neonGlyphs");
-if(!section||!canvas||!canvas.getContext) return;
-var ctx=canvas.getContext("2d"); if(!ctx) return;
-var COLORS=["#000000","#7eafff","#94a3b8"], CELL=16, DENSITY=0.12;
-var W=0,H=0,DPR=1,glyphs=[],raf=0,visible=false,last=0,time=0;
-var mouse={x:-9999,y:-9999}, bursts=[];
-function seed(){
-  glyphs=[];
-  var cols=Math.ceil(W/CELL), rows=Math.ceil(H/CELL);
-  for(var r=0;r<rows;r++) for(var c=0;c<cols;c++){
-    if(Math.random()>DENSITY) continue;
-    glyphs.push({c:c,r:r,depth:Math.random()*15,ch:Math.random()<0.5?"0":"1",
-      color:COLORS[(c+r)%COLORS.length],phase:Math.random()*Math.PI*2,
-      cycle:Math.random(),rate:0.05+Math.random()*0.08});
-  }
-}
-function resize(){
-  DPR=Math.min(window.devicePixelRatio||1,2);
-  W=section.clientWidth; H=section.clientHeight;
-  canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
-  ctx.setTransform(DPR,0,0,DPR,0,0); seed();
-}
-function frame(now){
-  raf=0; if(!visible||document.hidden) return;
-  var dt=last?Math.min(0.05,(now-last)/1000):1/60; last=now; time+=dt;
-  /* trails 0.46: fade previous frame */
-  ctx.globalCompositeOperation="destination-out";
-  ctx.fillStyle="rgba(0,0,0,0.54)"; ctx.fillRect(0,0,W,H);
-  ctx.globalCompositeOperation="source-over";
-  ctx.textAlign="center"; ctx.textBaseline="middle";
-  bursts=bursts.filter(function(b){return time-b.t<1.6;});
-  for(var i=0;i<glyphs.length;i++){
-    var g=glyphs[i];
-    g.cycle+=dt*g.rate*(0.5+0.15*4);
-    if(g.cycle>1){g.cycle=0;g.c=Math.floor(Math.random()*(W/CELL));g.r=Math.floor(Math.random()*(H/CELL));}
-    if(Math.random()<dt*0.5*6) g.ch=g.ch==="0"?"1":"0"; /* scramble 0.5 */
-    var drift=(time*0.15*10*(0.4+g.depth/15))%(CELL*2);
-    var x=(g.c+0.5)*CELL, y=(g.r+0.5)*CELL-drift+CELL;
-    /* tilt 25 / perspective 57: top farther (smaller, pulled to centre) */
-    var v=y/Math.max(H,1), persp=0.62+0.55*v;
-    x=W/2+(x-W/2)*persp;
-    var size=CELL*0.82*persp*(0.75+g.depth/15*0.5);
-    var life=Math.sin(Math.min(1,g.cycle)*Math.PI);
-    var edge=Math.min(x/W,1-x/W,y/H,1-y/H)*4; edge=Math.max(0,Math.min(1,edge));
-    var alpha=(0.10+0.30*(g.depth/15))*life*Math.pow(edge,0.75);
-    var md=Math.hypot(x-mouse.x,y-mouse.y);
-    if(md<130) alpha+= (1-md/130)*0.45; /* mouse wake */
-    for(var b=0;b<bursts.length;b++){
-      var age=time-bursts[b].t, ring=Math.abs(Math.hypot(x-bursts[b].x,y-bursts[b].y)-age*260);
-      if(ring<42) alpha+=(1-ring/42)*(1-age/1.6)*0.6;
-    }
-    if(alpha<=0.01) continue;
-    ctx.font="600 "+size.toFixed(1)+"px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
-    ctx.shadowBlur=g.color==="#7eafff"?10*0.45:0; ctx.shadowColor=g.color;
-    /* aberration 0.5: faint blue offset near edges */
-    if(edge<0.6){ctx.globalAlpha=alpha*0.35;ctx.fillStyle="#7eafff";ctx.fillText(g.ch,x+2*(1-edge),y);}
-    ctx.globalAlpha=Math.min(0.85,alpha); ctx.fillStyle=g.color;
-    ctx.fillText(g.ch,x,y);
-  }
-  ctx.globalAlpha=1; ctx.shadowBlur=0;
-  raf=requestAnimationFrame(frame);
-}
-function start(){ if(visible&&!raf&&!document.hidden){last=0;raf=requestAnimationFrame(frame);} }
-new IntersectionObserver(function(en){
-  visible=en[0].isIntersecting;
-  if(visible) start(); else if(raf){cancelAnimationFrame(raf);raf=0;}
-},{threshold:0.05}).observe(section);
-section.addEventListener("pointermove",function(e){
-  var r=section.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; start();
-},{passive:true});
-section.addEventListener("pointerleave",function(){mouse.x=-9999;mouse.y=-9999;});
-section.addEventListener("pointerdown",function(e){
-  if(e.target.closest&&e.target.closest("a,button")) return;
-  var r=section.getBoundingClientRect();
-  bursts.push({x:e.clientX-r.left,y:e.clientY-r.top,t:time}); start();
-},{passive:true});
-var rt=0; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(resize,150);});
-document.addEventListener("visibilitychange",start);
-resize();
 })();
 </script>
 <script>
