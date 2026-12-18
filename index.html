@@ -431,7 +431,9 @@ section{padding:140px 0 40px;position:relative}
 .foot-links a:nth-child(1){animation-delay:.05s}.foot-links a:nth-child(2){animation-delay:.15s}.foot-links a:nth-child(3){animation-delay:.25s}.foot-links a:nth-child(4){animation-delay:.35s}.foot-links a:nth-child(5){animation-delay:.45s}
 @keyframes footIn{to{opacity:1;transform:translateY(0)}}
 .foot-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--teal);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.22,1,.36,1)}
-.foot-links a:hover{transform:translateY(-3px)}
+.foot-links a{transition:transform .35s cubic-bezier(.34,1.56,.64,1),color .25s}
+.foot-links a:hover{transform:translateY(-4px) scale(1.28);color:var(--teal);z-index:2}
+.foot-links a:active{transform:scale(1.15)}
 .foot-links a:hover::after{transform:scaleX(1);transform-origin:left}
 @media (prefers-reduced-motion:reduce){.foot-links a{opacity:1;transform:none;animation:none}}
 .foot-links a:hover{color:var(--teal)}
