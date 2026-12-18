@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600&family=Archivo:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#FFFFFF; --surface:#FFFFFF; --stone:#E9E9E9; --ink:#0A0A0A; --muted:#555555;
@@ -317,6 +317,13 @@ body.loading{overflow:hidden}
 #sqCursor.down{width:7px;height:7px}
 @media(pointer:fine){body,a,button,.tools span,.ex-shot{cursor:none}}
 @media(pointer:coarse){#sqCursor{display:none}}
+
+/* ---------- thin grotesque headings, like reference ---------- */
+.hero-name{font-family:'Archivo','Inter',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(3.4rem,8.5vw,7.5rem);line-height:1.04}
+.sec-head h2,.ex-info h3,.log h3{font-family:'Archivo','Inter',sans-serif;font-weight:400;letter-spacing:-.015em}
+.sec-head h2 em,.ex-info h3 em,.log h3 em{font-style:normal;font-weight:300}
+#loader .lname{font-family:'Archivo','Inter',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.01em}
+body{font-family:'Inter',sans-serif;font-weight:400}
 </style>
 </head>
 <body class="loading">
@@ -355,7 +362,7 @@ body.loading{overflow:hidden}
 
   <div class="hero-grid">
     <div>
-      <p class="hero-name">Ayan Ansari</p>
+      <p class="hero-name">Ayan<br>Ansari</p>
       <h1 class="claim"><span id="typed"></span><span class="caret" id="caret"></span></h1>
       <div class="verdict-row">
         <div class="stamp" id="stamp" role="button" tabindex="0" title="Tap me" aria-label="That is the idea. Tap to replay.">✓ that's the idea</div>
