@@ -14,8 +14,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FAF9F6; --surface:#FFFFFF; --stone:#F1EFE9; --ink:#10141C; --muted:#5B6472;
-  --teal:#0E7C78; --teal-soft:rgba(14,124,120,.10); --line:#E4E1D8; --amber:#B97A12;
+  --paper:#10141C; --surface:#1A2240; --stone:#232E52; --ink:#FFFFFF; --muted:#9FB0C9;
+  --teal:#5ECDC8; --teal-soft:rgba(94,205,200,.12); --line:#3A4F6E; --amber:#E0A83E;
   --serif:'Fraunces',serif; --sans:'Plus Jakarta Sans',sans-serif; --mono:'JetBrains Mono',monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -23,11 +23,11 @@ html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
   background-size:56px 56px;background-position:center top}
-body::before{content:"";position:fixed;inset:0;background:rgba(250,249,246,.88);pointer-events:none;z-index:0}
+body::before{content:"";position:fixed;inset:0;background:rgba(16,20,28,.90);pointer-events:none;z-index:0}
 ::selection{background:var(--teal-soft)}
 a{color:inherit}
 :focus-visible{outline:2px dashed var(--teal);outline-offset:3px}
-::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#C9C4B8;border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--teal)}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#3A4F6E;border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--teal)}
 
 /* ---------- crosshair cursor ---------- */
 #reticle{position:fixed;top:0;left:0;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;z-index:200;display:none}
@@ -41,7 +41,7 @@ a{color:inherit}
 
 /* ---------- left rail ---------- */
 #rail{position:fixed;left:0;top:0;bottom:0;width:78px;z-index:100;border-right:1px solid var(--line);
-  background:rgba(250,249,246,.92);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;padding:18px 0}
+  background:rgba(16,20,28,.94);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;padding:18px 0}
 #rail .mark{font-family:var(--serif);font-weight:900;font-size:22px;line-height:1;text-decoration:none}
 #rail .mark em{color:var(--teal);font-style:normal}
 #rail nav{margin-top:44px;display:flex;flex-direction:column;gap:30px}
@@ -76,7 +76,7 @@ h1.claim .caret{display:inline-block;width:.09em;height:.92em;background:var(--t
 .verdict-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px;min-height:74px}
 .stamp{font-family:var(--mono);font-weight:800;letter-spacing:.22em;color:var(--teal);border:3px double var(--teal);
   padding:12px 20px 10px;font-size:19px;transform:rotate(-6deg) scale(2.4);opacity:0;border-radius:4px;
-  text-transform:uppercase;background:rgba(14,124,120,.05)}
+  text-transform:uppercase;background:rgba(94,205,200,.08)}
 .stamp.slam{animation:slam .45s cubic-bezier(.2,2.2,.4,1) forwards}
 @keyframes slam{0%{transform:rotate(-14deg) scale(2.6);opacity:0}60%{opacity:1}100%{transform:rotate(-6deg) scale(1);opacity:1}}
 .verdict-note{font-family:var(--mono);font-size:11.5px;color:var(--muted);max-width:340px;line-height:1.7;opacity:0;transition:opacity .6s .15s}
@@ -91,11 +91,11 @@ h1.claim .caret{display:inline-block;width:.09em;height:.92em;background:var(--t
 .hero-sub{margin-top:38px;font-size:17px;color:var(--muted);max-width:560px}
 .hero-sub b{color:var(--ink)}
 .dossier{background:var(--surface);border:1px solid var(--line);padding:16px 16px 20px;transform:rotate(2.2deg);
-  box-shadow:10px 14px 0 rgba(16,20,28,.07);transition:transform .35s;position:relative}
+  box-shadow:10px 14px 0 rgba(0,0,0,.35);transition:transform .35s;position:relative}
 .dossier:hover{transform:rotate(.4deg) translateY(-4px)}
 .dossier::before{content:"SUBJECT FILE";position:absolute;top:-11px;left:16px;background:var(--ink);color:var(--paper);
   font-family:var(--mono);font-size:9px;letter-spacing:.26em;padding:4px 10px}
-.dossier img{width:100%;display:block;filter:grayscale(35%) contrast(1.05)}
+.dossier img{width:100%;display:block;filter:saturate(.92) contrast(1.05)}
 .dossier table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
 .dossier td{padding:7px 2px;border-bottom:1px dashed var(--line);vertical-align:top}
 .dossier td:first-child{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;width:38%;padding-top:10px}
@@ -182,7 +182,7 @@ section{padding:110px 0 40px;position:relative}
 /* ---------- exhibits ---------- */
 .exhibit{background:var(--surface);border:1px solid var(--line);margin-bottom:64px;position:relative;
   box-shadow:0 2px 0 var(--line);transition:transform .35s,box-shadow .35s}
-.exhibit:hover{box-shadow:12px 16px 0 rgba(14,124,120,.10)}
+.exhibit:hover{box-shadow:12px 16px 0 rgba(94,205,200,.14)}
 .exhibit:nth-child(odd){margin-right:7%}
 .exhibit:nth-child(even){margin-left:7%}
 .exhibit:nth-child(2){transform:rotate(-.5deg)} .exhibit:nth-child(3){transform:rotate(.4deg)}
@@ -207,7 +207,7 @@ section{padding:110px 0 40px;position:relative}
 .conf .conf-lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .conf .conf-lbl b{color:var(--teal)}
 .conf .bar{height:7px;background:var(--stone);margin-top:7px;position:relative;overflow:hidden}
-.conf .bar i{position:absolute;inset:0;width:0;background:repeating-linear-gradient(-45deg,var(--teal) 0 8px,#0a6662 8px 16px);transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.conf .bar i{position:absolute;inset:0;width:0;background:repeating-linear-gradient(-45deg,var(--teal) 0 8px,#2E8F8A 8px 16px);transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
 .stack{font-family:var(--mono);font-size:11px;color:var(--muted);margin:16px 0 20px;line-height:2}
 .stack span{border:1px solid var(--line);padding:3px 9px;margin-right:6px;white-space:nowrap;background:var(--paper)}
 .cites{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;font-weight:700}
@@ -217,7 +217,7 @@ section{padding:110px 0 40px;position:relative}
 
 /* ---------- instruments ---------- */
 .spec{border:2px solid var(--ink);background:var(--surface)}
-.spec-head{display:grid;grid-template-columns:64px 1.2fr 2fr 1fr;gap:20px;padding:14px 26px;background:var(--ink);color:var(--paper);
+.spec-head{display:grid;grid-template-columns:64px 1.2fr 2fr 1fr;gap:20px;padding:14px 26px;background:#0B0F16;color:#FFFFFF;
   font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase}
 .spec-row{display:grid;grid-template-columns:64px 1.2fr 2fr 1fr;gap:20px;padding:24px 26px;border-bottom:1px dashed var(--line);align-items:center;transition:background .25s}
 .spec-row:last-child{border-bottom:none}
@@ -331,7 +331,7 @@ section{padding:110px 0 40px;position:relative}
 /* ---------- field notes ---------- */
 .notes-grid{display:grid;grid-template-columns:1.5fr .8fr;gap:64px;align-items:start}
 .note-body{font-family:var(--serif);font-size:clamp(1.25rem,2.2vw,1.65rem);line-height:1.55;font-weight:400}
-.note-body mark{background:linear-gradient(transparent 62%,rgba(185,122,18,.35) 62%);color:inherit;padding:0 2px}
+.note-body mark{background:linear-gradient(transparent 62%,rgba(224,168,62,.38) 62%);color:inherit;padding:0 2px}
 .note-body .u{border-bottom:3px solid var(--teal)}
 .margin-note{font-family:var(--mono);font-size:11.5px;line-height:1.9;color:var(--muted);border-top:1px dashed var(--amber);
   padding-top:12px;margin-bottom:30px;transform:rotate(-1deg)}
@@ -360,7 +360,7 @@ form.claim-form{padding:44px 40px;display:flex;flex-direction:column;gap:20px}
 .claim-form input,.claim-form select,.claim-form textarea{width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);
   background:var(--paper);border:1px solid var(--line);border-bottom:2px solid var(--ink);padding:12px 14px;border-radius:0}
 .claim-form textarea{resize:vertical;min-height:104px}
-.claim-form input:focus,.claim-form select:focus,.claim-form textarea:focus{outline:none;border-color:var(--teal);border-bottom-color:var(--teal);background:#fff}
+.claim-form input:focus,.claim-form select:focus,.claim-form textarea:focus{outline:none;border-color:var(--teal);border-bottom-color:var(--teal);background:#141B33}
 .file-btn{align-self:flex-start;font-family:var(--mono);font-weight:800;letter-spacing:.18em;font-size:13px;cursor:pointer;
   background:var(--ink);color:var(--paper);border:2px solid var(--ink);padding:16px 30px;transition:.2s;text-transform:uppercase}
 .file-btn:hover{background:var(--teal);border-color:var(--teal);transform:rotate(-1deg)}
