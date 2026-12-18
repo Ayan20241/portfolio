@@ -1522,7 +1522,7 @@ function frame(now){
   var val=Math.round(eased*100);
   bar.style.width=(eased*100)+"%";
   rule.style.width=(eased*100)+"%";
-  pct.textContent=String(val).padStart(3,"0")+"%";
+  pct.textContent=String(val).padStart(3,"0")+"%";var gh=document.getElementById("loaderGhost");if(gh)gh.textContent=val;
   if(p<1)requestAnimationFrame(frame);
   else setTimeout(function(){
     loader.classList.add("done");
