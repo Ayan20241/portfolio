@@ -416,6 +416,14 @@ h1.claim .caret{background:#000}
 #loader .ltags{animation:tagFade 1.2s .5s both}
 @keyframes tagFade{from{opacity:0;letter-spacing:.7em}to{opacity:1}}
 .lghost{position:absolute;right:2vw;bottom:-4vh;font-family:'Archivo','Inter',sans-serif;font-weight:300;font-size:26vw;line-height:1;color:rgba(0,0,0,.045);z-index:0;pointer-events:none}
+
+/* ---------- loader a little fuller ---------- */
+.lwm{position:absolute;left:-2vw;top:6vh;font-family:'Archivo','Inter',sans-serif;font-weight:300;font-size:24vw;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(0,0,0,.07);z-index:0;pointer-events:none;animation:wmDrift 7s ease-in-out infinite alternate}
+@keyframes wmDrift{from{transform:translateX(0)}to{transform:translateX(34px)}}
+.lscan{position:absolute;left:0;right:0;top:-2px;height:2px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.35),transparent);z-index:1;animation:scanDown 2.4s ease-in-out infinite}
+@keyframes scanDown{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:100%;opacity:0}}
+.lprojects{position:absolute;left:0;right:0;bottom:9vh;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.34em;color:#b6b6be;z-index:1;animation:tagFade 1.4s .8s both}
+@media(max-width:680px){.lwm{font-size:44vw}.lprojects{font-size:9px;letter-spacing:.22em}}
 </style>
 <script>if("scrollRestoration" in history)history.scrollRestoration="manual";addEventListener("load",function(){scrollTo(0,0);});scrollTo(0,0);</script>
 </head>
@@ -428,7 +436,7 @@ h1.claim .caret{background:#000}
   <div class="ltags">AI &middot; FULL STACK &middot; SYSTEMS</div>
   <div class="lrule"><i id="loaderRule"></i></div>
   <div class="lbar"><i id="loaderBar"></i></div>
-  <div class="lpct" id="loaderPct">000%</div><div class="lghost" id="loaderGhost">0</div>
+  <div class="lpct" id="loaderPct">000%</div><div class="lghost" id="loaderGhost">0</div><div class="lwm">A.A</div><div class="lscan"></div><div class="lprojects">QUADAGENT&nbsp;&nbsp;·&nbsp;&nbsp;LOCORA&nbsp;&nbsp;·&nbsp;&nbsp;TOURFLOW AI</div>
 </div>
 
 
