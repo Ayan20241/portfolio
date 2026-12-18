@@ -956,5 +956,156 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
   });
 })();
 </script>
+<script>
+/* SwarmCursor (React Bits) adapted to vanilla JS:
+   count 800 desktop / 260 mobile, size 2.6, spread 90, swirl 0.6, click burst,
+   teal #5ECDC8 with white accent, idle roam, targets pour-around. */
+(function(){
+"use strict";
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var canvas=document.getElementById("swarmCursor");
+if(!canvas||!canvas.getContext) return;
+var ctx=canvas.getContext("2d");
+if(!ctx) return;
+
+var SPREAD=90, SIZE=2.6, SWIRL=0.6;
+var W=0,H=0,DPR=1,particles=[],raf=0,running=false,last=0,time=0;
+var pointer={x:innerWidth/2,y:innerHeight/2,inside:false,lastMove:0};
+var anchor={x:pointer.x,y:pointer.y};
+var hovered=null,burstAge=10;
+
+function count(){
+  var mobile=Math.min(innerWidth,innerHeight)<768||window.matchMedia("(pointer: coarse)").matches;
+  return mobile?260:800;
+}
+function seed(){
+  particles=[];
+  var n=count();
+  for(var i=0;i<n;i++){
+    var a=Math.random()*Math.PI*2, r=Math.sqrt(Math.random())*SPREAD;
+    particles.push({
+      x:Math.random()*W, y:Math.random()*H, vx:0, vy:0,
+      angle:a, radius:r, orbit:(0.25+Math.random()*0.75)*(Math.random()<0.5?-1:1),
+      grain:0.55+Math.random()*0.9, phase:Math.random()*Math.PI*2,
+      wobble:0.5+Math.random()*1.1, depth:Math.random()
+    });
+  }
+}
+function resize(){
+  DPR=Math.min(window.devicePixelRatio||1,2);
+  W=innerWidth; H=innerHeight;
+  canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  if(!particles.length||Math.abs(particles.length-count())>0) seed();
+}
+function targetPoint(p,out){
+  if(hovered&&hovered.isConnected){
+    var r=hovered.getBoundingClientRect();
+    if(r.width>0&&r.bottom>0&&r.top<H){
+      /* pour around the hovered link/button perimeter */
+      var cx=r.left+r.width/2, cy=r.top+r.height/2;
+      var dx=Math.cos(p.angle), dy=Math.sin(p.angle);
+      var scale=Math.min((r.width/2+6)/Math.max(Math.abs(dx),0.001),(r.height/2+6)/Math.max(Math.abs(dy),0.001));
+      out.x=cx+dx*scale; out.y=cy+dy*scale; return out;
+    }
+  }
+  var a=p.angle+time*SWIRL*p.orbit;
+  var rr=p.radius*(0.82+0.18*Math.sin(time*p.wobble+p.phase));
+  out.x=anchor.x+Math.cos(a)*rr;
+  out.y=anchor.y+Math.sin(a)*rr*0.92;
+  return out;
+}
+var tmp={x:0,y:0};
+function frame(now){
+  raf=0;
+  if(document.hidden){running=false;return;}
+  var dt=last?Math.min(0.033,Math.max(0.001,(now-last)/1000)):1/60;
+  last=now; time+=dt; burstAge+=dt;
+
+  /* idle roam when cursor away / still for 4s */
+  var idle=!pointer.inside||(now-pointer.lastMove>4000);
+  var gx,gy;
+  if(idle&&!hovered){
+    gx=W*(0.58+0.26*Math.sin(time*0.21)+0.05*Math.sin(time*0.53+1.7));
+    gy=H*(0.42+0.24*Math.sin(time*0.29+0.8)+0.05*Math.sin(time*0.71));
+  }else{gx=pointer.x;gy=pointer.y;}
+  /* tail: anchor lags behind fast cursor */
+  var lag=1-Math.exp(-dt*7);
+  anchor.x+=(gx-anchor.x)*lag;
+  anchor.y+=(gy-anchor.y)*lag;
+
+  ctx.clearRect(0,0,W,H);
+  var flash=burstAge<1.2?Math.exp(-burstAge/0.3):0;
+  for(var i=0;i<particles.length;i++){
+    var p=particles[i];
+    targetPoint(p,tmp);
+    var ax=(tmp.x-p.x)*64, ay=(tmp.y-p.y)*64;
+    /* swirl eddies */
+    var dx=p.x-anchor.x, dy=p.y-anchor.y, d=Math.hypot(dx,dy)+0.001;
+    var curl=SWIRL*140*Math.exp(-d/(SPREAD*1.6));
+    ax+=(-dy/d)*curl; ay+=(dx/d)*curl;
+    p.vx=(p.vx+ax*dt)*Math.exp(-dt*5.6);
+    p.vy=(p.vy+ay*dt)*Math.exp(-dt*5.6);
+    p.x+=p.vx*dt; p.y+=p.vy*dt;
+
+    var speed=Math.hypot(p.vx,p.vy);
+    var tint=Math.max(Math.min(1,Math.max(0,(speed-720)/900)),flash);
+    var size=SIZE*p.grain*(0.7+0.6*p.depth);
+    var alpha=(0.22+0.52*p.depth)*(0.86+0.14*Math.sin(time*3.1+p.phase));
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,Math.max(0.4,size/2),0,Math.PI*2);
+    ctx.fillStyle=tint>0.45
+      ? "rgba(255,255,255,"+(alpha*(0.55+0.45*tint)).toFixed(3)+")"
+      : "rgba(94,205,200,"+(alpha*(1-tint*0.4)).toFixed(3)+")";
+    ctx.fill();
+  }
+  raf=requestAnimationFrame(frame);
+}
+function start(){
+  if(running||document.hidden) return;
+  running=true; last=0; raf=requestAnimationFrame(frame);
+}
+function burst(x,y){
+  burstAge=0;
+  for(var i=0;i<particles.length;i++){
+    var p=particles[i],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)||1;
+    if(d>SPREAD*2.2) continue;
+    var k=(1-d/(SPREAD*2.2))*780*(0.6+0.4*p.grain);
+    p.vx+=(dx/d)*k+(-dy/d)*k*0.45;
+    p.vy+=(dy/d)*k+(dx/d)*k*0.45;
+  }
+}
+window.addEventListener("pointermove",function(e){
+  pointer.x=e.clientX; pointer.y=e.clientY; pointer.inside=true;
+  pointer.lastMove=performance.now();
+  var el=document.elementFromPoint(e.clientX,e.clientY);
+  hovered=el&&el.closest?el.closest("a, button, [data-swarm-target]"):null;
+  start();
+},{passive:true});
+window.addEventListener("pointerdown",function(e){
+  pointer.x=e.clientX; pointer.y=e.clientY; pointer.inside=true;
+  pointer.lastMove=performance.now();
+  burst(e.clientX,e.clientY); /* tap burst on touch too */
+  start();
+},{passive:true});
+window.addEventListener("pointerup",function(e){
+  if(e.pointerType!=="mouse"){pointer.inside=false;hovered=null;}
+},{passive:true});
+document.documentElement.addEventListener("pointerleave",function(){
+  pointer.inside=false; hovered=null;
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){cancelAnimationFrame(raf);raf=0;running=false;}
+  else start();
+});
+var resizeTimer=0;
+window.addEventListener("resize",function(){
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(function(){resize();start();},120);
+});
+resize();
+start();
+})();
+</script>
 </body>
 </html>
