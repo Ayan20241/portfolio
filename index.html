@@ -279,7 +279,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #000;outline-offset:3px;b
 /* ---------- intro loader ---------- */
 #loader{position:fixed;inset:0;z-index:999;background:#fff;display:flex;flex-direction:column;align-items:center;padding-top:9vh;transition:transform .9s cubic-bezier(.76,0,.24,1)}
 #loader.done{transform:translateY(-101%)}
-#loader .lname{font-family:var(--sans);font-weight:800;letter-spacing:-.03em;font-size:clamp(42px,8vw,96px);line-height:1;color:#000;overflow:hidden}
+#loader .lname{font-family:var(--sans);font-weight:800;letter-spacing:-.03em;font-size:clamp(42px,8vw,96px);line-height:1.12;color:#000;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
 #loader .lname span{display:inline-block;transform:translateY(110%);opacity:0;animation:loaderLetter .7s cubic-bezier(.2,1,.3,1) forwards}
 @keyframes loaderLetter{to{transform:none;opacity:1}}
 #loader .ltags{margin-top:20px;font-family:var(--mono);font-size:11px;letter-spacing:.42em;color:#64748b;opacity:0;animation:loaderFade .8s .5s forwards}
