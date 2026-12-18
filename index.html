@@ -73,7 +73,8 @@ main{position:relative;z-index:1;margin-left:188px}
 .hero-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:56px;margin-top:64px;align-items:start}
 .claim-tag{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--teal);font-weight:800;text-transform:uppercase}
 .claim-tag::before{content:"▸ "}
-h1.claim{font-family:var(--serif);font-weight:900;font-size:clamp(2.6rem,5.6vw,4.9rem);line-height:1.04;letter-spacing:-.015em;margin:20px 0 8px;min-height:3.2em}
+.hero-name{font-family:var(--serif);font-weight:900;font-size:clamp(2.8rem,6vw,5.2rem);line-height:1.02;letter-spacing:-.015em;color:var(--ink);margin:0}
+h1.claim{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.2;letter-spacing:-.01em;margin:18px 0 8px;min-height:2.4em;color:var(--muted)}
 h1.claim .hl{font-style:italic;color:var(--teal)}
 h1.claim .caret{display:inline-block;width:.09em;height:.92em;background:var(--teal);vertical-align:-.08em;animation:blink .8s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -114,7 +115,7 @@ h1.claim .caret{display:inline-block;width:.09em;height:.92em;background:var(--t
 .hero .meta-row,.hero .hero-grid{position:relative;z-index:1}
 h1.claim .w{display:inline-block;border-radius:6px;padding:0 .04em;transition:background .3s,color .3s,transform .3s}
 h1.claim .w.checking{background:var(--teal-soft);transform:translateY(-3px)}
-h1.claim .w.checked{box-shadow:inset 0 -2px 0 rgba(94,205,200,.38)}
+h1.claim .w.checked{box-shadow:none}
 .stamp{position:relative;cursor:pointer;user-select:none}
 .stamp::after{content:"";position:absolute;inset:-3px;border:2px solid var(--teal);border-radius:6px;opacity:0;pointer-events:none}
 .stamp.slam::after{animation:shock .7s ease-out .18s forwards}
@@ -168,7 +169,7 @@ section{padding:140px 0 40px;position:relative}
 
   <div class="hero-grid">
     <div>
-      <p class="claim-tag">Claim under review</p>
+      <p class="hero-name">Ansari Ayan</p>
       <h1 class="claim"><span id="typed"></span><span class="caret" id="caret"></span></h1>
       <div class="verdict-row">
         <div class="stamp" id="stamp" role="button" tabindex="0" title="Tap to re-verify" aria-label="Verdict: Supported. Activate to replay verification.">✓ Supported</div>
@@ -615,7 +616,7 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* typewriter claim -> stamp slam -> evidence chips */
-var claimHTML = 'Ansari Ayan builds AI systems that <span class="hl">verify themselves</span> — and ships them live.';
+var claimHTML = 'I build AI systems that <span class="hl">verify themselves</span>.';
 var typed = document.getElementById("typed"), caret = document.getElementById("caret");
 function finishClaim(){
   typed.innerHTML = claimHTML.replace(/(<[^>]+>)|([^<\s]+)/g,function(m,tag,word){
@@ -636,7 +637,7 @@ function finishClaim(){
 }
 if(reduced){ finishClaim(); }
 else{
-  var plain = "Ansari Ayan builds AI systems that verify themselves — and ships them live.";
+  var plain = "I build AI systems that verify themselves.";
   var i = 0;
   (function type(){
     if(i <= plain.length){ typed.textContent = plain.slice(0,i); i++; setTimeout(type, 34); }
