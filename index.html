@@ -387,10 +387,26 @@ h1.claim .caret{background:#000}
   .foot-links a{min-height:48px;display:inline-flex;align-items:center}
   #dock{box-shadow:0 -8px 30px rgba(0,0,0,.08)}
 }
+
+/* ---------- loader richer ---------- */
+#loader{justify-content:center;padding-top:0;background:radial-gradient(circle at 50% 42%,#fafafa 0,#fff 60%)}
+#loader::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#cbd5e1 1.2px,transparent 1.2px);background-size:34px 34px;opacity:.55;mask-image:radial-gradient(circle at 50% 45%,transparent 180px,#000 520px);-webkit-mask-image:radial-gradient(circle at 50% 45%,transparent 180px,#000 520px)}
+.lavatar{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center 22%;filter:grayscale(1);border:2px solid #000;margin-bottom:30px;animation:lavIn .9s cubic-bezier(.2,1.4,.3,1) both;position:relative;z-index:1}
+@keyframes lavIn{from{opacity:0;transform:scale(.7) rotate(-8deg)}to{opacity:1;transform:none}}
+#loader .lname,#loader .ltags,#loader .lrule{position:relative;z-index:1}
+.lcorner{position:absolute;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:#a1a1aa;z-index:1}
+.lcorner.tl{top:28px;left:34px;font-family:'Archivo',sans-serif;font-size:20px;font-weight:500;letter-spacing:-.04em;color:#000}
+.lcorner.tr{top:34px;right:34px}
+.lcorner.bl{bottom:34px;left:34px}
+.lcorner.br{bottom:34px;right:34px;color:#16a34a}
+@media(max-width:680px){.lcorner.tr,.lcorner.bl{display:none}.lavatar{width:80px;height:80px}}
 </style>
 </head>
 <body class="loading">
 <div id="loader" aria-hidden="true">
+  <span class="lcorner tl">A.A</span><span class="lcorner tr">MUMBAI, IN</span>
+  <span class="lcorner bl">PORTFOLIO © 2026</span><span class="lcorner br">OPEN TO WORK</span>
+  <img src="profile.jpg" alt="" class="lavatar">
   <div class="lname" id="loaderName">Ayan Ansari</div>
   <div class="ltags">AI &middot; FULL STACK &middot; SYSTEMS</div>
   <div class="lrule"><i id="loaderRule"></i></div>
