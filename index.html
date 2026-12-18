@@ -178,6 +178,12 @@ html.tc-hide,html.tc-hide *{cursor:none !important}
 /* ---------- cursor grid (React Bits CursorGrid, vanilla) — cursor, site-wide ---------- */
 #cursorGrid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 @media (prefers-reduced-motion:reduce){#cursorGrid{display:none}}
+
+/* ---------- ripple grid (React Bits RippleGrid, vanilla) — Skills + Experience only ---------- */
+#instruments,#audit{overflow:hidden}
+.rippleGrid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#instruments .wrap,#audit .wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.rippleGrid{display:none}}
 </style>
 </head>
 <body>
@@ -394,7 +400,7 @@ html.tc-hide,html.tc-hide *{cursor:none !important}
   <p class="swipe-hint">Swipe exhibit <b>← →</b> to jump between projects · tap screenshot for full view</p>
 </div></section>
 
-<section id="instruments"><div class="wrap">
+<section id="instruments"><canvas class="rippleGrid" aria-hidden="true"></canvas><div class="wrap">
   <div class="sec-head reveal">
     <div class="sec-num">02</div>
     <div><p class="kicker">Lab instruments</p><h2>Calibrated <em>toolkit</em></h2>
@@ -581,7 +587,7 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
 @media(max-width:680px){.spec-row{min-width:0}.ex-info{padding:30px 24px}}
 </style>
 
-<section id="audit"><div class="wrap">
+<section id="audit"><canvas class="rippleGrid" aria-hidden="true"></canvas><div class="wrap">
   <div class="sec-head reveal">
     <div class="sec-num">03</div>
     <div><p class="kicker">Audit log</p><h2>Record of <em>work</em></h2>
@@ -1496,6 +1502,101 @@ document.documentElement.addEventListener("pointerleave",function(){mouse.inside
 var rt=0; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(resize,150);});
 document.addEventListener("visibilitychange",start);
 resize();
+})();
+</script>
+<script>
+/* RippleGrid (React Bits) adapted to vanilla JS — Skills + Experience only.
+   color #94a3b8, cellSize 31, lineWidth 0.5, glow 0.4, rippleStrength 0.5,
+   rippleSpeed 0.8, rippleSize 1.05, autoRipple none, rippleInterval 3.4,
+   tilt 10, rotation 90, fade 0.55. Mouse wake + click ripple. */
+(function(){
+"use strict";
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var CELL=31;
+document.querySelectorAll(".rippleGrid").forEach(function(canvas){
+  var section=canvas.parentElement, ctx=canvas.getContext("2d");
+  if(!ctx) return;
+  var W=0,H=0,raf=0,last=0,clock=0,visible=false,ripples=[];
+  var mouse={x:-9999,y:-9999,inside:false,travel:0};
+  function resize(){
+    var r=section.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2);
+    W=Math.max(1,r.width); H=Math.max(1,r.height);
+    canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0); draw();
+  }
+  function bend(x,y){
+    var dx=0,dy=0,lift=0;
+    for(var i=0;i<ripples.length;i++){
+      var rp=ripples[i], age=clock-rp.t;
+      var vx=x-rp.x, vy=y-rp.y, d=Math.hypot(vx,vy)||0.001;
+      var waveLen=CELL*2.4*1.05, xx=(d-age*240*0.8)/waveLen;
+      var packet=Math.exp(-xx*xx*1.8), spread=1/(1+d/(waveLen*5));
+      var wave=Math.sin(xx*6.28318)*packet*spread*rp.s*Math.exp(-age*0.55);
+      dx+=vx/d*wave; dy+=vy/d*wave; lift+=wave;
+    }
+    return [x+dx*0.5*CELL*0.22, y+dy*0.5*CELL*0.22, lift];
+  }
+  function fadeAt(x,y){
+    var f=0.55*0.5;
+    function ss(v){v=Math.max(0,Math.min(1,v));return v*v*v*(v*(v*6-15)+10);}
+    return ss((x/W)/f)*ss((1-x/W)/f)*ss((y/H)/f)*ss((1-y/H)/f);
+  }
+  function line(points){
+    ctx.beginPath();
+    points.forEach(function(p,i){ i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); });
+    ctx.stroke();
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var tiltY=1-Math.sin(10*Math.PI/180)*0.35; /* tilt 10deg floor feel */
+    var cols=Math.ceil(W/CELL)+1, rows=Math.ceil(H/(CELL*tiltY))+1;
+    for(var pass=0;pass<2;pass++){
+      ctx.lineWidth=pass?0.5:2.2; /* glow pass then line */
+      for(var c=0;c<=cols;c++){
+        var pts=[], lift=0;
+        for(var y=0;y<=H;y+=CELL/2){ var b=bend(c*CELL,y); pts.push(b); lift=Math.max(lift,Math.abs(b[2])); }
+        var near=mouse.inside?Math.exp(-Math.pow((c*CELL-mouse.x)/(CELL*3.2),2)):0;
+        var a=(pass?0.16:0.05)*(1+lift*1.7+near*1.2);
+        ctx.strokeStyle="rgba(148,163,184,"+Math.min(0.5,a).toFixed(3)+")";
+        line(pts);
+      }
+      for(var r=0;r<=rows;r++){
+        var pts2=[], lift2=0, yy=r*CELL*tiltY;
+        for(var x=0;x<=W;x+=CELL/2){ var b2=bend(x,yy); pts2.push(b2); lift2=Math.max(lift2,Math.abs(b2[2])); }
+        var near2=mouse.inside?Math.exp(-Math.pow((yy-mouse.y)/(CELL*3.2),2)):0;
+        var a2=(pass?0.16:0.05)*(1+lift2*1.7+near2*1.2)*fadeAt(W/2,yy);
+        ctx.strokeStyle="rgba(148,163,184,"+Math.min(0.5,a2).toFixed(3)+")";
+        line(pts2);
+      }
+    }
+  }
+  function frame(now){
+    raf=0; if(!visible||document.hidden) return;
+    var dt=last?Math.min(0.05,(now-last)/1000):1/60; last=now; clock+=dt;
+    ripples=ripples.filter(function(rp){return clock-rp.t<9/0.8;});
+    draw();
+    if(ripples.length||mouse.inside) raf=requestAnimationFrame(frame); else last=0;
+  }
+  function start(){ if(visible&&!raf&&!document.hidden){last=0;raf=requestAnimationFrame(frame);} }
+  section.addEventListener("pointermove",function(e){
+    var r=section.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    var step=Math.hypot(x-mouse.x,y-mouse.y);
+    mouse.x=x; mouse.y=y; mouse.inside=true;
+    if(step<CELL*6){ mouse.travel+=step;
+      if(mouse.travel>CELL*1.6){ mouse.travel=0; ripples.push({x:x,y:y,t:clock,s:0.32}); if(ripples.length>12)ripples.shift(); } }
+    start();
+  },{passive:true});
+  section.addEventListener("pointerdown",function(e){
+    var r=section.getBoundingClientRect();
+    ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,t:clock,s:1.2});
+    if(ripples.length>12)ripples.shift();
+    start();
+  },{passive:true});
+  section.addEventListener("pointerleave",function(){mouse.inside=false;start();});
+  new IntersectionObserver(function(es){visible=es.some(function(e){return e.isIntersecting;});if(visible){resize();start();}}).observe(section);
+  var rt=0; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(resize,150);});
+  resize();
+});
 })();
 </script>
 </body>
