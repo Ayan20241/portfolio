@@ -268,24 +268,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #000;outline-offset:3px;b
   .sec-head.in h2 em::after{animation:none}
 }
 
-/* ---------- section background animations: projects, skills, experience ---------- */
-@keyframes bgDrift{from{background-position:0 0}to{background-position:240px 240px}}
-@keyframes bgSlide{from{background-position:0 0}to{background-position:180px 0}}
-@keyframes bgRise{from{background-position:0 0}to{background-position:0 -220px}}
-@keyframes ringPulse{0%{transform:scale(.6);opacity:.5}100%{transform:scale(1.6);opacity:0}}
+
+/* ---------- elegant section backgrounds ---------- */
+.sec-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.9;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent)}
 #exhibits,#instruments,#audit{overflow:hidden}
-#exhibits::before,#instruments::before,#audit::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
 #exhibits .wrap,#instruments .wrap,#audit .wrap{position:relative;z-index:1}
-/* projects: drifting dot field */
-#exhibits::before{background-image:radial-gradient(rgba(0,0,0,.14) 1.6px,transparent 1.7px);background-size:34px 34px;animation:bgDrift 26s linear infinite;opacity:.55;
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
-/* skills: sliding diagonal lines */
-#instruments::before{background-image:repeating-linear-gradient(115deg,rgba(148,163,184,.16) 0 2px,transparent 2px 26px);animation:bgSlide 18s linear infinite;
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)}
-/* experience: rising plus marks */
-#audit::before{background-image:radial-gradient(rgba(0,0,0,.12) 1.4px,transparent 1.5px),radial-gradient(rgba(148,163,184,.22) 1.4px,transparent 1.5px);background-size:52px 52px,52px 52px;background-position:0 0,26px 26px;animation:bgRise 22s linear infinite;
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
-@media (prefers-reduced-motion:reduce){#exhibits::before,#instruments::before,#audit::before{animation:none}}
 </style>
 </head>
 <body>
@@ -1372,6 +1360,81 @@ function start(){ if(visible&&!raf&&!document.hidden){last=0;raf=requestAnimatio
 new IntersectionObserver(function(es){visible=es.some(function(e){return e.isIntersecting;});if(visible){resize();start();}}).observe(hero);
 var rt=0; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(resize,150);});
 resize();
+})();
+</script>
+
+<script>
+/* Elegant section backgrounds: orbits (projects), silk waves (skills), light threads (experience) */
+(function(){
+"use strict";
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+function setup(id,mode){
+  var sec=document.getElementById(id);if(!sec)return;
+  var c=document.createElement("canvas");c.className="sec-bg";c.setAttribute("aria-hidden","true");
+  sec.insertBefore(c,sec.firstChild);
+  var ctx=c.getContext("2d"),W=0,H=0,raf=0,visible=false,t=Math.random()*100;
+  var dpr=Math.min(devicePixelRatio||1,1.6);
+  function size(){W=sec.clientWidth;H=sec.clientHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  size();addEventListener("resize",size);
+  var stars=[],threads=[],i;
+  for(i=0;i<70;i++)stars.push({a:Math.random()*6.28,r:60+Math.random()*Math.max(300,innerWidth*.42),s:.4+Math.random()*1.3,sp:(.02+Math.random()*.05)*(Math.random()<.5?-1:1),o:.25+Math.random()*.75});
+  for(i=0;i<26;i++)threads.push({x:Math.random(),y:Math.random(),len:90+Math.random()*220,sp:.25+Math.random()*.8,o:.18+Math.random()*.5,ph:Math.random()*6.28});
+  function draw(){
+    raf=0;if(!visible||document.hidden)return;
+    t+=.008;ctx.clearRect(0,0,W,H);
+    if(mode==="orbits"){
+      var cx=W*.82,cy=H*.16;
+      [90,160,240,330,430].forEach(function(r,k){
+        ctx.beginPath();ctx.strokeStyle="rgba(0,0,0,"+(.10-k*.012)+")";ctx.lineWidth=1;
+        ctx.ellipse(cx,cy,r,r*.62,-.35,0,6.283);ctx.stroke();
+      });
+      stars.forEach(function(st){
+        st.a+=st.sp*.008;
+        var x=cx+Math.cos(st.a)*st.r,y=cy+Math.sin(st.a)*st.r*.62;
+        var tw=.55+.45*Math.sin(t*2+st.r);
+        ctx.beginPath();ctx.fillStyle="rgba(0,0,0,"+(.5*st.o*tw)+")";
+        ctx.arc(x,y,st.s,0,6.283);ctx.fill();
+        if(st.s>1.55){ctx.beginPath();ctx.strokeStyle="rgba(148,163,184,"+(.35*tw)+")";
+          ctx.moveTo(x-7,y);ctx.lineTo(x+7,y);ctx.moveTo(x,y-7);ctx.lineTo(x,y+7);ctx.stroke();}
+      });
+      var cx2=W*.06,cy2=H*.92;
+      [70,130,200].forEach(function(r){ctx.beginPath();ctx.strokeStyle="rgba(148,163,184,.16)";ctx.ellipse(cx2,cy2,r,r*.6,-.35,0,6.283);ctx.stroke();});
+    }else if(mode==="waves"){
+      for(var k=0;k<9;k++){
+        ctx.beginPath();
+        var baseY=H*(.12+k*.095),amp=26+k*7,ph=t*(.7+k*.06)+k*.9;
+        for(var x=0;x<=W;x+=14){
+          var y=baseY+Math.sin(x*.004+ph)*amp+Math.sin(x*.011-ph*1.4)*amp*.28;
+          x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+        }
+        ctx.strokeStyle=k%3===0?"rgba(0,0,0,.13)":"rgba(148,163,184,.20)";ctx.lineWidth=1.1;ctx.stroke();
+      }
+      for(var j=0;j<40;j++){
+        var px=(j*173.3)%W,py=H*.08+((j*97.7)%(H*.84))+Math.sin(t+j)*9;
+        ctx.beginPath();ctx.fillStyle="rgba(0,0,0,"+(.16+.2*Math.abs(Math.sin(t+j)))+")";
+        ctx.arc(px,py,1.3,0,6.283);ctx.fill();
+      }
+    }else{
+      threads.forEach(function(th){
+        th.y+=th.sp/H*2.2;if(th.y>1.15){th.y=-.15;th.x=Math.random();}
+        var x=th.x*W+Math.sin(t+th.ph)*14,y=th.y*H;
+        var grad=ctx.createLinearGradient(x,y-th.len,x,y);
+        grad.addColorStop(0,"rgba(0,0,0,0)");
+        grad.addColorStop(.75,"rgba(148,163,184,"+(th.o*.5)+")");
+        grad.addColorStop(1,"rgba(0,0,0,"+th.o+")");
+        ctx.beginPath();ctx.strokeStyle=grad;ctx.lineWidth=1.2;
+        ctx.moveTo(x,y-th.len);ctx.quadraticCurveTo(x+Math.sin(t*1.4+th.ph)*10,y-th.len*.5,x,y);ctx.stroke();
+        ctx.beginPath();ctx.fillStyle="rgba(0,0,0,"+th.o+")";ctx.arc(x,y,1.8,0,6.283);ctx.fill();
+        ctx.beginPath();ctx.fillStyle="rgba(148,163,184,"+(th.o*.28)+")";ctx.arc(x,y,6,0,6.283);ctx.fill();
+      });
+    }
+    raf=requestAnimationFrame(draw);
+  }
+  new IntersectionObserver(function(es){visible=es.some(function(e){return e.isIntersecting;});if(visible&&!raf)raf=requestAnimationFrame(draw);}).observe(sec);
+}
+setup("exhibits","orbits");
+setup("instruments","waves");
+setup("audit","threads");
 })();
 </script>
 </body>
