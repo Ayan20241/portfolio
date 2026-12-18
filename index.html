@@ -1574,14 +1574,14 @@ document.querySelectorAll(".spec-row").forEach(function(row){
 </script>
 
 <script>
-/* Trail cursor: fading dots follow */
+/* Black circle cursor */
 (function(){
 "use strict";
 if(!matchMedia("(pointer:fine)").matches)return;
-var N=14,dots=[],pts=[];
+var N=1,dots=[],pts=[];
 for(var i=0;i<N;i++){
   var d=document.createElement("div");d.className="trail-dot";
-  var size=i===0?24:Math.max(2,10-i*.75);
+  var size=22;
   d.style.width=size+"px";d.style.height=size+"px";
   document.body.appendChild(d);dots.push(d);pts.push({x:innerWidth/2,y:innerHeight/2});
 }
@@ -1591,11 +1591,11 @@ function loop(){
   for(var i=0;i<N;i++){
     var p=pts[i],ease=i===0?.62:.46;
     p.x+=(px-p.x)*ease;p.y+=(py-p.y)*ease;
-    var scale=down?.75:1;
+    var scale=down?.8:(hovering?1.35:1);
     dots[i].style.transform="translate("+p.x+"px,"+p.y+"px) translate(-50%,-50%) scale("+scale+")";
     dots[i].style.opacity=i===0?1:(1-i/N)*.9;
     dots[i].style.background=i===0?"#000":(i<5?"#cbd5e1":"#e2e8f0");
-    if(i===0){dots[i].style.boxShadow=hovering?"0 0 0 11px #8c8c8c":"0 0 0 0 #8c8c8c";}
+    if(i===0){dots[i].style.boxShadow="none";}
     px=p.x;py=p.y;
   }
   raf=requestAnimationFrame(loop);
