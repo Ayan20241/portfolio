@@ -1590,10 +1590,13 @@ document.querySelectorAll(".spec-row").forEach(function(row){
     chip.tabIndex=0;
     function show(){row.querySelectorAll(".tools span").forEach(function(c){c.classList.remove("active");});chip.classList.add("active");box.innerHTML="<b>"+name+"</b>"+DEFS[name];box.classList.add("show");}
     function hide(){chip.classList.remove("active");box.classList.remove("show");}
-    chip.addEventListener("mouseenter",show);
+    var coarse=matchMedia("(pointer:coarse)").matches;
+    if(!coarse){chip.addEventListener("mouseenter",show);chip.addEventListener("mouseleave",hide);}
     chip.addEventListener("focus",show);
-    chip.addEventListener("click",function(){box.classList.contains("show")&&box.textContent.indexOf(name)===0?hide():show();});
-    chip.addEventListener("mouseleave",hide);
+    chip.addEventListener("click",function(){
+      if(coarse){chip.classList.contains("active")?hide():show();}
+      else{box.classList.contains("show")&&box.textContent.indexOf(name)===0?hide():show();}
+    });
     chip.addEventListener("blur",hide);
   });
 });
