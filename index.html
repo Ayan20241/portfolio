@@ -1675,5 +1675,57 @@ if(hero){
 }
 })();
 </script>
+
+<script>
+/* Everything interactive on phone: touch tilt, tap counters/awards, dock swipe */
+(function(){
+"use strict";
+if(!matchMedia("(pointer:coarse)").matches)return;
+document.querySelectorAll(".exhibit,.log,.spec-row,.counter,.dossier").forEach(function(el){
+  el.addEventListener("touchstart",function(e){
+    var r=el.getBoundingClientRect(),t=e.touches[0];
+    var x=(t.clientX-r.left)/r.width-.5,y=(t.clientY-r.top)/r.height-.5;
+    el.style.transition="transform .18s ease";
+    el.style.transform="perspective(700px) rotateY("+(x*5)+"deg) rotateX("+(-y*5)+"deg) scale(.99)";
+  },{passive:true});
+  ["touchend","touchcancel"].forEach(function(ev){
+    el.addEventListener(ev,function(){el.style.transform="";},{passive:true});
+  });
+});
+document.querySelectorAll(".counter .num").forEach(function(n){
+  n.parentElement.addEventListener("click",function(){
+    var target=+n.dataset.count,suf=n.dataset.suffix||"",start=null;
+    function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/900);
+      n.textContent=Math.round(target*(1-Math.pow(1-p,3)))+suf;
+      if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+    if(navigator.vibrate)navigator.vibrate(10);
+  });
+});
+document.querySelectorAll(".awards span,.tags span").forEach(function(a){
+  a.addEventListener("click",function(){
+    a.style.transition="transform .35s cubic-bezier(.34,2,.4,1)";
+    a.style.transform="translateY(-6px) rotate(-2deg) scale(1.07)";
+    setTimeout(function(){a.style.transform="";},420);
+    if(navigator.vibrate)navigator.vibrate(8);
+  });
+});
+var dock=document.getElementById("dock"),dx0=null;
+if(dock){
+  dock.addEventListener("touchstart",function(e){dx0=e.touches[0].clientX;},{passive:true});
+  dock.addEventListener("touchend",function(e){
+    if(dx0===null)return;
+    var dx=e.changedTouches[0].clientX-dx0;dx0=null;
+    if(Math.abs(dx)<60)return;
+    var secs=["exhibits","instruments","audit","notes"],cur=0;
+    secs.forEach(function(id,i){var el=document.getElementById(id);
+      if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=i;});
+    var next=Math.max(0,Math.min(3,cur+(dx<0?1:-1)));
+    document.getElementById(secs[next]).scrollIntoView({behavior:"smooth"});
+    if(navigator.vibrate)navigator.vibrate(12);
+  },{passive:true});
+}
+})();
+</script>
 </body>
 </html>
