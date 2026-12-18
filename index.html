@@ -302,14 +302,10 @@ body.loading{overflow:hidden}
 .tools span.active{border-color:#ea580c!important;color:#ea580c!important;background:#fff7ed!important;transform:translateY(-2px)}
 @media(max-width:680px){.skill-def{grid-column:1/-1}}
 
-/* ---------- square cursor ---------- */
-#sqCursor{position:fixed;left:0;top:0;width:34px;height:34px;background:#fff;border-radius:50%;mix-blend-mode:difference;z-index:9999;pointer-events:none;
-  transform:translate(-50%,-50%);transition:width .25s cubic-bezier(.34,1.8,.4,1),height .25s cubic-bezier(.34,1.8,.4,1),background .25s,border-radius .25s;opacity:0}
-#sqCursor.on{opacity:1}
-#sqCursor.hovering{width:64px;height:64px}
-#sqCursor.down{width:22px;height:22px}
+/* ---------- trail cursor ---------- */
+.trail-dot{position:fixed;left:0;top:0;background:#000;border-radius:50%;z-index:9999;pointer-events:none;opacity:0}
 @media(pointer:fine){body,a,button,.tools span,.ex-shot{cursor:none}}
-@media(pointer:coarse){#sqCursor{display:none}}
+@media(pointer:coarse){.trail-dot{display:none}}
 </style>
 </head>
 <body class="loading">
@@ -1570,27 +1566,40 @@ document.querySelectorAll(".spec-row").forEach(function(row){
 </script>
 
 <script>
-/* Square cursor */
+/* Trail cursor: fading dots follow */
 (function(){
 "use strict";
 if(!matchMedia("(pointer:fine)").matches)return;
-var cur=document.createElement("div");cur.id="sqCursor";document.body.appendChild(cur);
-var x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,raf=0,rot=0;
+var N=14,dots=[],pts=[];
+for(var i=0;i<N;i++){
+  var d=document.createElement("div");d.className="trail-dot";
+  var size=Math.max(2,11-i*.75);
+  d.style.width=size+"px";d.style.height=size+"px";
+  document.body.appendChild(d);dots.push(d);pts.push({x:innerWidth/2,y:innerHeight/2});
+}
+var tx=innerWidth/2,ty=innerHeight/2,raf=0,down=false,hovering=false;
 function loop(){
-  x+=(tx-x)*.35;y+=(ty-y)*.35;
-  rot=0;
-  cur.style.transform="translate("+(x-0)+"px,"+(y-0)+"px) translate(-50%,-50%) rotate("+Math.min(rot,45)+"deg)";
-  if(Math.abs(tx-x)>.1||Math.abs(ty-y)>.1||rot>.5)raf=requestAnimationFrame(loop);else raf=0;
+  var px=tx,py=ty;
+  for(var i=0;i<N;i++){
+    var p=pts[i],ease=i===0?.45:.32;
+    p.x+=(px-p.x)*ease;p.y+=(py-p.y)*ease;
+    var scale=down?.6:(hovering&&i===0?2.6:1);
+    dots[i].style.transform="translate("+p.x+"px,"+p.y+"px) translate(-50%,-50%) scale("+scale+")";
+    dots[i].style.opacity=(1-i/N)*.95;
+    dots[i].style.background=hovering&&i===0?"#ea580c":"#000";
+    px=p.x;py=p.y;
+  }
+  raf=requestAnimationFrame(loop);
 }
 addEventListener("pointermove",function(e){
-  tx=e.clientX;ty=e.clientY;cur.classList.add("on");
+  tx=e.clientX;ty=e.clientY;
   var t=e.target.closest&&e.target.closest("a,button,.tools span,.ex-shot,.stamp,.awards span,.ev-chip");
-  cur.classList.toggle("hovering",!!t);
+  hovering=!!t;
   if(!raf)raf=requestAnimationFrame(loop);
 },{passive:true});
-addEventListener("pointerdown",function(){cur.classList.add("down");});
-addEventListener("pointerup",function(){cur.classList.remove("down");});
-document.documentElement.addEventListener("pointerleave",function(){cur.classList.remove("on");});
+addEventListener("pointerdown",function(){down=true;});
+addEventListener("pointerup",function(){down=false;});
+document.documentElement.addEventListener("pointerleave",function(){dots.forEach(function(d){d.style.opacity=0;});cancelAnimationFrame(raf);raf=0;});
 })();
 </script>
 </body>
