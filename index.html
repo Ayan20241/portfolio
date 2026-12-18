@@ -958,7 +958,7 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
 </script>
 <script>
 /* SwarmCursor (React Bits) adapted to vanilla JS:
-   count 800 desktop / 260 mobile, size 2.6, spread 90, swirl 0.6, click burst,
+   count 1730 desktop / 560 mobile, size 1.6, spread 200, swirl 1, click burst,
    black/gray particles, idle roam, targets pour-around. */
 (function(){
 "use strict";
@@ -968,7 +968,7 @@ if(!canvas||!canvas.getContext) return;
 var ctx=canvas.getContext("2d");
 if(!ctx) return;
 
-var SPREAD=90, SIZE=2.6, SWIRL=0.6;
+var SPREAD=200, SIZE=1.6, SWIRL=1;
 var W=0,H=0,DPR=1,particles=[],raf=0,running=false,last=0,time=0;
 var pointer={x:innerWidth/2,y:innerHeight/2,inside:false,lastMove:0};
 var anchor={x:pointer.x,y:pointer.y};
@@ -976,7 +976,7 @@ var hovered=null,burstAge=10;
 
 function count(){
   var mobile=Math.min(innerWidth,innerHeight)<768||window.matchMedia("(pointer: coarse)").matches;
-  return mobile?260:800;
+  return mobile?560:1730;
 }
 function seed(){
   particles=[];
