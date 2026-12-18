@@ -290,6 +290,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #000;outline-offset:3px;b
 @keyframes loaderFade{to{opacity:1}}
 body.loading{overflow:hidden}
 @media (prefers-reduced-motion:reduce){#loader{display:none}}
+
+/* ---------- skill definition textbox ---------- */
+.tools span{cursor:pointer}
+.skill-def{grid-column:2/-1;max-height:0;opacity:0;overflow:hidden;transform:translateY(-6px);
+  transition:max-height .4s cubic-bezier(.2,1,.3,1),opacity .3s,transform .35s,margin .35s,padding .35s;
+  background:#000;color:#fff;border-radius:12px;padding:0 18px;font-size:14.5px;line-height:1.6}
+.skill-def.show{max-height:90px;opacity:1;transform:none;margin-top:4px;padding:13px 18px}
+.skill-def b{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#cbd5e1;margin-right:10px}
+@media(max-width:680px){.skill-def{grid-column:1/-1}}
 </style>
 </head>
 <body class="loading">
@@ -1490,6 +1499,62 @@ function frame(now){
   },260);
 }
 requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+/* Skill chips: one-line definition in a textbox inside its instrument row */
+(function(){
+"use strict";
+var DEFS={
+"LLMs":"Large language models that understand and generate text — the brain behind QuadAgent's agents.",
+"LangGraph":"Framework for building multi-agent workflows as graphs — QuadAgent's planner, retriever, writer and critic run on it.",
+"RAG":"Retrieval-Augmented Generation — grounding AI answers in real retrieved sources instead of memory.",
+"Agentic AI":"AI systems that plan, use tools and check their own work in loops, not just reply once.",
+"Prompt Engg":"Designing instructions that make models behave reliably — structured outputs, verdict formats, guardrails.",
+"NLP":"Natural Language Processing — making computers read, classify and generate human language.",
+"Python":"My main backend and AI language — FastAPI services, agents, data work and DSA.",
+"FastAPI":"Fast Python web framework for APIs — powers QuadAgent and TourFlow backends.",
+"Node.js":"JavaScript on the server — APIs, realtime features and tooling.",
+"Express":"Minimal Node.js framework for building REST APIs quickly.",
+"SQL":"Querying and designing relational databases — joins, indexes, constraints.",
+"Supabase":"Open-source Firebase alternative — Postgres, auth and storage; runs all three exhibits.",
+"PostgreSQL":"The production-grade relational database under Supabase.",
+"MongoDB":"Document database for flexible, JSON-shaped data.",
+"React":"Component-based UI library — Locora and QuadAgent frontends.",
+"TypeScript":"Typed JavaScript that catches bugs before runtime.",
+"Next.js":"React framework with routing and SSR — TourFlow's frontend.",
+"Vite":"Lightning-fast frontend build tool and dev server.",
+"Tailwind":"Utility-first CSS for building clean interfaces fast.",
+"HTML/CSS":"The foundation of every page — semantic markup, layout, animation.",
+"Vercel":"Frontend hosting with auto-deploy on every git push.",
+"Render":"Backend hosting — QuadAgent's API runs here free.",
+"GitHub Actions":"CI/CD automation — tests and builds on every push.",
+"Supabase Auth":"Login system with Google OAuth and magic links.",
+"Razorpay":"Payment gateway — Locora's ticket bookings and refunds.",
+"Google OAuth":"Sign in with Google — secure login without passwords.",
+"PRDs":"Product requirement documents — specs before code, like AgentX's PRD/TRD.",
+"System Design":"Designing how systems scale — caching, queues, rate limits, trade-offs.",
+"Benchmarking / Evals":"Measuring AI quality with real numbers — QuadAgent's 50-question benchmark.",
+"Security Hardening":"Closing holes like SSRF, broken auth and rate-limit bypass — done on QuadAgent."
+};
+document.querySelectorAll(".spec-row").forEach(function(row){
+  var box=document.createElement("div");
+  box.className="skill-def";box.setAttribute("role","status");
+  row.appendChild(box);
+  row.querySelectorAll(".tools span").forEach(function(chip){
+    var name=chip.textContent.trim();
+    if(!DEFS[name])return;
+    chip.tabIndex=0;
+    function show(){box.innerHTML="<b>"+name+"</b>"+DEFS[name];box.classList.add("show");}
+    function hide(){box.classList.remove("show");}
+    chip.addEventListener("mouseenter",show);
+    chip.addEventListener("focus",show);
+    chip.addEventListener("click",function(){box.classList.contains("show")&&box.textContent.indexOf(name)===0?hide():show();});
+    chip.addEventListener("mouseleave",hide);
+    chip.addEventListener("blur",hide);
+  });
+});
 })();
 </script>
 </body>
