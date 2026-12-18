@@ -167,6 +167,12 @@ html{scroll-behavior:smooth}
 #notes .wrap{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.letterGlitch{display:none}}
 
+/* ---------- particles (React Bits Particles, vanilla) — introduction only ---------- */
+.hero{position:relative}
+#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero .meta-row,.hero .hero-grid{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){#particles{display:none}}
+
 
 
 /* ---------- animation pack: everything moves ---------- */
@@ -244,7 +250,7 @@ h1.claim{animation:riseIn 1s .15s cubic-bezier(.2,1.2,.3,1) both}
 </header>
 
 <main id="top">
-<div class="wrap hero">
+<div class="wrap hero"><canvas id="particles" aria-hidden="true"></canvas>
   <div class="meta-row">
     <span class="meta-id">Full Stack Developer — AI, Python<i>·</i>Mumbai, India</span>
     <span class="status-pill"><span class="pulse"></span>Open to work</span>
@@ -1215,6 +1221,109 @@ document.querySelectorAll("section").forEach(function(sec){
     el.style.transitionDelay=Math.min(i*90,450)+"ms";
   });
 });
+})();
+</script>
+<script>
+/* Particles (React Bits) adapted to vanilla JS — introduction (hero) only.
+   colors ["#000000","#000000","#262422"], count 200, spread 14.5, speed 0.36,
+   baseSize 40, glow 1.2, twinkle 0.5, parallax hover factor 1.8, shape square,
+   connections distance 240, drift forward speed 1.85, alphaParticles. */
+(function(){
+"use strict";
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var hero=document.querySelector(".hero"), canvas=document.getElementById("particles");
+if(!hero||!canvas) return;
+var ctx=canvas.getContext("2d"); if(!ctx) return;
+var COLORS=["#000000","#000000","#262422"], COUNT=innerWidth<680?110:200;
+var W=0,H=0,raf=0,last=0,clock=0,visible=false,pts=[],bursts=[];
+var mouse={x:0,y:0,inside:false}, par={x:0,y:0};
+function spawn(p,far){
+  p.x=(Math.random()*2-1)*1.15; p.y=(Math.random()*2-1)*1.15;
+  p.z=far?0.85+Math.random()*0.15:Math.random();
+  p.c=COLORS[(Math.random()*COLORS.length)|0];
+  p.seed=Math.random()*40; p.size=0.6+Math.random()*0.9;
+  return p;
+}
+function resize(){
+  var r=hero.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,1.5);
+  W=Math.max(1,r.width); H=Math.max(1,r.height);
+  canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(!pts.length) for(var i=0;i<COUNT;i++) pts.push(spawn({},false));
+  draw();
+}
+function project(p){
+  var scale=1/(0.25+p.z*1.6);
+  return {
+    x:W/2+(p.x*W*0.62+par.x*(1-p.z)*36)*scale,
+    y:H/2+(p.y*H*0.62+par.y*(1-p.z)*36)*scale,
+    s:Math.max(0.6,(40/14.5)*p.size*scale*0.55),
+    a:Math.max(0,Math.min(1,(1-p.z)*1.15))*0.75
+  };
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  var proj=pts.map(project), i,j;
+  /* connections */
+  ctx.lineWidth=1;
+  for(i=0;i<proj.length;i++) for(j=i+1;j<proj.length;j++){
+    var dx=proj[i].x-proj[j].x, dy=proj[i].y-proj[j].y, d2=dx*dx+dy*dy;
+    if(d2>240*240) continue;
+    var fade=1-Math.sqrt(d2)/240;
+    ctx.strokeStyle="rgba(0,0,0,"+(fade*fade*0.16*Math.min(proj[i].a,proj[j].a)).toFixed(3)+")";
+    ctx.beginPath(); ctx.moveTo(proj[i].x,proj[i].y); ctx.lineTo(proj[j].x,proj[j].y); ctx.stroke();
+  }
+  for(i=0;i<pts.length;i++){
+    var p=pts[i], q=proj[i];
+    if(q.x<-30||q.x>W+30||q.y<-30||q.y>H+30) continue;
+    var tw=1-0.5*0.6*(0.5+0.5*Math.sin(clock*(6+p.seed)+p.seed));
+    var flash=0;
+    bursts.forEach(function(b){
+      var d=Math.hypot(q.x-b.x,q.y-b.y), age=clock-b.t;
+      flash+=Math.exp(-Math.pow((d-age*520)/46,2))*(1-age)*(1-age);
+    });
+    var a=Math.min(1,q.a*tw*(1+flash*1.4));
+    /* glow */
+    ctx.fillStyle="rgba(0,0,0,"+(a*0.10*1.2).toFixed(3)+")";
+    var g=q.s*3.2; ctx.fillRect(q.x-g/2,q.y-g/2,g,g);
+    ctx.globalAlpha=a;
+    ctx.fillStyle=p.c;
+    var s=q.s*(1+Math.min(flash,1)*0.6);
+    ctx.fillRect(q.x-s/2,q.y-s/2,s,s); /* square */
+    ctx.globalAlpha=1;
+  }
+}
+function frame(now){
+  raf=0; if(!visible||document.hidden) return;
+  var dt=last?Math.min(0.05,(now-last)/1000):1/60; last=now; clock+=dt*0.36*3;
+  var tx=mouse.inside?-(mouse.x/W*2-1)*1.8*14:0, ty=mouse.inside?-(mouse.y/H*2-1)*1.8*14:0;
+  par.x+=(tx-par.x)*(1-Math.exp(-dt/0.35));
+  par.y+=(ty-par.y)*(1-Math.exp(-dt/0.35));
+  pts.forEach(function(p){
+    p.z-=dt*0.055*1.85; /* drift forward */
+    p.x+=Math.sin(clock+p.seed)*0.0006;
+    p.y+=Math.cos(clock*0.8+p.seed)*0.0006;
+    if(p.z<0.02) spawn(p,true);
+  });
+  bursts=bursts.filter(function(b){return clock-b.t<1.5;});
+  draw();
+  raf=requestAnimationFrame(frame);
+}
+function start(){ if(visible&&!raf&&!document.hidden){last=0;raf=requestAnimationFrame(frame);} }
+hero.addEventListener("pointermove",function(e){
+  var r=hero.getBoundingClientRect();
+  mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; mouse.inside=true; start();
+},{passive:true});
+hero.addEventListener("pointerleave",function(){mouse.inside=false;});
+hero.addEventListener("pointerdown",function(e){
+  var r=hero.getBoundingClientRect();
+  bursts.push({x:e.clientX-r.left,y:e.clientY-r.top,t:clock});
+  if(bursts.length>4) bursts.shift();
+  start();
+},{passive:true});
+new IntersectionObserver(function(es){visible=es.some(function(e){return e.isIntersecting;});if(visible){resize();start();}}).observe(hero);
+var rt=0; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(resize,150);});
+resize();
 })();
 </script>
 </body>
