@@ -994,8 +994,9 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
   function hide(){ box.classList.remove("show","pinned"); box.setAttribute("aria-hidden","true"); pinned=false; }
   document.querySelectorAll(".ex-shot").forEach(function(fig){
     if(fine){
-      fig.addEventListener("mouseenter",function(){ if(!pinned) show(fig,false); });
-      fig.addEventListener("mouseleave",function(){ if(!pinned) hide(); });
+      var hoverTimer=null;
+      fig.addEventListener("mouseenter",function(){ if(!pinned) hoverTimer=setTimeout(function(){ show(fig,false); },1000); });
+      fig.addEventListener("mouseleave",function(){ clearTimeout(hoverTimer); if(!pinned) hide(); });
     }
     fig.addEventListener("focus",function(){ if(fine && !pinned) show(fig,false); });
     fig.addEventListener("blur",function(){ if(!pinned) hide(); });
