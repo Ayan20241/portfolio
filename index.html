@@ -116,7 +116,6 @@ section{padding:140px 0 40px;position:relative}
     <a href="#instruments" data-sec="instruments"><b>02</b> Instruments</a>
     <a href="#audit" data-sec="audit"><b>03</b> Audit Log</a>
     <a href="#notes" data-sec="notes"><b>04</b> Field Notes</a>
-    <a href="#submit" data-sec="submit"><b>05</b> Submit Claim</a>
   </nav>
   <div id="vprog" aria-hidden="true">
     <span class="lbl">VERIFICATION</span>
@@ -353,25 +352,7 @@ section{padding:140px 0 40px;position:relative}
 .awards span{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:8px 14px;background:var(--surface)}
 .awards b{color:var(--teal)}
 
-/* ---------- submit a claim ---------- */
-.submit-panel{border:1px solid var(--line);background:var(--surface);display:grid;grid-template-columns:.9fr 1.1fr}
-.submit-left{padding:44px 40px;border-right:1px dashed var(--line)}
-.submit-left h3{font-family:var(--serif);font-weight:900;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.1}
-.submit-left h3 em{font-style:italic;color:var(--teal)}
-.submit-left p{color:var(--muted);margin:16px 0 26px}
-.direct{font-family:var(--mono);font-size:12.5px;line-height:2.3}
-.direct a{text-decoration:none;border-bottom:2px solid var(--teal);font-weight:700}
-.direct a:hover{color:var(--teal)}
-form.claim-form{padding:44px 40px;display:flex;flex-direction:column;gap:20px}
-.claim-form label{font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
-.claim-form input,.claim-form select,.claim-form textarea{width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);
-  background:var(--paper);border:1px solid var(--line);border-bottom:2px solid var(--ink);padding:12px 14px;border-radius:0}
-.claim-form textarea{resize:vertical;min-height:104px}
-.claim-form input:focus,.claim-form select:focus,.claim-form textarea:focus{outline:none;border-color:var(--teal);border-bottom-color:var(--teal);background:#141B33}
-.file-btn{align-self:flex-start;font-family:var(--mono);font-weight:800;letter-spacing:.18em;font-size:13px;cursor:pointer;
-  background:var(--ink);color:var(--paper);border:2px solid var(--ink);padding:16px 30px;transition:.2s;text-transform:uppercase}
-.file-btn:hover{background:var(--teal);border-color:var(--teal)}
-.form-note{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+
 footer{margin-top:140px;border-top:1px solid var(--line);padding:26px 0 40px}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
 .foot a{text-decoration:none;font-weight:700;color:var(--ink);margin-left:22px}
@@ -379,12 +360,11 @@ footer{margin-top:140px;border-top:1px solid var(--line);padding:26px 0 40px}
 
 /* ---------- responsive ---------- */
 @media(max-width:900px){
-  .hero-grid,.notes-grid,.submit-panel{grid-template-columns:1fr}
+  .hero-grid,.notes-grid{grid-template-columns:1fr}
   .ex-body{grid-template-columns:1fr}.ex-shot{margin:22px 22px 4px}
   .exhibit:nth-child(odd),.exhibit:nth-child(even){margin-left:0;margin-right:0}
   .spec-head{display:none}.spec-row{grid-template-columns:44px 1fr;gap:8px 16px}
   .spec-row .tools,.spec-row .meter{grid-column:2}
-  .submit-left{border-right:none;border-bottom:1px dashed var(--line)}
   .counters{grid-template-columns:1fr}.counter{border-right:none;border-bottom:1px dashed var(--line)}
   .counter:last-child{border-bottom:none}
 }
@@ -401,7 +381,6 @@ footer{margin-top:140px;border-top:1px solid var(--line);padding:26px 0 40px}
   section{padding:70px 0 20px}
   .sec-head{gap:16px}
   .log{padding-left:36px}.log .entry-no{display:none}
-  form.claim-form,.submit-left{padding:32px 24px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
@@ -466,36 +445,6 @@ footer{margin-top:140px;border-top:1px solid var(--line);padding:26px 0 40px}
   </div>
 </div></section>
 
-<section id="submit"><div class="wrap">
-  <div class="sec-head reveal">
-    <div class="sec-num">05</div>
-    <div><p class="kicker">Intake desk</p><h2>Submit a <em>claim</em></h2>
-    <p>Internship, collaboration, or a hard problem worth verifying — file it below. Response time is part of the record.</p></div>
-  </div>
-  <div class="submit-panel reveal">
-    <div class="submit-left">
-      <h3>Have a good idea?<br>Let's make it <em>real — and proven.</em></h3>
-      <p>Fastest route is email. The form simply pre-files your message with the right subject line.</p>
-      <p class="direct">
-        EMAIL<br><a href="mailto:ayan.work937@gmail.com">ayan.work937@gmail.com</a><br>
-        LINKEDIN<br><a href="https://www.linkedin.com/in/ayan-ansari-9773b72b2" target="_blank" rel="noopener">ayan-ansari-9773b72b2 ↗</a><br>
-        GITHUB<br><a href="https://github.com/Ayan20241" target="_blank" rel="noopener">Ayan20241 ↗</a><br>
-        RESUME<br><a href="Ayan_Ansari_Resume.pdf" target="_blank" rel="noopener">Ayan_Ansari_Resume.pdf ↗</a>
-      </p>
-    </div>
-    <form class="claim-form" id="claimForm">
-      <div><label for="f-name">Claimant name</label><input id="f-name" name="name" type="text" placeholder="Your name" required></div>
-      <div><label for="f-type">Claim type</label>
-        <select id="f-type" name="type">
-          <option>Internship opportunity</option><option>Collaboration</option>
-          <option>Freelance / project</option><option>Just saying hello</option>
-        </select></div>
-      <div><label for="f-msg">Statement of claim</label><textarea id="f-msg" name="message" placeholder="What are we building, and why will it work?" required></textarea></div>
-      <button class="file-btn" type="submit">File claim →</button>
-      <p class="form-note">Opens your mail app, pre-addressed. No data stored on this page.</p>
-    </form>
-  </div>
-</div></section>
 
 <footer><div class="wrap foot">
   <span>© 2026 Ansari Ayan · Mumbai, India · Report QA-2026-12</span>
@@ -561,7 +510,7 @@ document.querySelectorAll(".ticks").forEach(function(t){
 
 /* verification progress + scrollspy */
 var vfill=document.getElementById("vfill"), vpct=document.getElementById("vpct");
-var secs=["exhibits","instruments","audit","notes","submit"].map(function(id){return document.getElementById(id);});
+var secs=["exhibits","instruments","audit","notes"].map(function(id){return document.getElementById(id);});
 var navLinks=document.querySelectorAll("#rail nav a");
 function onScroll(){
   var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
@@ -603,16 +552,6 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
   addEventListener("keydown",function(e){ if(e.key==="Escape" && pinned) hide(); });
 })();
 
-/* submit-a-claim -> mailto */
-document.getElementById("claimForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  var name=document.getElementById("f-name").value.trim();
-  var type=document.getElementById("f-type").value;
-  var msg=document.getElementById("f-msg").value.trim();
-  var subject=encodeURIComponent("[Claim filed] "+type+" — "+name);
-  var body=encodeURIComponent(msg+"\n\n— "+name);
-  location.href="mailto:ayan.work937@gmail.com?subject="+subject+"&body="+body;
-});
 })();
 </script>
 </body>
