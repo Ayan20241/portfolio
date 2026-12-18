@@ -168,6 +168,12 @@ html.tc-hide,html.tc-hide *{cursor:none !important}
 /* ---------- light tunnel (React Bits LightTunnel, vanilla) — introduction only ---------- */
 #lightTunnel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 @media (prefers-reduced-motion:reduce){#lightTunnel{display:none}}
+
+/* ---------- antigravity (React Bits Antigravity, vanilla) — projects only ---------- */
+#exhibits{overflow:hidden}
+#antigravity{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#exhibits .wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){#antigravity{display:none}}
 </style>
 </head>
 <body>
@@ -329,7 +335,7 @@ html.tc-hide,html.tc-hide *{cursor:none !important}
 .spec-note b{color:var(--amber)}
 </style>
 
-<section id="exhibits"><div class="wrap">
+<section id="exhibits"><canvas id="antigravity" aria-hidden="true"></canvas><div class="wrap">
   <div class="sec-head reveal">
     <div class="sec-num">01</div>
     <div><p class="kicker">Evidence locker</p><h2>Exhibits, <em>not promises</em></h2>
@@ -1288,6 +1294,112 @@ hero.addEventListener("pointerleave",function(){mouse.inside=false;});
 hero.addEventListener("pointerdown",function(e){
   if(e.target.closest&&e.target.closest("a,button")) return;
   surge=time; start();
+},{passive:true});
+var rt=0; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(resize,150);});
+document.addEventListener("visibilitychange",start);
+resize();
+})();
+</script>
+<script>
+/* Antigravity (React Bits) adapted to vanilla JS — projects (#exhibits) only.
+   colors #000000/#94a3b8/#7eafff, colorMode flow, count 1000, magnetRadius 18,
+   ringRadius 16, particleSize 1, autoAnimate, clickRipple. */
+(function(){
+"use strict";
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var section=document.getElementById("exhibits"), canvas=document.getElementById("antigravity");
+if(!section||!canvas||!canvas.getContext) return;
+var ctx=canvas.getContext("2d"); if(!ctx) return;
+var COLORS=[[0,0,0],[148,163,184],[126,175,255]];
+var W=0,H=0,DPR=1,parts=[],raf=0,visible=false,last=0,time=0;
+var center={x:0,y:0}, mouse={x:0,y:0,inside:false,moved:-9999}, ripples=[];
+function count(){ return Math.min(innerWidth,innerHeight)<768?450:1000; }
+function seed(){
+  parts=[]; var n=count();
+  var cols=Math.max(1,Math.round(Math.sqrt(n*1.45))), rows=Math.ceil(n/cols);
+  for(var i=0;i<n;i++){
+    var row=Math.floor(i/cols), col=i%cols;
+    parts.push({
+      hx:(col+0.5+((row%2)-0.5)*0.5+(Math.random()-0.5)*0.49)/cols,
+      hy:(row+0.5+(Math.random()-0.5)*0.49)/rows,
+      z:Math.random(), phase:Math.random()*Math.PI*2
+    });
+  }
+}
+function resize(){
+  DPR=Math.min(window.devicePixelRatio||1,2);
+  W=section.clientWidth; H=section.clientHeight;
+  canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  if(!center.x){center.x=W/2;center.y=H/2;}
+  seed();
+}
+function flowColor(x,y){
+  var qx=x/Math.max(W,1)*6.7, qy=y/Math.max(H,1)*6.7, t=time*0.35;
+  var f=Math.sin(qx+t)+Math.cos(qy-1.23*t)+0.65*Math.sin(qx*0.7+qy*0.96-1.47*t);
+  var u=Math.max(0,Math.min(1,(f+1.4)/4.14))*(COLORS.length-1);
+  var i=Math.min(COLORS.length-2,Math.floor(u)), k=u-i, a=COLORS[i], b=COLORS[i+1];
+  return [Math.round(a[0]+(b[0]-a[0])*k),Math.round(a[1]+(b[1]-a[1])*k),Math.round(a[2]+(b[2]-a[2])*k)];
+}
+function frame(now){
+  raf=0; if(!visible||document.hidden) return;
+  var dt=last?Math.min(0.05,(now-last)/1000):1/60; last=now; time+=dt;
+  /* autoAnimate drift + pointer follow (lerp) */
+  var idleX=W*(0.5+0.15*Math.sin(time*0.83)+0.052*Math.sin(time*1.57));
+  var idleY=H*(0.5+0.14*Math.sin(time*1.08+0.6)+0.052*Math.sin(time*1.87));
+  var influence=mouse.inside?0.85*Math.exp(-Math.max(0,now-mouse.moved-1100)/2300):0;
+  var tx=idleX+(mouse.x-idleX)*influence, ty=idleY+(mouse.y-idleY)*influence;
+  var ease=1-Math.pow(0.95,dt*45);
+  center.x+=(tx-center.x)*ease; center.y+=(ty-center.y)*ease;
+  var unit=Math.min(W,H)/31.5, magnet=18*unit, ring=16*unit;
+  ctx.clearRect(0,0,W,H); ctx.lineCap="round";
+  ripples=ripples.filter(function(r){return time-r.t<1.2;});
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i];
+    var hx=p.hx*W+Math.sin(time*0.7+p.phase)*5;
+    var hy=p.hy*H+Math.cos(time*0.6+p.phase)*5;
+    var dx=hx-center.x, dy=hy-center.y, radius=Math.hypot(dx,dy)||0.001;
+    var ux=dx/radius, uy=dy/radius, angle=Math.atan2(uy,ux);
+    var wave=1+0.10*Math.sin(angle*3+time*1.35)+0.075*Math.sin(angle*2-time);
+    var infl=1-Math.min(1,Math.max(0,(radius/(magnet*wave)-0.56)/0.58));
+    var dist=radius*(1+0.29*infl); /* repel */
+    var x=center.x+ux*dist, y=center.y+uy*dist;
+    var band=Math.exp(-Math.pow((dist-ring*wave)/(ring*0.55),2));
+    var grow=0.12+0.88*band;
+    for(var r=0;r<ripples.length;r++){
+      var age=time-ripples[r].t, rd=Math.hypot(x-ripples[r].x,y-ripples[r].y);
+      var crest=Math.max(0,1-Math.abs(rd-age*420)/70)*(1-age/1.2);
+      if(crest>0){x+=(x-ripples[r].x)/(rd||1)*crest*22;y+=(y-ripples[r].y)/(rd||1)*crest*22;grow+=crest*0.7;}
+    }
+    var size=(2.2+3.2*grow)*(0.8+0.4*p.z)*(1+0.15*Math.sin(time*3+p.phase));
+    var alpha=0.05+0.5*grow;
+    var col=flowColor(x,y);
+    ctx.strokeStyle="rgba("+col[0]+","+col[1]+","+col[2]+","+alpha.toFixed(3)+")";
+    ctx.lineWidth=Math.max(0.7,size*0.42);
+    ctx.beginPath();
+    ctx.moveTo(x-ux*size*0.5,y-uy*size*0.5);
+    ctx.lineTo(x+ux*size*0.5,y+uy*size*0.5);
+    ctx.stroke();
+  }
+  raf=requestAnimationFrame(frame);
+}
+function start(){ if(visible&&!raf&&!document.hidden){last=0;raf=requestAnimationFrame(frame);} }
+new IntersectionObserver(function(en){
+  visible=en[0].isIntersecting;
+  if(visible) start(); else if(raf){cancelAnimationFrame(raf);raf=0;}
+},{threshold:0.02}).observe(section);
+section.addEventListener("pointermove",function(e){
+  var r=section.getBoundingClientRect();
+  mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top;
+  mouse.inside=true; mouse.moved=performance.now(); start();
+},{passive:true});
+section.addEventListener("pointerleave",function(){mouse.inside=false;});
+section.addEventListener("pointerdown",function(e){
+  if(e.target.closest&&e.target.closest("a,button")) return;
+  var r=section.getBoundingClientRect();
+  ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,t:time});
+  if(ripples.length>4) ripples.shift();
+  start();
 },{passive:true});
 var rt=0; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(resize,150);});
 document.addEventListener("visibilitychange",start);
