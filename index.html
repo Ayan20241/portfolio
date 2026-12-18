@@ -176,11 +176,35 @@ section{padding:140px 0 40px;position:relative}
 .ex-top .ex-id{color:var(--teal);font-weight:800}
 .ex-top .ex-verdict{border:1px solid var(--teal);color:var(--teal);font-weight:600;padding:4px 12px;border-radius:3px}
 .ex-body{display:grid;grid-template-columns:1.05fr .95fr;gap:0}
-.ex-shot{position:relative;overflow:hidden;min-height:300px;border-right:1px solid var(--line)}
-.ex-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s ease}
-.exhibit:hover .ex-shot img{transform:scale(1.045)}
-.ex-shot figcaption{position:absolute;left:14px;bottom:14px;background:var(--ink);color:var(--paper);
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;padding:5px 10px;text-transform:uppercase}
+.ex-shot{position:relative;align-self:center;margin:28px 0 28px 28px;padding:10px;background:var(--paper);
+  border:1px solid var(--line);cursor:zoom-in;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.ex-shot img{display:block;width:100%;height:auto;aspect-ratio:1100/688;object-fit:contain;background:#0B0F16}
+.ex-shot figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.ex-shot figcaption .hint{color:var(--teal)}
+.ex-shot:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+  .exhibit:hover .ex-shot,.ex-shot:focus-visible{transform:translateY(-14px) scale(1.05);z-index:6;
+    border-color:rgba(94,205,200,.6);box-shadow:0 30px 60px rgba(0,0,0,.55)}
+}
+/* floating full-view panel */
+#shotFloat{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;
+  padding:28px;pointer-events:none;opacity:0;transition:opacity .35s ease}
+#shotFloat::before{content:"";position:absolute;inset:0;background:rgba(8,11,18,.72)}
+#shotFloat .panel{position:relative;width:min(880px,94vw);max-height:92vh;overflow:auto;background:var(--surface);
+  border:1px solid var(--line);padding:12px;transform:translateY(26px) scale(.96);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#shotFloat.show{opacity:1}
+#shotFloat.show .panel{transform:translateY(0) scale(1)}
+#shotFloat img{display:block;width:100%;height:auto;object-fit:contain;background:#0B0F16}
+#shotFloat .cap{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:12px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+#shotFloat .close{display:none;font-family:var(--mono);font-size:11px;letter-spacing:.1em;cursor:pointer;
+  background:none;border:1px solid var(--line);color:var(--ink);padding:8px 14px}
+#shotFloat.pinned{pointer-events:auto}
+#shotFloat.pinned .close{display:block}
+@media(prefers-reduced-motion:reduce){#shotFloat,#shotFloat .panel,.ex-shot{transition:none}
+  #shotFloat .panel{transform:none}}
 .ex-info{padding:38px 40px 36px}
 .ex-info h3{font-family:var(--serif);font-weight:900;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.08}
 .ex-info h3 em{font-style:italic;color:var(--teal)}
@@ -228,7 +252,7 @@ section{padding:140px 0 40px;position:relative}
   <article class="exhibit reveal">
     <div class="ex-top"><span class="ex-id">Exhibit A — Flagship</span><span>Filed 2026 · Live system</span><span class="ex-verdict">✓ Verified</span></div>
     <div class="ex-body">
-      <figure class="ex-shot"><img src="quadagent.jpg" alt="QuadAgent landing page screenshot" loading="lazy"><figcaption>Fig. A — quadagent.vercel.app</figcaption></figure>
+      <figure class="ex-shot" tabindex="0" role="button" aria-label="View QuadAgent landing page screenshot full size" data-full="quadagent.jpg" data-cap="Fig. A — quadagent.vercel.app"><img src="quadagent.jpg" alt="QuadAgent landing page screenshot" loading="lazy" width="1100" height="688"><figcaption><span>Fig. A — quadagent.vercel.app</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
       <div class="ex-info">
         <h3>QuadAgent — research that <em>checks itself</em></h3>
         <p class="ex-claim">CLAIM: “AI answers hallucinate citations.”<br>RESPONSE: <b>planner → retriever → writer → critic</b>; every published claim quotes its source verbatim and survives an adversarial panel. Unsupported claims are dropped and disclosed.</p>
@@ -243,7 +267,7 @@ section{padding:140px 0 40px;position:relative}
   <article class="exhibit reveal">
     <div class="ex-top"><span class="ex-id">Exhibit B — Team build</span><span>VecnaVerse · 36 hours</span><span class="ex-verdict">✓ Top 40</span></div>
     <div class="ex-body">
-      <figure class="ex-shot"><img src="locora.jpg" alt="Locora landing page screenshot" loading="lazy"><figcaption>Fig. B — locora-hyperlocal.vercel.app</figcaption></figure>
+      <figure class="ex-shot" tabindex="0" role="button" aria-label="View Locora landing page screenshot full size" data-full="locora.jpg" data-cap="Fig. B — locora-hyperlocal.vercel.app"><img src="locora.jpg" alt="Locora landing page screenshot" loading="lazy" width="1100" height="688"><figcaption><span>Fig. B — locora-hyperlocal.vercel.app</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
       <div class="ex-info">
         <h3>Locora — events in your <em>neighbourhood</em></h3>
         <p class="ex-claim">CLAIM: “Local events are hard to discover and trust.”<br>RESPONSE: <b>SmartMatch recommendations</b>, Razorpay payments with refunds, Google sign-in, real-time chat and an organiser dashboard.</p>
@@ -258,7 +282,7 @@ section{padding:140px 0 40px;position:relative}
   <article class="exhibit reveal">
     <div class="ex-top"><span class="ex-id">Exhibit C — Product build</span><span>Full-stack · AI itineraries</span><span class="ex-verdict">✓ Shipped</span></div>
     <div class="ex-body">
-      <figure class="ex-shot"><img src="tourflow.jpg" alt="TourFlow AI landing page screenshot" loading="lazy"><figcaption>Fig. C — TourFlow AI</figcaption></figure>
+      <figure class="ex-shot" tabindex="0" role="button" aria-label="View TourFlow AI landing page screenshot full size" data-full="tourflow.jpg" data-cap="Fig. C — TourFlow AI"><img src="tourflow.jpg" alt="TourFlow AI landing page screenshot" loading="lazy" width="1100" height="688"><figcaption><span>Fig. C — TourFlow AI</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
       <div class="ex-info">
         <h3>TourFlow AI — trips planned <em>by persona</em></h3>
         <p class="ex-claim">CLAIM: “Trip planning means 40 open tabs.”<br>RESPONSE: <b>persona-based itineraries</b> generated against a real budget, with authenticated saved trips.</p>
@@ -356,7 +380,7 @@ footer{margin-top:140px;border-top:1px solid var(--line);padding:26px 0 40px}
 /* ---------- responsive ---------- */
 @media(max-width:900px){
   .hero-grid,.notes-grid,.submit-panel{grid-template-columns:1fr}
-  .ex-body{grid-template-columns:1fr}.ex-shot{min-height:220px;border-right:none;border-bottom:1px solid var(--line)}
+  .ex-body{grid-template-columns:1fr}.ex-shot{margin:22px 22px 4px}
   .exhibit:nth-child(odd),.exhibit:nth-child(even){margin-left:0;margin-right:0}
   .spec-head{display:none}.spec-row{grid-template-columns:44px 1fr;gap:8px 16px}
   .spec-row .tools,.spec-row .meter{grid-column:2}
@@ -478,6 +502,10 @@ footer{margin-top:140px;border-top:1px solid var(--line);padding:26px 0 40px}
   <span><a href="https://github.com/Ayan20241" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/ayan-ansari-9773b72b2" target="_blank" rel="noopener">LinkedIn</a><a href="Ayan_Ansari_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="#top">Back to claim ↑</a></span>
 </div></footer>
 </main>
+<div id="shotFloat" aria-hidden="true"><div class="panel" role="dialog" aria-label="Full landing page view">
+<img id="shotFloatImg" src="" alt="Full landing page screenshot">
+<div class="cap"><span id="shotFloatCap"></span><button class="close" id="shotFloatClose" type="button">Close ✕</button></div>
+</div></div>
 
 <script>
 (function(){
@@ -544,6 +572,36 @@ function onScroll(){
   navLinks.forEach(function(a){ a.classList.toggle("active", a.dataset.sec===current); });
 }
 addEventListener("scroll",onScroll,{passive:true}); onScroll();
+
+/* landing-page float: hover/focus preview (desktop), tap to pin (touch) */
+(function(){
+  var box=document.getElementById("shotFloat"), img=document.getElementById("shotFloatImg"),
+      cap=document.getElementById("shotFloatCap"), closeBtn=document.getElementById("shotFloatClose");
+  var pinned=false, fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+  function show(fig,pin){
+    img.src=fig.dataset.full; img.alt=fig.querySelector("img").alt;
+    cap.textContent=fig.dataset.cap;
+    box.classList.add("show"); box.setAttribute("aria-hidden","false");
+    pinned=!!pin; box.classList.toggle("pinned",pinned);
+    if(pinned) closeBtn.focus();
+  }
+  function hide(){ box.classList.remove("show","pinned"); box.setAttribute("aria-hidden","true"); pinned=false; }
+  document.querySelectorAll(".ex-shot").forEach(function(fig){
+    if(fine){
+      fig.addEventListener("mouseenter",function(){ if(!pinned) show(fig,false); });
+      fig.addEventListener("mouseleave",function(){ if(!pinned) hide(); });
+    }
+    fig.addEventListener("focus",function(){ if(fine && !pinned) show(fig,false); });
+    fig.addEventListener("blur",function(){ if(!pinned) hide(); });
+    fig.addEventListener("click",function(){ pinned ? hide() : show(fig,true); });
+    fig.addEventListener("keydown",function(e){
+      if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pinned ? hide() : show(fig,true); }
+    });
+  });
+  closeBtn.addEventListener("click",hide);
+  box.addEventListener("click",function(e){ if(pinned && e.target===box) hide(); });
+  addEventListener("keydown",function(e){ if(e.key==="Escape" && pinned) hide(); });
+})();
 
 /* submit-a-claim -> mailto */
 document.getElementById("claimForm").addEventListener("submit",function(e){
