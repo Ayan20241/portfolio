@@ -128,11 +128,8 @@ section{padding:140px 0 40px;position:relative}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 
-/* footer scramble + floating OPEN pill */
+/* footer scramble */
 .foot-links a .scr{display:inline-block}
-#openPill{position:fixed;left:0;top:0;z-index:60;pointer-events:none;background:#fff;color:#10141C;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.18em;padding:7px 13px;border-radius:999px;opacity:0;transform:translate(-50%,-140%) scale(.7);transition:opacity .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
-#openPill.on{opacity:1;transform:translate(-50%,-140%) scale(1)}
-@media (prefers-reduced-motion:reduce){#openPill{display:none}}
 </style>
 </head>
 <body>
@@ -596,7 +593,6 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
   <span>© 2026 Ansari Ayan · Mumbai, India · Report QA-2026-12</span>
 </div></footer>
 </main>
-<div id="openPill" aria-hidden="true">OPEN ↗</div>
 <nav id="dock" aria-label="Sections">
   <a href="#exhibits" data-sec="exhibits"><b>01</b>Exhibits</a>
   <a href="#instruments" data-sec="instruments"><b>02</b>Toolkit</a>
@@ -908,7 +904,6 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
 
 /* footer links: scramble letters + floating OPEN pill follows cursor */
 (function(){
-  var pill=document.getElementById("openPill");
   var chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#%&";
   document.querySelectorAll(".foot-links a").forEach(function(a){
     var label=a.textContent.trim();
@@ -929,9 +924,8 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
       }
       raf=requestAnimationFrame(frame);
     }
-    a.addEventListener("mouseenter",function(){ scramble(); pill.classList.add("on"); });
-    a.addEventListener("mousemove",function(e){ pill.style.left=e.clientX+"px"; pill.style.top=e.clientY+"px"; });
-    a.addEventListener("mouseleave",function(){ pill.classList.remove("on"); span.textContent=label; });
+    a.addEventListener("mouseenter",scramble);
+    a.addEventListener("mouseleave",function(){ span.textContent=label; });
     a.addEventListener("focus",scramble);
   });
 })();
