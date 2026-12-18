@@ -31,30 +31,35 @@ a{color:inherit}
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#3A4F6E;border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--teal)}
 
 
-/* ---------- left rail ---------- */
-#rail{position:fixed;left:0;top:0;bottom:0;width:78px;z-index:100;border-right:1px solid var(--line);
-  background:rgba(16,20,28,.94);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;padding:18px 0}
-#rail .mark{font-family:var(--serif);font-weight:900;font-size:22px;line-height:1;text-decoration:none}
+/* ---------- left rail (simple, readable) ---------- */
+#rail{position:fixed;left:0;top:0;bottom:0;width:188px;z-index:100;border-right:1px solid var(--line);
+  background:rgba(16,20,28,.96);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:stretch;
+  padding:24px 18px 20px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+#rail::-webkit-scrollbar{display:none}
+#rail .mark{font-family:var(--serif);font-weight:900;font-size:26px;line-height:1;text-decoration:none}
 #rail .mark em{color:var(--teal);font-style:normal}
-#rail nav{margin-top:44px;display:flex;flex-direction:column;gap:30px}
-#rail nav a{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:10px;letter-spacing:.18em;
-  text-decoration:none;color:var(--muted);text-transform:uppercase;position:relative;padding:2px 0}
-#rail nav a b{color:var(--teal);font-weight:800}
-#rail nav a.active{color:var(--ink)}
-#rail nav a.active::after{content:"";position:absolute;right:-13px;top:0;bottom:0;width:2px;background:var(--teal)}
-#vprog{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:8px}
-#vprog .track{width:2px;height:110px;background:var(--line);position:relative;overflow:hidden}
-#vprog .fill{position:absolute;top:0;left:0;width:100%;height:0;background:var(--teal)}
-#vprog .pct{font-family:var(--mono);font-size:9px;color:var(--teal);letter-spacing:.1em}
-#vprog .lbl{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:var(--muted)}
-#rail .cv{margin-top:20px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.14em;text-decoration:none;
-  border:1.5px solid var(--ink);padding:8px 7px;writing-mode:vertical-rl;transform:rotate(180deg);transition:.2s;background:var(--surface)}
-#rail .cv:hover{background:var(--teal);border-color:var(--teal);color:#fff}
-main{position:relative;z-index:1;margin-left:78px}
+#rail .who{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px;line-height:1.7}
+#rail nav{margin-top:36px;display:flex;flex-direction:column;gap:4px}
+#rail nav a{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:15px;font-weight:700;
+  text-decoration:none;color:var(--muted);padding:11px 12px;border-radius:10px;position:relative;transition:color .2s,background .2s}
+#rail nav a b{font-family:var(--mono);font-size:10px;font-weight:800;color:var(--teal);letter-spacing:.08em}
+#rail nav a:hover{color:var(--ink);background:rgba(94,205,200,.07)}
+#rail nav a.active{color:var(--ink);background:var(--teal-soft)}
+#rail nav a.active::before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:3px;border-radius:3px;background:var(--teal)}
+#vprog{margin-top:auto;padding-top:28px}
+#vprog .lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+#vprog .pct{color:var(--teal);font-weight:800}
+#vprog .track{height:4px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+#vprog .fill{position:absolute;left:0;top:0;height:100%;width:0;background:var(--teal);border-radius:4px;transition:width .15s linear}
+#rail .cv{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;
+  font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.14em;text-decoration:none;
+  border:1.5px solid var(--teal);border-radius:10px;padding:10px 12px;transition:.2s;background:var(--teal-soft);color:var(--ink)}
+#rail .cv:hover{background:var(--teal);color:#10141C}
+main{position:relative;z-index:1;margin-left:188px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 44px}
 
 /* ---------- report header / hero ---------- */
-.hero{padding:48px 0 110px;position:relative}
+.hero{padding:48px 44px 110px;position:relative}
 .meta-row{display:flex;flex-wrap:wrap;gap:10px 34px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding:14px 0}
 .meta-row b{color:var(--ink)} .meta-row .dot{color:var(--teal)}
@@ -128,16 +133,16 @@ section{padding:140px 0 40px;position:relative}
 
 <header id="rail">
   <a class="mark" href="#top" aria-label="Ansari Ayan home">A<em>.</em>A</a>
+  <p class="who">Ansari Ayan<br>Full Stack · AI</p>
   <nav aria-label="Sections">
-    <a href="#exhibits" data-sec="exhibits"><b>01</b> Exhibits</a>
-    <a href="#instruments" data-sec="instruments"><b>02</b> Instruments</a>
-    <a href="#audit" data-sec="audit"><b>03</b> Audit Log</a>
-    <a href="#notes" data-sec="notes"><b>04</b> Field Notes</a>
+    <a href="#exhibits" data-sec="exhibits"><b>01</b> Projects</a>
+    <a href="#instruments" data-sec="instruments"><b>02</b> Skills</a>
+    <a href="#audit" data-sec="audit"><b>03</b> Experience</a>
+    <a href="#notes" data-sec="notes"><b>04</b> About</a>
   </nav>
   <div id="vprog" aria-hidden="true">
-    <span class="lbl">VERIFICATION</span>
+    <span class="lbl"><span>Verified</span><span class="pct" id="vpct">0%</span></span>
     <div class="track"><div class="fill" id="vfill"></div></div>
-    <span class="pct" id="vpct">0%</span>
   </div>
   <a class="cv" href="Ayan_Ansari_Resume.pdf" target="_blank" rel="noopener">RESUME ↗</a>
   <div id="mprog" aria-hidden="true"></div>
@@ -478,6 +483,7 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){.ripple{display:none}.pressable:active{transform:none}}
 
 /* ---------- responsive ---------- */
+@media(max-width:900px) and (min-width:681px){#rail{width:168px;padding:20px 14px}main{margin-left:168px}}
 @media(max-width:900px){
   .hero-grid,.notes-grid{grid-template-columns:1fr}
   .ex-body{grid-template-columns:1fr}.ex-shot{margin:22px 22px 4px}
@@ -488,15 +494,16 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
   .counter:last-child{border-bottom:none}
 }
 @media(max-width:680px){
-  #rail{left:0;right:0;top:0;bottom:auto;width:auto;height:58px;flex-direction:row;padding:0 16px;border-right:none;border-bottom:1px solid var(--line)}
+  #rail{left:0;right:0;top:0;bottom:auto;width:auto;height:58px;flex-direction:row;align-items:center;padding:0 16px;overflow:visible;border-right:none;border-bottom:1px solid var(--line)}
   #rail nav{margin:0 0 0 auto;flex-direction:row;gap:16px}
-  #rail nav a{writing-mode:horizontal-tb;transform:none;font-size:0;letter-spacing:0;padding:6px 4px}
+  #rail .who{display:none}
   #rail nav a b{font-size:12px}
   #rail nav a.active::after{display:none}
   #vprog{display:none}
-  #rail .cv{writing-mode:horizontal-tb;transform:none;margin:0 0 0 14px;padding:7px 10px}
+  #rail .cv{margin:0 0 0 auto;padding:7px 12px;min-height:40px}
   main{margin-left:0;padding-top:58px}
   .wrap{padding:0 20px}
+  .hero{padding-left:20px;padding-right:20px}
   section{padding:70px 0 20px}
   .sec-head{gap:16px}
   .log{padding-left:36px}.log .entry-no{display:none}
@@ -509,7 +516,7 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
 
 @media(max-width:680px){
   #rail nav{display:none}
-  #rail .cv{margin-left:auto;transform:none;writing-mode:horizontal-tb;min-height:44px;display:flex;align-items:center}
+  #rail .cv{margin-left:auto;min-height:44px}
   .ev-chip{gap:7px}
 }
 
@@ -663,7 +670,7 @@ var navLinks=document.querySelectorAll("#rail nav a");
 function onScroll(){
   var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
   var p=max>0?Math.round(h.scrollTop/max*100):0;
-  if(vfill)vfill.style.height=p+"%"; if(vpct)vpct.textContent=p+"%";
+  if(vfill)vfill.style.width=p+"%"; if(vpct)vpct.textContent=p+"%";
   var current=null;
   secs.forEach(function(s){ if(s && s.getBoundingClientRect().top<innerHeight*.45) current=s.id; });
   navLinks.forEach(function(a){ a.classList.toggle("active", a.dataset.sec===current); });
