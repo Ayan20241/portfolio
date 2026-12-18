@@ -371,6 +371,22 @@ h1.claim .caret{background:#000}
 #rail nav a:hover .nav-arrow,#rail nav a.active .nav-arrow{opacity:1;transform:none}
 .rail-clock{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:#a1a1aa;margin:16px 2px 0;text-transform:uppercase}
 @media(max-width:680px){.rail-clock{display:none}.rail-avatar{width:34px;height:34px}}
+
+/* ---------- phone interactivity ---------- */
+#mprog{position:fixed;left:0;top:0;height:3px;background:#000;z-index:300;width:0}
+@media(min-width:681px){#mprog{display:none}}
+#toTop{position:fixed;right:16px;bottom:92px;z-index:290;width:50px;height:50px;border-radius:50%;border:1px solid #000;background:#000;color:#fff;font-size:20px;display:none;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.22);transition:transform .3s cubic-bezier(.34,1.8,.4,1)}
+#toTop.show{display:flex}
+#toTop:active{transform:scale(.88)}
+@media(min-width:681px){#toTop{display:none!important}}
+@media(max-width:680px){
+  .exhibit,.spec-row,.log,.counter,.dossier{transition:transform .25s ease}
+  .exhibit:active,.log:active,.counter:active{transform:scale(.985)}
+  .skill-chip{min-height:44px;display:inline-flex;align-items:center}
+  .cites a{min-height:48px;display:inline-flex;align-items:center;padding:12px 20px}
+  .foot-links a{min-height:48px;display:inline-flex;align-items:center}
+  #dock{box-shadow:0 -8px 30px rgba(0,0,0,.08)}
+}
 </style>
 </head>
 <body class="loading">
@@ -842,6 +858,7 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
 </div></footer>
 </div>
 </main>
+<button id="toTop" aria-label="Back to top">↑</button>
 <nav id="dock" aria-label="Sections">
   <a href="#exhibits" data-sec="exhibits"><b>01</b>Projects</a>
   <a href="#instruments" data-sec="instruments"><b>02</b>Skills</a>
@@ -1583,6 +1600,37 @@ addEventListener("keydown",function(e){
   var i=["1","2","3","4"].indexOf(e.key);
   if(i>=0){var t=document.getElementById(secs[i]);if(t)t.scrollIntoView({behavior:"smooth"});}
 });
+})();
+</script>
+
+<script>
+/* Phone interactivity: progress bar, back-to-top, haptics, swipe sections */
+(function(){
+"use strict";
+var bar=document.getElementById("mprog"),top=document.getElementById("toTop");
+addEventListener("scroll",function(){
+  var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  if(bar)bar.style.width=(p*100)+"%";
+  if(top)top.classList.toggle("show",h.scrollTop>700);
+},{passive:true});
+if(top)top.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"});if(navigator.vibrate)navigator.vibrate(10);});
+document.querySelectorAll("#dock a,.skill-chip,.cites a").forEach(function(a){
+  a.addEventListener("click",function(){if(navigator.vibrate)navigator.vibrate(8);});
+});
+/* swipe left/right on hero jumps to projects / about */
+var x0=null,y0=null,hero=document.querySelector(".hero");
+if(hero){
+  hero.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  hero.addEventListener("touchend",function(e){
+    if(x0===null)return;
+    var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
+    if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.6){
+      var t=document.getElementById(dx<0?"exhibits":"notes");
+      if(t){t.scrollIntoView({behavior:"smooth"});if(navigator.vibrate)navigator.vibrate(12);}
+    }
+    x0=null;
+  },{passive:true});
+}
 })();
 </script>
 </body>
