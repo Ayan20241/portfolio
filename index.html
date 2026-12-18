@@ -362,6 +362,16 @@ h1.claim .caret{background:#000}
 #rail .cv{background:#000;color:#fff;border:1px solid #000;border-radius:999px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;padding:14px 18px;text-align:center;transition:transform .3s cubic-bezier(.34,1.8,.4,1),background .3s,color .3s}
 #rail .cv:hover{background:#fff;color:#000;transform:translateY(-2px)}
 @media(max-width:680px){.rail-socials{display:none}#rail .who{display:none}}
+
+/* ---------- rail enhance more ---------- */
+#rail .mark{display:flex;align-items:center;gap:12px}
+.rail-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:top;filter:grayscale(1);border:1.5px solid #000;transition:transform .4s cubic-bezier(.34,1.8,.4,1),filter .4s}
+#rail .mark:hover .rail-avatar{transform:rotate(-6deg) scale(1.08);filter:grayscale(0)}
+#rail nav a{display:flex;align-items:center}
+#rail nav a .nav-arrow{margin-left:auto;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s;font-size:14px}
+#rail nav a:hover .nav-arrow,#rail nav a.active .nav-arrow{opacity:1;transform:none}
+.rail-clock{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:#a1a1aa;margin:16px 2px 0;text-transform:uppercase}
+@media(max-width:680px){.rail-clock{display:none}.rail-avatar{width:34px;height:34px}}
 </style>
 </head>
 <body class="loading">
@@ -375,13 +385,13 @@ h1.claim .caret{background:#000}
 
 
 <header id="rail">
-  <a class="mark" href="#top" aria-label="Ayan Ansari home">A<em>.</em>A</a>
+  <a class="mark" href="#top" aria-label="Ayan Ansari home"><img src="profile.jpg" alt="" class="rail-avatar">A<em>.</em>A</a>
   <p class="who">Ayan Ansari<span>AI Full Stack Developer</span><span class="rail-status"><i></i>Open to work · Mumbai</span></p>
   <nav aria-label="Sections">
-    <a href="#exhibits" data-sec="exhibits"><b>01</b> Projects</a>
-    <a href="#instruments" data-sec="instruments"><b>02</b> Skills</a>
-    <a href="#audit" data-sec="audit"><b>03</b> Experience</a>
-    <a href="#notes" data-sec="notes"><b>04</b> About</a>
+    <a href="#exhibits" data-sec="exhibits"><b>01</b> Projects<span class="nav-arrow">→</span></a>
+    <a href="#instruments" data-sec="instruments"><b>02</b> Skills<span class="nav-arrow">→</span></a>
+    <a href="#audit" data-sec="audit"><b>03</b> Experience<span class="nav-arrow">→</span></a>
+    <a href="#notes" data-sec="notes"><b>04</b> About<span class="nav-arrow">→</span></a>
   </nav>
   <div id="vprog" aria-hidden="true">
     <span class="lbl"><span>Scrolled</span><span class="pct" id="vpct">0%</span></span>
@@ -393,6 +403,7 @@ h1.claim .caret{background:#000}
     <a href="mailto:ayan.work937@gmail.com">Email ↗</a>
   </div>
   <a class="cv" href="Ayan_Ansari_Resume.pdf" target="_blank" rel="noopener">Resume <span>↗</span></a>
+  <p class="rail-clock"><span id="railClock">Mumbai --:--</span><span>© 2026</span></p>
   <div id="mprog" aria-hidden="true"></div>
 </header>
 
@@ -1556,6 +1567,24 @@ addEventListener("pointermove",function(e){
 addEventListener("pointerdown",function(){cur.classList.add("down");});
 addEventListener("pointerup",function(){cur.classList.remove("down");});
 document.documentElement.addEventListener("pointerleave",function(){cur.classList.remove("on");});
+})();
+</script>
+
+<script>
+/* Rail live Mumbai clock + number-key navigation */
+(function(){
+"use strict";
+var el=document.getElementById("railClock");
+function tick(){
+  if(el)el.textContent="Mumbai "+new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:true}).toUpperCase();
+}
+tick();setInterval(tick,30000);
+var secs=["exhibits","instruments","audit","notes"];
+addEventListener("keydown",function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var i=["1","2","3","4"].indexOf(e.key);
+  if(i>=0){var t=document.getElementById(secs[i]);if(t)t.scrollIntoView({behavior:"smooth"});}
+});
 })();
 </script>
 </body>
