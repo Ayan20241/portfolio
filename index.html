@@ -358,10 +358,43 @@ section{padding:140px 0 40px;position:relative}
       <p class="tools"><span>PRDs</span><span>System Design</span><span>Benchmarking / Evals</span><span>Security Hardening</span></p>
       <div class="meter">Measured, not claimed<div class="ticks" data-on="7"></div></div></div>
   </div>
+  <div class="spec-dots" id="specDots" aria-hidden="true"></div>
   <p class="spec-note">⚠ Calibration note: <b>no instrument listed here is untested</b> — if it isn't in a shipped exhibit, it isn't on the sheet.</p>
 </div></section>
 
 <style>
+
+/* ---------- heading word reveal + scanline, audit line draw, instruments snap ---------- */
+.sec-head h2 .hw{display:inline-block;opacity:0;transform:translateY(18px) rotate(1.5deg);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.25,1)}
+.sec-head.in h2 .hw{opacity:1;transform:none}
+.sec-head{position:relative}
+.sec-head::after{content:"";position:absolute;left:0;bottom:-18px;height:2px;width:100%;
+  background:linear-gradient(90deg,var(--teal),transparent);transform:scaleX(0);transform-origin:left;
+  transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .15s}
+.sec-head.in::after{transform:scaleX(1)}
+.audit{position:relative}
+.audit::before{content:"";position:absolute;left:-1px;top:0;width:2px;height:100%;background:var(--teal);
+  transform:scaleY(0);transform-origin:top;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.audit.drawn::before{transform:scaleY(1)}
+.log::before{transition:transform .45s cubic-bezier(.2,1.8,.3,1),background .3s}
+.log.in::before{transform:scale(1.25);background:var(--teal)}
+.spec-dots{display:none}
+@media(max-width:680px){
+  .spec{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;border:none;background:none;gap:14px;padding:4px 2px 10px;margin:0 -20px;padding-left:20px;padding-right:20px}
+  .spec::-webkit-scrollbar{display:none}
+  .spec-row{flex:0 0 84%;scroll-snap-align:center;background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;padding:26px 22px;grid-template-columns:44px 1fr}
+  .spec-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+  .spec-dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:.3s}
+  .spec-dots i.on{background:var(--teal);width:22px;border-radius:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sec-head h2 .hw{opacity:1;transform:none;transition:none}
+  .sec-head::after,.audit::before{transition:none;transform:none}
+}
+
 /* ---------- audit log ---------- */
 .audit{border-left:1px solid var(--line);margin-left:12px}
 .log{position:relative;padding:6px 0 44px 52px}
@@ -797,6 +830,51 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
   }
   panel.addEventListener("pointerup",endDrag);
   panel.addEventListener("pointercancel",endDrag);
+})();
+
+
+/* heading word reveal, audit draw, instruments snap dots, swipe-click guard */
+(function(){
+  document.querySelectorAll(".sec-head h2").forEach(function(h){
+    h.innerHTML=h.innerHTML.replace(/(<[^>]+>)|([^<\s]+)/g,function(m,tag,word){
+      return tag?tag:'<span class="hw">'+word+'</span>';
+    });
+    h.querySelectorAll(".hw").forEach(function(w,i){ w.style.transitionDelay=(i*90)+"ms"; });
+  });
+  var io2=new IntersectionObserver(function(en){
+    en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in","drawn"); io2.unobserve(e.target);} });
+  },{threshold:.25});
+  document.querySelectorAll(".sec-head,.audit").forEach(function(el){ io2.observe(el); });
+
+  var spec=document.querySelector(".spec"), dots=document.getElementById("specDots");
+  if(spec&&dots){
+    var rows=spec.querySelectorAll(".spec-row");
+    rows.forEach(function(_,i){ var d=document.createElement("i"); if(!i)d.className="on"; dots.appendChild(d); });
+    var ticking=false;
+    spec.addEventListener("scroll",function(){
+      if(ticking)return; ticking=true;
+      requestAnimationFrame(function(){
+        var idx=Math.round(spec.scrollLeft/(spec.scrollWidth/rows.length));
+        idx=Math.max(0,Math.min(rows.length-1,idx));
+        dots.querySelectorAll("i").forEach(function(d,i){ d.classList.toggle("on",i===idx); });
+        ticking=false;
+      });
+    },{passive:true});
+  }
+
+  /* suppress screenshot tap-open right after an exhibit swipe */
+  var lastSwipe=0;
+  document.querySelectorAll(".exhibit").forEach(function(ex){
+    var sx=0; ex.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;},{passive:true});
+    ex.addEventListener("touchend",function(e){
+      if(Math.abs(e.changedTouches[0].clientX-sx)>64)lastSwipe=Date.now();
+    },{passive:true});
+  });
+  document.querySelectorAll(".ex-shot").forEach(function(fig){
+    fig.addEventListener("click",function(e){
+      if(Date.now()-lastSwipe<450){ e.stopImmediatePropagation(); e.preventDefault(); }
+    },true);
+  });
 })();
 
 })();
