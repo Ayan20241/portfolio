@@ -138,6 +138,19 @@ section{padding:140px 0 40px;position:relative}
 
 /* footer scramble */
 .foot-links a .scr{display:inline-block}
+
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:42px}
+.cta{flex:1 1 220px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:20px 28px;border-radius:999px;font-family:var(--mono);font-size:13px;font-weight:800;letter-spacing:.16em;text-decoration:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s,border-color .25s}
+.cta span{transition:transform .3s}
+.cta:hover{transform:translateY(-3px) scale(1.03)}
+.cta:hover span{transform:translateX(5px)}
+.cta:active{transform:scale(.98)}
+.cta-solid{background:var(--teal);color:#10141C;border:1px solid var(--teal)}
+.cta-solid:hover{background:#7fe0da}
+.cta-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.cta-ghost:hover{border-color:var(--teal);color:var(--teal)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
 </style>
 </head>
 <body>
@@ -182,7 +195,10 @@ section{padding:140px 0 40px;position:relative}
         <a class="ev-chip" href="Ayan_Ansari_Resume.pdf" target="_blank" rel="noopener"><b>[E4]</b> Resume PDF ↗</a>
       </div>
       <p class="hero-sub">I'm a B.Tech CSE student who learns by <b>shipping real products</b> — then measuring whether they actually work. This portfolio is structured like my flagship project: <b>every claim carries its evidence.</b></p>
-      <p class="scroll-hint">Scroll to inspect evidence <span>↓</span></p>
+      <div class="hero-cta">
+        <a class="cta cta-solid" href="#exhibits">SEE THE WORK <span>→</span></a>
+        <a class="cta cta-ghost" href="#contact">GET IN TOUCH <span>→</span></a>
+      </div>
     </div>
 
     <aside class="dossier" aria-label="Subject file">
@@ -591,7 +607,7 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
 </div></section>
 
 
-<div class="wrap foot-links">
+<div class="wrap foot-links" id="contact">
   <a href="mailto:ayan.work937@gmail.com">Email</a><a href="https://github.com/Ayan20241" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/ayan-ansari-9773b72b2" target="_blank" rel="noopener">LinkedIn</a><a href="Ayan_Ansari_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="#top">Back to claim ↑</a>
 </div>
 <footer><div class="wrap foot">
