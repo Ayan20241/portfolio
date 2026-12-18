@@ -75,7 +75,7 @@ h1.claim .caret{display:inline-block;width:.09em;height:.92em;background:var(--t
 @keyframes blink{50%{opacity:0}}
 .verdict-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px;min-height:74px}
 .stamp{font-family:var(--mono);font-weight:800;letter-spacing:.22em;color:var(--teal);border:3px double var(--teal);
-  padding:12px 20px 10px;font-size:19px;transform:rotate(-6deg) scale(2.4);opacity:0;border-radius:4px;
+  padding:12px 20px 10px;font-size:19px;transform:rotate(-6deg) scale(1.9);opacity:0;border-radius:4px;
   text-transform:uppercase;background:rgba(94,205,200,.08)}
 .stamp.slam{animation:slam .45s cubic-bezier(.2,2.2,.4,1) forwards}
 @keyframes slam{0%{transform:rotate(-14deg) scale(2.6);opacity:0}60%{opacity:1}100%{transform:rotate(-6deg) scale(1);opacity:1}}
@@ -384,7 +384,8 @@ footer{margin-top:110px;border-top:2px solid var(--ink);padding:26px 0 40px}
 @media(max-width:680px){
   #rail{left:0;right:0;top:0;bottom:auto;width:auto;height:58px;flex-direction:row;padding:0 16px;border-right:none;border-bottom:1px solid var(--line)}
   #rail nav{margin:0 0 0 auto;flex-direction:row;gap:16px}
-  #rail nav a{writing-mode:horizontal-tb;transform:none;font-size:9.5px;letter-spacing:.14em}
+  #rail nav a{writing-mode:horizontal-tb;transform:none;font-size:0;letter-spacing:0;padding:6px 4px}
+  #rail nav a b{font-size:12px}
   #rail nav a.active::after{display:none}
   #vprog{display:none}
   #rail .cv{writing-mode:horizontal-tb;transform:none;margin:0 0 0 14px;padding:7px 10px}
