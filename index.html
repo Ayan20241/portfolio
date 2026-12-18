@@ -97,7 +97,7 @@ h1.claim .caret{display:inline-block;width:.09em;height:.92em;background:var(--t
 .hero-sub b{color:var(--ink)}
 .dossier{background:var(--surface);border:1px solid var(--line);padding:16px 16px 20px;transition:border-color .3s;position:relative}
 .dossier:hover{border-color:var(--teal)}
-.dossier::before{content:"SUBJECT FILE";position:absolute;top:-11px;left:16px;background:var(--ink);color:var(--paper);
+.dossier::before{content:"SUBJECT FILE";position:absolute;z-index:2;top:-11px;left:16px;background:var(--ink);color:var(--paper);
   font-family:var(--mono);font-size:9px;letter-spacing:.26em;padding:4px 10px}
 .dossier img{width:100%;display:block;filter:saturate(.92) contrast(1.05)}
 .dossier table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
@@ -242,7 +242,6 @@ section{padding:150px 0 50px}
 .exhibit,.spec,.counters,.dossier{border-radius:22px;box-shadow:0 6px 24px rgba(0,0,0,.05)}
 .exhibit{overflow:hidden}
 .ex-shot img{border-radius:14px}
-.dossier{overflow:hidden}
 .dossier img{border-radius:16px}
 .spec{overflow:hidden}
 .spec-row{border-radius:14px;margin:6px}
