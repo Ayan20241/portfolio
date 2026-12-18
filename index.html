@@ -1578,10 +1578,10 @@ document.querySelectorAll(".spec-row").forEach(function(row){
 (function(){
 "use strict";
 if(!matchMedia("(pointer:fine)").matches)return;
-var N=1,dots=[],pts=[];
+var N=14,dots=[],pts=[];
 for(var i=0;i<N;i++){
   var d=document.createElement("div");d.className="trail-dot";
-  var size=22;
+  var size=i===0?22:Math.max(2,10-i*.75);
   d.style.width=size+"px";d.style.height=size+"px";
   document.body.appendChild(d);dots.push(d);pts.push({x:innerWidth/2,y:innerHeight/2});
 }
