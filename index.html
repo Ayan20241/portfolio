@@ -324,6 +324,11 @@ body.loading{overflow:hidden}
 .sec-head h2 em,.ex-info h3 em,.log h3 em{font-style:normal;font-weight:300}
 #loader .lname{font-family:'Archivo','Inter',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.01em}
 body{font-family:'Inter',sans-serif;font-weight:400}
+
+/* ---------- full width, name one line ---------- */
+.wrap{max-width:none;padding:0 clamp(20px,4vw,64px)}
+.hero-name{white-space:nowrap;font-size:clamp(2.6rem,7.2vw,7rem)}
+@media(max-width:680px){.hero-name{font-size:clamp(2rem,10.5vw,3.4rem)}}
 </style>
 </head>
 <body class="loading">
@@ -362,7 +367,7 @@ body{font-family:'Inter',sans-serif;font-weight:400}
 
   <div class="hero-grid">
     <div>
-      <p class="hero-name">Ayan<br>Ansari</p>
+      <p class="hero-name">Ayan Ansari</p>
       <h1 class="claim"><span id="typed"></span><span class="caret" id="caret"></span></h1>
       <div class="verdict-row">
         <div class="stamp" id="stamp" role="button" tabindex="0" title="Tap me" aria-label="That is the idea. Tap to replay.">✓ that's the idea</div>
