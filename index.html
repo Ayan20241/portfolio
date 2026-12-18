@@ -127,6 +127,12 @@ section{padding:140px 0 40px;position:relative}
 .sec-head p{color:var(--muted);max-width:520px;margin-top:10px}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
+
+/* footer scramble + floating OPEN pill */
+.foot-links a .scr{display:inline-block}
+#openPill{position:fixed;left:0;top:0;z-index:60;pointer-events:none;background:#fff;color:#10141C;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.18em;padding:7px 13px;border-radius:999px;opacity:0;transform:translate(-50%,-140%) scale(.7);transition:opacity .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+#openPill.on{opacity:1;transform:translate(-50%,-140%) scale(1)}
+@media (prefers-reduced-motion:reduce){#openPill{display:none}}
 </style>
 </head>
 <body>
@@ -590,6 +596,7 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
   <span>© 2026 Ansari Ayan · Mumbai, India · Report QA-2026-12</span>
 </div></footer>
 </main>
+<div id="openPill" aria-hidden="true">OPEN ↗</div>
 <nav id="dock" aria-label="Sections">
   <a href="#exhibits" data-sec="exhibits"><b>01</b>Exhibits</a>
   <a href="#instruments" data-sec="instruments"><b>02</b>Toolkit</a>
@@ -897,6 +904,36 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
   });
 })();
 
+})();
+
+/* footer links: scramble letters + floating OPEN pill follows cursor */
+(function(){
+  var pill=document.getElementById("openPill");
+  var chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#%&";
+  document.querySelectorAll(".foot-links a").forEach(function(a){
+    var label=a.textContent.trim();
+    a.innerHTML='<span class="scr">'+label+'</span>';
+    var span=a.querySelector(".scr"), raf=null;
+    function scramble(){
+      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      cancelAnimationFrame(raf);
+      var start=performance.now(), dur=550;
+      function frame(now){
+        var p=Math.min(1,(now-start)/dur), out="";
+        for(var i=0;i<label.length;i++){
+          if(label[i]===" "||label[i]==="↑"){out+=label[i];continue;}
+          out += (i/label.length < p) ? label[i] : chars[Math.floor(Math.random()*chars.length)];
+        }
+        span.textContent=out;
+        if(p<1) raf=requestAnimationFrame(frame); else span.textContent=label;
+      }
+      raf=requestAnimationFrame(frame);
+    }
+    a.addEventListener("mouseenter",function(){ scramble(); pill.classList.add("on"); });
+    a.addEventListener("mousemove",function(e){ pill.style.left=e.clientX+"px"; pill.style.top=e.clientY+"px"; });
+    a.addEventListener("mouseleave",function(){ pill.classList.remove("on"); span.textContent=label; });
+    a.addEventListener("focus",scramble);
+  });
 })();
 </script>
 </body>
