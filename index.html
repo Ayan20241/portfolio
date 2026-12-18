@@ -268,6 +268,25 @@ a:focus-visible,button:focus-visible{outline:2px solid #000;outline-offset:3px;b
   .hero-name,.awards span,.status-pill{animation:none}
   .sec-head.in h2 em::after{animation:none}
 }
+
+/* ---------- section background animations: projects, skills, experience ---------- */
+@keyframes bgDrift{from{background-position:0 0}to{background-position:240px 240px}}
+@keyframes bgSlide{from{background-position:0 0}to{background-position:180px 0}}
+@keyframes bgRise{from{background-position:0 0}to{background-position:0 -220px}}
+@keyframes ringPulse{0%{transform:scale(.6);opacity:.5}100%{transform:scale(1.6);opacity:0}}
+#exhibits,#instruments,#audit{overflow:hidden}
+#exhibits::before,#instruments::before,#audit::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
+#exhibits .wrap,#instruments .wrap,#audit .wrap{position:relative;z-index:1}
+/* projects: drifting dot field */
+#exhibits::before{background-image:radial-gradient(rgba(0,0,0,.14) 1.6px,transparent 1.7px);background-size:34px 34px;animation:bgDrift 26s linear infinite;opacity:.55;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+/* skills: sliding diagonal lines */
+#instruments::before{background-image:repeating-linear-gradient(115deg,rgba(148,163,184,.16) 0 2px,transparent 2px 26px);animation:bgSlide 18s linear infinite;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)}
+/* experience: rising plus marks */
+#audit::before{background-image:radial-gradient(rgba(0,0,0,.12) 1.4px,transparent 1.5px),radial-gradient(rgba(148,163,184,.22) 1.4px,transparent 1.5px);background-size:52px 52px,52px 52px;background-position:0 0,26px 26px;animation:bgRise 22s linear infinite;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+@media (prefers-reduced-motion:reduce){#exhibits::before,#instruments::before,#audit::before{animation:none}}
 </style>
 </head>
 <body>
