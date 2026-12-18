@@ -1581,12 +1581,12 @@ var tx=innerWidth/2,ty=innerHeight/2,raf=0,down=false,hovering=false;
 function loop(){
   var px=tx,py=ty;
   for(var i=0;i<N;i++){
-    var p=pts[i],ease=i===0?.45:.32;
+    var p=pts[i],ease=i===0?.62:.46;
     p.x+=(px-p.x)*ease;p.y+=(py-p.y)*ease;
     var scale=down?.6:(hovering&&i===0?2.6:1);
     dots[i].style.transform="translate("+p.x+"px,"+p.y+"px) translate(-50%,-50%) scale("+scale+")";
     dots[i].style.opacity=(1-i/N)*.95;
-    dots[i].style.background=hovering&&i===0?"#ea580c":"#000";
+    dots[i].style.background=i===0?(hovering?"#ea580c":"#000"):(i<5?"#cbd5e1":"#e2e8f0");
     px=p.x;py=p.y;
   }
   raf=requestAnimationFrame(loop);
