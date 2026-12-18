@@ -313,3 +313,292 @@ section{padding:110px 0 40px;position:relative}
   </div>
   <p class="spec-note">⚠ Calibration note: <b>no instrument listed here is untested</b> — if it isn't in a shipped exhibit, it isn't on the sheet.</p>
 </div></section>
+
+<style>
+/* ---------- audit log ---------- */
+.audit{border-left:2px solid var(--ink);margin-left:12px}
+.log{position:relative;padding:6px 0 44px 52px}
+.log::before{content:"";position:absolute;left:-9px;top:12px;width:16px;height:16px;background:var(--paper);
+  border:3px solid var(--teal);border-radius:50%}
+.log .when{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--teal);font-weight:800;text-transform:uppercase}
+.log h3{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2rem);font-weight:600;line-height:1.2;margin:6px 0 8px}
+.log h3 em{font-style:italic;color:var(--teal)}
+.log p{color:var(--muted);max-width:680px}
+.log .entry-no{position:absolute;right:0;top:0;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.2em}
+.log .tags{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:12px}
+.log .tags span{border:1px solid var(--line);background:var(--surface);padding:3px 9px;margin-right:6px}
+
+/* ---------- field notes ---------- */
+.notes-grid{display:grid;grid-template-columns:1.5fr .8fr;gap:64px;align-items:start}
+.note-body{font-family:var(--serif);font-size:clamp(1.25rem,2.2vw,1.65rem);line-height:1.55;font-weight:400}
+.note-body mark{background:linear-gradient(transparent 62%,rgba(185,122,18,.35) 62%);color:inherit;padding:0 2px}
+.note-body .u{border-bottom:3px solid var(--teal)}
+.margin-note{font-family:var(--mono);font-size:11.5px;line-height:1.9;color:var(--muted);border-top:1px dashed var(--amber);
+  padding-top:12px;margin-bottom:30px;transform:rotate(-1deg)}
+.margin-note b{color:var(--amber);letter-spacing:.14em}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink);background:var(--surface);margin-top:56px}
+.counter{padding:30px 26px;border-right:1px dashed var(--line)}
+.counter:last-child{border-right:none}
+.counter .num{font-family:var(--serif);font-weight:900;font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1;color:var(--teal)}
+.counter .cap{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:10px;line-height:1.8}
+.awards{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.awards span{font-family:var(--mono);font-size:11px;border:1.5px solid var(--ink);padding:8px 14px;background:var(--surface);transform:rotate(-1deg)}
+.awards span:nth-child(2){transform:rotate(1.2deg)} .awards span:nth-child(3){transform:rotate(-.6deg)}
+.awards b{color:var(--teal)}
+
+/* ---------- submit a claim ---------- */
+.submit-panel{border:2px solid var(--ink);background:var(--surface);display:grid;grid-template-columns:.9fr 1.1fr;box-shadow:14px 14px 0 var(--teal-soft)}
+.submit-left{padding:44px 40px;border-right:1px dashed var(--line)}
+.submit-left h3{font-family:var(--serif);font-weight:900;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.1}
+.submit-left h3 em{font-style:italic;color:var(--teal)}
+.submit-left p{color:var(--muted);margin:16px 0 26px}
+.direct{font-family:var(--mono);font-size:12.5px;line-height:2.3}
+.direct a{text-decoration:none;border-bottom:2px solid var(--teal);font-weight:700}
+.direct a:hover{color:var(--teal)}
+form.claim-form{padding:44px 40px;display:flex;flex-direction:column;gap:20px}
+.claim-form label{font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
+.claim-form input,.claim-form select,.claim-form textarea{width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);border-bottom:2px solid var(--ink);padding:12px 14px;border-radius:0}
+.claim-form textarea{resize:vertical;min-height:104px}
+.claim-form input:focus,.claim-form select:focus,.claim-form textarea:focus{outline:none;border-color:var(--teal);border-bottom-color:var(--teal);background:#fff}
+.file-btn{align-self:flex-start;font-family:var(--mono);font-weight:800;letter-spacing:.18em;font-size:13px;cursor:pointer;
+  background:var(--ink);color:var(--paper);border:2px solid var(--ink);padding:16px 30px;transition:.2s;text-transform:uppercase}
+.file-btn:hover{background:var(--teal);border-color:var(--teal);transform:rotate(-1deg)}
+.form-note{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+footer{margin-top:110px;border-top:2px solid var(--ink);padding:26px 0 40px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.foot a{text-decoration:none;font-weight:700;color:var(--ink);margin-left:22px}
+.foot a:hover{color:var(--teal)}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .hero-grid,.notes-grid,.submit-panel{grid-template-columns:1fr}
+  .ex-body{grid-template-columns:1fr}.ex-shot{min-height:220px;border-right:none;border-bottom:1px solid var(--line)}
+  .exhibit:nth-child(odd),.exhibit:nth-child(even){margin-left:0;margin-right:0}
+  .spec-head{display:none}.spec-row{grid-template-columns:44px 1fr;gap:8px 16px}
+  .spec-row .tools,.spec-row .meter{grid-column:2}
+  .submit-left{border-right:none;border-bottom:1px dashed var(--line)}
+  .counters{grid-template-columns:1fr}.counter{border-right:none;border-bottom:1px dashed var(--line)}
+  .counter:last-child{border-bottom:none}
+}
+@media(max-width:680px){
+  #rail{left:0;right:0;top:0;bottom:auto;width:auto;height:58px;flex-direction:row;padding:0 16px;border-right:none;border-bottom:1px solid var(--line)}
+  #rail nav{margin:0 0 0 auto;flex-direction:row;gap:16px}
+  #rail nav a{writing-mode:horizontal-tb;transform:none;font-size:9.5px;letter-spacing:.14em}
+  #rail nav a.active::after{display:none}
+  #vprog{display:none}
+  #rail .cv{writing-mode:horizontal-tb;transform:none;margin:0 0 0 14px;padding:7px 10px}
+  main{margin-left:0;padding-top:58px}
+  .wrap{padding:0 20px}
+  section{padding:70px 0 20px}
+  .sec-num{transform:none;font-size:3.4rem;width:auto}
+  .sec-head{gap:16px}
+  .log{padding-left:36px}.log .entry-no{display:none}
+  form.claim-form,.submit-left{padding:32px 24px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.ev-chip{opacity:1;transform:none}
+  .stamp{opacity:1;transform:rotate(-6deg)}
+}
+</style>
+
+<section id="audit"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-num">03</div>
+    <div><p class="kicker">Audit log</p><h2>Record of <em>work</em></h2>
+    <p>Timestamped entries. Nothing backdated, nothing inflated.</p></div>
+  </div>
+  <div class="audit">
+    <article class="log reveal"><span class="entry-no">LOG / 003</span>
+      <p class="when">2025 — Present · Independent</p>
+      <h3>Full Stack &amp; AI Developer — <em>shipping in public</em></h3>
+      <p>Designed, built, benchmarked and security-hardened QuadAgent; co-built Locora through hackathon to production payments; shipped TourFlow AI end to end. Zero-cost infrastructure, measured claims.</p>
+      <p class="tags"><span>3 live systems</span><span>84 backend tests</span><span>CI eval gate</span></p>
+    </article>
+    <article class="log reveal"><span class="entry-no">LOG / 002</span>
+      <p class="when">Jun — Aug 2025 · LiveTech India</p>
+      <h3>Data Science &amp; Generative AI <em>Intern</em></h3>
+      <p>Python data projects with Pandas/NumPy — analysis and cleaning pipelines — plus interactive Power BI dashboards. Applied ML, Generative AI and NLP concepts through hands-on builds.</p>
+      <p class="tags"><span>Python</span><span>Pandas</span><span>Power BI</span><span>NLP</span></p>
+    </article>
+    <article class="log reveal"><span class="entry-no">LOG / 001</span>
+      <p class="when">2023 — 2029 · Education</p>
+      <h3>Diploma → B.Tech CSE, <em>CSMU Panvel</em></h3>
+      <p>Diploma in Computer Engineering (82.29%) completed; B.Tech in Computer Science &amp; Engineering in progress. The diploma taught the fundamentals — the projects taught the judgement.</p>
+      <p class="tags"><span>82.29% diploma</span><span>B.Tech pursuing</span></p>
+    </article>
+  </div>
+</div></section>
+
+<section id="notes"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-num">04</div>
+    <div><p class="kicker">Field notes</p><h2>Notes from <em>the lab</em></h2></div>
+  </div>
+  <div class="notes-grid">
+    <div class="reveal">
+      <p class="note-body">Most AI demos ask you to <mark>trust the output</mark>. I got interested in the opposite question: <span class="u">what would it take to prove it?</span> That question became QuadAgent — and a working habit. Build the thing, <mark>measure the thing</mark>, publish the number even when it's unflattering, then fix what the number exposed.</p>
+      <p class="note-body" style="margin-top:26px">Hackathons taught me speed; production taught me <span class="u">consequences</span> — payments that must refund, auth that must not leak, claims that must cite. I'm looking for an internship where both lessons compound.</p>
+      <div class="awards">
+        <span><b>1st</b> · TechBrain 3.0 State Hackathon</span>
+        <span><b>2nd</b> · Robo Rumble</span>
+        <span><b>Top 40</b> · VecnaVerse, 700+ teams</span>
+      </div>
+    </div>
+    <aside class="reveal" aria-label="Marginalia">
+      <p class="margin-note"><b>NOTE →</b> Unsupported-claim rate is reported partial (18/50) on purpose. Final numbers only when the benchmark finishes.</p>
+      <p class="margin-note"><b>NOTE →</b> Every system here runs on free tiers. Constraint is a design tool.</p>
+      <p class="margin-note"><b>NOTE →</b> Currently: daily DSA + system-design practice toward big-company engineering bars.</p>
+    </aside>
+  </div>
+  <div class="counters reveal">
+    <div class="counter"><div class="num" data-count="3">0</div><p class="cap">Live products<br>in production</p></div>
+    <div class="counter"><div class="num" data-count="700" data-suffix="+">0</div><p class="cap">Hackathon teams<br>finished ahead of</p></div>
+    <div class="counter"><div class="num" data-count="83" data-suffix="%">0</div><p class="cap">Relative cut in<br>unsupported AI claims</p></div>
+  </div>
+</div></section>
+
+<section id="submit"><div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-num">05</div>
+    <div><p class="kicker">Intake desk</p><h2>Submit a <em>claim</em></h2>
+    <p>Internship, collaboration, or a hard problem worth verifying — file it below. Response time is part of the record.</p></div>
+  </div>
+  <div class="submit-panel reveal">
+    <div class="submit-left">
+      <h3>Have a good idea?<br>Let's make it <em>real — and proven.</em></h3>
+      <p>Fastest route is email. The form simply pre-files your message with the right subject line.</p>
+      <p class="direct">
+        EMAIL<br><a href="mailto:ayan.work937@gmail.com">ayan.work937@gmail.com</a><br>
+        LINKEDIN<br><a href="https://www.linkedin.com/in/ayan-ansari-9773b72b2" target="_blank" rel="noopener">ayan-ansari-9773b72b2 ↗</a><br>
+        GITHUB<br><a href="https://github.com/Ayan20241" target="_blank" rel="noopener">Ayan20241 ↗</a><br>
+        RESUME<br><a href="Ayan_Ansari_Resume.pdf" target="_blank" rel="noopener">Ayan_Ansari_Resume.pdf ↗</a>
+      </p>
+    </div>
+    <form class="claim-form" id="claimForm">
+      <div><label for="f-name">Claimant name</label><input id="f-name" name="name" type="text" placeholder="Your name" required></div>
+      <div><label for="f-type">Claim type</label>
+        <select id="f-type" name="type">
+          <option>Internship opportunity</option><option>Collaboration</option>
+          <option>Freelance / project</option><option>Just saying hello</option>
+        </select></div>
+      <div><label for="f-msg">Statement of claim</label><textarea id="f-msg" name="message" placeholder="What are we building, and why will it work?" required></textarea></div>
+      <button class="file-btn" type="submit">File claim →</button>
+      <p class="form-note">Opens your mail app, pre-addressed. No data stored on this page.</p>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap foot">
+  <span>© 2026 Ansari Ayan · Mumbai, India · Report QA-2026-12</span>
+  <span><a href="https://github.com/Ayan20241" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/ayan-ansari-9773b72b2" target="_blank" rel="noopener">LinkedIn</a><a href="Ayan_Ansari_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="#top">Back to claim ↑</a></span>
+</div></footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* typewriter claim -> stamp slam -> evidence chips */
+var claimHTML = 'Ansari Ayan builds AI systems that <span class="hl">verify themselves</span> — and ships them live.';
+var typed = document.getElementById("typed"), caret = document.getElementById("caret");
+function finishClaim(){
+  typed.innerHTML = claimHTML;
+  if(caret) caret.remove();
+  document.getElementById("stamp").classList.add("slam");
+  document.getElementById("verdictNote").classList.add("show");
+  var chips = document.querySelectorAll(".ev-chip");
+  chips.forEach(function(c,i){ setTimeout(function(){ c.classList.add("in"); }, 180 + i*140); });
+}
+if(reduced){ finishClaim(); }
+else{
+  var plain = "Ansari Ayan builds AI systems that verify themselves — and ships them live.";
+  var i = 0;
+  (function type(){
+    if(i <= plain.length){ typed.textContent = plain.slice(0,i); i++; setTimeout(type, 34); }
+    else setTimeout(finishClaim, 260);
+  })();
+}
+
+/* reveal on scroll + confidence bars + counters */
+function animateCount(el){
+  var target = +el.dataset.count, suffix = el.dataset.suffix || "", t0 = null;
+  if(reduced){ el.textContent = target + suffix; return; }
+  function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/1300,1);
+    el.textContent = Math.round(target*(1-Math.pow(1-p,3))) + suffix;
+    if(p<1) requestAnimationFrame(step); }
+  requestAnimationFrame(step);
+}
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(!e.isIntersecting) return;
+    e.target.classList.add("in");
+    e.target.querySelectorAll(".bar i").forEach(function(b){ b.style.width = b.dataset.w + "%"; });
+    e.target.querySelectorAll(".num[data-count]").forEach(animateCount);
+    io.unobserve(e.target);
+  });
+},{threshold:.18});
+document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+/* instrument meters: build ticks */
+document.querySelectorAll(".ticks").forEach(function(t){
+  var on = +t.dataset.on;
+  for(var k=0;k<10;k++){ var i=document.createElement("i"); if(k<on)i.className="on"; t.appendChild(i); }
+});
+
+/* verification progress + scrollspy */
+var vfill=document.getElementById("vfill"), vpct=document.getElementById("vpct");
+var secs=["exhibits","instruments","audit","notes","submit"].map(function(id){return document.getElementById(id);});
+var navLinks=document.querySelectorAll("#rail nav a");
+function onScroll(){
+  var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+  var p=max>0?Math.round(h.scrollTop/max*100):0;
+  if(vfill)vfill.style.height=p+"%"; if(vpct)vpct.textContent=p+"%";
+  var current=null;
+  secs.forEach(function(s){ if(s && s.getBoundingClientRect().top<innerHeight*.45) current=s.id; });
+  navLinks.forEach(function(a){ a.classList.toggle("active", a.dataset.sec===current); });
+}
+addEventListener("scroll",onScroll,{passive:true}); onScroll();
+
+/* crosshair reticle cursor */
+var ret=document.getElementById("reticle"), tag=document.getElementById("reticleTag");
+if(matchMedia("(pointer:fine)").matches && !reduced){
+  var rx=innerWidth/2, ry=innerHeight/2, tx=rx, ty=ry;
+  addEventListener("mousemove",function(e){ tx=e.clientX; ty=e.clientY; });
+  (function loop(){ rx+=(tx-rx)*.22; ry+=(ty-ry)*.22;
+    ret.style.transform="translate("+rx+"px,"+ry+"px)"; requestAnimationFrame(loop); })();
+  document.querySelectorAll("a,button,select,input,textarea,.exhibit").forEach(function(el){
+    el.addEventListener("mouseenter",function(){ ret.classList.add("hot");
+      tag.textContent = el.closest(".exhibit") ? "EXHIBIT" : "INSPECT"; });
+    el.addEventListener("mouseleave",function(){ ret.classList.remove("hot"); });
+  });
+}else if(ret){ ret.style.display="none"; }
+
+/* exhibit tilt (subtle, pointer only) */
+if(matchMedia("(pointer:fine)").matches && !reduced){
+  document.querySelectorAll(".exhibit").forEach(function(card){
+    card.addEventListener("mousemove",function(e){
+      var r=card.getBoundingClientRect();
+      var dx=(e.clientX-r.left)/r.width-.5, dy=(e.clientY-r.top)/r.height-.5;
+      card.style.transform="perspective(1100px) rotateY("+(dx*2.4)+"deg) rotateX("+(-dy*2.4)+"deg) translateY(-4px)";
+    });
+    card.addEventListener("mouseleave",function(){ card.style.transform=""; });
+  });
+}
+
+/* submit-a-claim -> mailto */
+document.getElementById("claimForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=document.getElementById("f-name").value.trim();
+  var type=document.getElementById("f-type").value;
+  var msg=document.getElementById("f-msg").value.trim();
+  var subject=encodeURIComponent("[Claim filed] "+type+" — "+name);
+  var body=encodeURIComponent(msg+"\n\n— "+name);
+  location.href="mailto:ayan.work937@gmail.com?subject="+subject+"&body="+body;
+});
+})();
+</script>
+</body>
+</html>
