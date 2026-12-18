@@ -303,11 +303,11 @@ body.loading{overflow:hidden}
 @media(max-width:680px){.skill-def{grid-column:1/-1}}
 
 /* ---------- square cursor ---------- */
-#sqCursor{position:fixed;left:0;top:0;width:11px;height:11px;background:#000;z-index:9999;pointer-events:none;
+#sqCursor{position:fixed;left:0;top:0;width:34px;height:34px;background:#fff;border-radius:50%;mix-blend-mode:difference;z-index:9999;pointer-events:none;
   transform:translate(-50%,-50%);transition:width .25s cubic-bezier(.34,1.8,.4,1),height .25s cubic-bezier(.34,1.8,.4,1),background .25s,border-radius .25s;opacity:0}
 #sqCursor.on{opacity:1}
-#sqCursor.hovering{width:34px;height:34px;background:rgba(0,0,0,.08);border:1.5px solid #000;border-radius:8px}
-#sqCursor.down{width:7px;height:7px;background:#ea580c}
+#sqCursor.hovering{width:64px;height:64px}
+#sqCursor.down{width:22px;height:22px}
 @media(pointer:fine){body,a,button,.tools span,.ex-shot{cursor:none}}
 @media(pointer:coarse){#sqCursor{display:none}}
 </style>
@@ -1578,7 +1578,7 @@ var cur=document.createElement("div");cur.id="sqCursor";document.body.appendChil
 var x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,raf=0,rot=0;
 function loop(){
   x+=(tx-x)*.35;y+=(ty-y)*.35;
-  rot+=((Math.abs(tx-x)+Math.abs(ty-y))*.6-rot)*.08;
+  rot=0;
   cur.style.transform="translate("+(x-0)+"px,"+(y-0)+"px) translate(-50%,-50%) rotate("+Math.min(rot,45)+"deg)";
   if(Math.abs(tx-x)>.1||Math.abs(ty-y)>.1||rot>.5)raf=requestAnimationFrame(loop);else raf=0;
 }
