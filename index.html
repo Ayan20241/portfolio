@@ -151,9 +151,14 @@ section{padding:140px 0 40px;position:relative}
 .cta-ghost:hover{border-color:var(--teal);color:var(--teal)}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
+
+/* ---------- swarm cursor (React Bits SwarmCursor, vanilla) ---------- */
+#swarmCursor{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+@media (prefers-reduced-motion:reduce){#swarmCursor{display:none}}
 </style>
 </head>
 <body>
+<canvas id="swarmCursor" aria-hidden="true"></canvas>
 
 <header id="rail">
   <a class="mark" href="#top" aria-label="Ansari Ayan home">A<em>.</em>A</a>
