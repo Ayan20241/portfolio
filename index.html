@@ -1003,7 +1003,7 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
   document.querySelectorAll(".ex-shot").forEach(function(fig){
     if(fine){
       var hoverTimer=null;
-      fig.addEventListener("mouseenter",function(){ if(!pinned) hoverTimer=setTimeout(function(){ show(fig,false); },1000); });
+      fig.addEventListener("mouseenter",function(){ if(!pinned) hoverTimer=setTimeout(function(){ show(fig,false); },500); });
       fig.addEventListener("mouseleave",function(){ clearTimeout(hoverTimer); if(!pinned) hide(); });
     }
     fig.addEventListener("focus",function(){ if(fine && !pinned) show(fig,false); });
