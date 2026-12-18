@@ -371,12 +371,6 @@ h1.claim .caret{background:#000}
 #rail nav a:hover .nav-arrow,#rail nav a.active .nav-arrow{opacity:1;transform:none}
 .rail-clock{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:#a1a1aa;margin:16px 2px 0;text-transform:uppercase}
 @media(max-width:680px){.rail-clock{display:none}.rail-avatar{width:34px;height:34px}}
-
-/* ---------- dossier table clean ---------- */
-.dossier table{font-family:'Inter',sans-serif}
-.dossier td{border-bottom:1px solid #f0f0f2;padding:13px 4px;font-size:14px;color:#27272a}
-.dossier td:first-child{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:none;color:#a1a1aa;width:92px}
-.dossier tr:last-child td{border-bottom:none}
 </style>
 </head>
 <body class="loading">
@@ -414,7 +408,7 @@ h1.claim .caret{background:#000}
 <main id="top">
 <div class="wrap hero"><canvas id="particles" aria-hidden="true"></canvas>
   <div class="meta-row">
-    <span class="meta-id">AI Full Stack Developer<i>·</i>Mumbai, India</span>
+    <span class="meta-id">Full Stack Developer — AI, Python<i>·</i>Mumbai, India</span>
     <span class="status-pill"><span class="pulse"></span>Open to work</span>
   </div>
 
@@ -422,6 +416,9 @@ h1.claim .caret{background:#000}
     <div>
       <p class="hero-name">Ayan Ansari</p>
       <h1 class="claim"><span id="typed"></span><span class="caret" id="caret"></span></h1>
+      <div class="verdict-row">
+        <div class="stamp" id="stamp" role="button" tabindex="0" title="Tap me" aria-label="That is the idea. Tap to replay.">✓ that's the idea</div>
+        <p class="verdict-note" id="verdictNote">Three projects below, all live. Click around — everything here actually runs.</p>
       </div>
       <p class="hero-sub">AI Full Stack Developer from Mumbai, currently pursuing B.Tech CSE. I build complete products end to end — AI agents, event platforms, trip planners — and put them live for real users.</p>
       <div class="hero-cta">
@@ -570,7 +567,7 @@ h1.claim .caret{background:#000}
         <p>We built it at VecnaVerse with team Error 404! — Top 40 out of 700+ teams in 36 hours. After the hackathon we kept going: OTP login, refunds, an AI assistant.</p>
         <div class="conf"><div class="conf-lbl"><span>Field position: Top 40 of 700+ teams</span><b>Top 6%</b></div><div class="bar"><i data-w="94"></i></div></div>
         <p class="stack"><span>React</span><span>TypeScript</span><span>Node.js</span><span>Supabase</span><span>Razorpay</span></p>
-        <div class="cites"><a href="https://locora-hyperlocal.vercel.app" target="_blank" rel="noopener">Try it live ↗</a><a href="https://github.com/Adeen469/ERROR_404_AYAN" target="_blank" rel="noopener">GitHub ↗</a></div>
+        <div class="cites"><a href="https://locora-hyperlocal.vercel.app" target="_blank" rel="noopener">Try it live ↗</a></div>
       </div>
     </div>
   </article>
@@ -602,19 +599,19 @@ h1.claim .caret{background:#000}
     <div class="spec-head"><span>#</span><span>Area</span><span>Tools</span><span>Where I used it</span></div>
     <div class="spec-row"><span class="no">I</span><h3>AI Engineering</h3>
       <p class="tools"><span>LLMs</span><span>LangGraph</span><span>RAG</span><span>Agentic AI</span><span>Prompt Engg</span><span>NLP</span></p>
-      <div class="meter">Mostly in QuadAgent</div></div>
+      <div class="meter">Mostly in QuadAgent<div class="ticks" data-on="9"></div></div></div>
     <div class="spec-row"><span class="no">II</span><h3>Backend &amp; Data</h3>
       <p class="tools"><span>Python</span><span>FastAPI</span><span>Node.js</span><span>Express</span><span>SQL</span><span>Supabase</span><span>PostgreSQL</span><span>MongoDB</span></p>
-      <div class="meter">In all 3 projects</div></div>
+      <div class="meter">In all 3 projects<div class="ticks" data-on="9"></div></div></div>
     <div class="spec-row"><span class="no">III</span><h3>Frontend Engineering</h3>
       <p class="tools"><span>React</span><span>TypeScript</span><span>Next.js</span><span>Vite</span><span>Tailwind</span><span>HTML/CSS</span></p>
-      <div class="meter">Locora + QuadAgent</div></div>
+      <div class="meter">Locora + QuadAgent<div class="ticks" data-on="8"></div></div></div>
     <div class="spec-row"><span class="no">IV</span><h3>Cloud &amp; Deployment</h3>
       <p class="tools"><span>Vercel</span><span>Render</span><span>GitHub Actions</span><span>Supabase Auth</span><span>Razorpay</span><span>Google OAuth</span></p>
-      <div class="meter">Running free in prod</div></div>
+      <div class="meter">Running free in prod<div class="ticks" data-on="8"></div></div></div>
     <div class="spec-row"><span class="no">V</span><h3>Product &amp; Craft</h3>
       <p class="tools"><span>PRDs</span><span>System Design</span><span>Benchmarking / Evals</span><span>Security Hardening</span></p>
-      <div class="meter">Learned by doing</div></div>
+      <div class="meter">Learned by doing<div class="ticks" data-on="7"></div></div></div>
   </div>
   <div class="spec-dots" id="specDots" aria-hidden="true"></div>
   <p class="spec-note">Everything here is stuff I've actually used in the projects above — hover any chip for what it means.</p>
@@ -807,7 +804,7 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
   </div>
 </div></section>
 
-<section id="notes"><div class="wrap">
+<section id="notes"><canvas class="letterGlitch" aria-hidden="true"></canvas><div class="wrap">
   <div class="sec-head reveal">
     <div class="sec-num">04</div>
     <div><p class="kicker">About me</p><h2>A little <em>about me</em></h2></div>
@@ -824,19 +821,19 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
     </div>
     <aside class="reveal" aria-label="Marginalia">
       <p class="margin-note"><b>psst →</b> The QuadAgent benchmark is still running (18/50). I'll update the numbers when it finishes — no rounding up.</p>
-      <p class="margin-note"><b>also →</b> everything here runs on free tiers. Student budget, real products.</p>
-      <p class="margin-note"><b>right now →</b> practising DSA and system design every evening. Big-company goals.</p>
+      <p class="margin-note"><b>NOTE →</b> Every system here runs on free tiers. Constraint is a design tool.</p>
+      <p class="margin-note"><b>NOTE →</b> Currently: daily DSA + system-design practice toward big-company engineering bars.</p>
     </aside>
   </div>
   <div class="counters reveal">
     <div class="counter"><div class="num" data-count="3">0</div><p class="cap">Live products<br>in production</p></div>
     <div class="counter"><div class="num" data-count="700" data-suffix="+">0</div><p class="cap">Teams in the VecnaVerse field —<br>Top 40 finish</p></div>
-    <div class="counter"><div class="num" data-count="83" data-suffix="%">0</div><p class="cap">Fewer unsupported AI claims<br>(benchmark so far, 18/50)</p></div>
+    <div class="counter"><div class="num" data-count="83" data-suffix="%">0</div><p class="cap">Relative cut in<br>unsupported AI claims</p></div>
   </div>
 </div></section>
 
 
-<div class="glitch-zone">
+<div class="glitch-zone"><canvas class="letterGlitch" aria-hidden="true"></canvas>
 <div class="wrap foot-links" id="contact">
   <a href="mailto:ayan.work937@gmail.com">Email</a><a href="https://github.com/Ayan20241" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/ayan-ansari-9773b72b2" target="_blank" rel="noopener">LinkedIn</a><a href="Ayan_Ansari_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="#top">Back to top ↑</a>
 </div>
@@ -877,8 +874,8 @@ function finishClaim(){
     });
   }
   if(caret) caret.remove();
-
-
+  setTimeout(function(){ document.getElementById("stamp").classList.add("slam"); }, reduced?0:650);
+  document.getElementById("verdictNote").classList.add("show");
   var chips = document.querySelectorAll(".ev-chip");
   chips.forEach(function(c,i){ setTimeout(function(){ c.classList.add("in"); }, 180 + i*140); });
 }
@@ -993,7 +990,6 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
 /* hero particles (pause off-screen), stamp replay, dossier touch tilt */
 (function(){
   var stamp=document.getElementById("stamp");
-  if(!stamp) return;
   function replay(){
     stamp.classList.remove("slam"); void stamp.offsetWidth; stamp.classList.add("slam");
     if(navigator.vibrate) navigator.vibrate(12);
@@ -1152,6 +1148,110 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
     a.addEventListener("mouseleave",function(){ span.textContent=label; });
     a.addEventListener("focus",scramble);
   });
+})();
+</script>
+<script>
+/* LetterGlitch (React Bits) adapted to vanilla JS — About + footer contact.
+   glitchColors ["#000000","#94a3b8"], glitchAmount 0.5, speed 1, flow 0.5,
+   clickEffect tear. Base letters faint black for the white theme. */
+(function(){
+"use strict";
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+document.querySelectorAll(".letterGlitch").forEach(function(canvas){
+var section=canvas.parentElement;
+var ctx=canvas.getContext("2d"); if(!ctx) return;
+var CHARS="ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$&*()-_+=/[]{};:<>.,0123456789";
+var CW=17, CH=22, W=0,H=0,cols=0,rows=0,cells=[],raf=0,last=0,clock=0,visible=false;
+var mouse={x:-9999,y:-9999,inside:false};
+function rnd(){return CHARS[(Math.random()*CHARS.length)|0];}
+function resize(){
+  var r=section.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,1.5);
+  W=Math.max(1,r.width); H=Math.max(1,r.height);
+  canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  cols=Math.ceil(W/CW); rows=Math.ceil(H/CH); cells=[];
+  for(var i=0;i<cols*rows;i++) cells.push({ch:rnd(),heat:0,color:0,hold:0,show:Math.random()<0.9,seed:Math.random()*40});
+  draw();
+}
+function ignite(i,strength,hold){
+  if(i<0||i>=cells.length) return;
+  var c=cells[i]; c.heat=Math.max(c.heat,strength); c.hold=Math.max(c.hold,hold);
+  c.color=Math.random()<0.5?0:1; c.ch=rnd();
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  ctx.font="14px ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace";
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  for(var r=0;r<rows;r++) for(var c=0;c<cols;c++){
+    var cell=cells[r*cols+c], x=c*CW+CW/2, y=r*CH+CH/2;
+    var flow=0.5+0.5*Math.sin(x*0.006+clock*0.5)*Math.cos(y*0.008-clock*0.35);
+    var near=mouse.inside?Math.max(0,1-Math.hypot(x-mouse.x,y-mouse.y)/140):0;
+    if(cell.heat>0.02){
+      ctx.fillStyle=cell.color?"rgba(148,163,184,"+Math.min(1,cell.heat).toFixed(2)+")":"rgba(0,0,0,"+Math.min(1,cell.heat).toFixed(2)+")";
+      ctx.fillText(cell.ch,x,y);
+    } else if(cell.show){
+      var a=0.16*(0.35+0.65*flow)+near*0.45;
+      ctx.fillStyle="rgba(0,0,0,"+Math.min(0.7,a).toFixed(3)+")";
+      ctx.fillText(cell.ch,x,y);
+    }
+  }
+}
+function frame(now){
+  raf=0; if(!visible||document.hidden) return;
+  var dt=last?Math.min(0.05,(now-last)/1000):1/60; last=now; clock+=dt;
+  var n=cells.length, i;
+  /* rest scramble */
+  var changes=Math.min(n,(n*0.2*dt)|0);
+  while(changes-->0){ i=(Math.random()*n)|0; if(cells[i].heat<=0) cells[i].ch=rnd(); }
+  /* ambient glitches, amount 0.5 */
+  var events=Math.min(n,(n*Math.pow(0.5,1.6)*0.1*dt)|0);
+  while(events-->0){
+    i=(Math.random()*n)|0;
+    if(Math.random()<0.24){
+      var len=2+((Math.random()*7)|0), col=i%cols;
+      for(var k=0;k<len&&col+k<cols;k++) ignite(i+k,0.45+0.55*Math.random(),0.04+Math.random()*0.26);
+    } else ignite(i,0.45+0.55*Math.random(),0.04+Math.random()*0.26);
+  }
+  /* cursor sparks */
+  if(mouse.inside){
+    for(var s=0;s<3;s++){
+      var a=Math.random()*Math.PI*2, d=Math.sqrt(Math.random())*140;
+      var cc=Math.floor((mouse.x+Math.cos(a)*d)/CW), rr=Math.floor((mouse.y+Math.sin(a)*d)/CH);
+      if(cc>=0&&rr>=0&&cc<cols&&rr<rows&&Math.random()<0.5) ignite(rr*cols+cc,0.3+0.7*Math.random(),0.05);
+    }
+  }
+  for(i=0;i<n;i++){
+    var cell=cells[i]; if(cell.heat<=0) continue;
+    if(cell.hold>0) cell.hold-=dt; else cell.heat*=Math.exp(-dt*4/0.7);
+    if(cell.heat<0.02) cell.heat=0;
+    else if(Math.random()<0.25) cell.ch=rnd();
+  }
+  draw();
+  raf=requestAnimationFrame(frame);
+}
+function start(){ if(visible&&!raf&&!document.hidden){last=0;raf=requestAnimationFrame(frame);} }
+section.addEventListener("pointermove",function(e){
+  var r=section.getBoundingClientRect();
+  mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; mouse.inside=true; start();
+},{passive:true});
+section.addEventListener("pointerleave",function(){mouse.inside=false;});
+section.addEventListener("pointerdown",function(e){
+  var r=section.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+  var r0=Math.floor(y/CH);
+  for(var dr=-2;dr<=2;dr++){
+    var rr=r0+dr; if(rr<0||rr>=rows) continue;
+    var weight=1-Math.abs(dr)/3;
+    for(var c=0;c<cols;c++){
+      var dist=Math.abs(c*CW-x);
+      if(Math.random()<weight*Math.max(0,1-dist/(W*0.6))) ignite(rr*cols+c,0.5+0.5*weight,0.08);
+    }
+  }
+  start();
+},{passive:true});
+new IntersectionObserver(function(es){visible=es.some(function(e){return e.isIntersecting;});if(visible){resize();start();}}).observe(section);
+var rt=0; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(resize,150);});
+resize();
+});
 })();
 </script>
 <script>
@@ -1359,7 +1459,7 @@ setup("audit","threads");
 (function(){
 "use strict";
 var loader=document.getElementById("loader");
-if(!loader||sessionStorage.getItem("aa-loaded")||matchMedia("(prefers-reduced-motion: reduce)").matches){document.body.classList.remove("loading");if(loader)loader.remove();return;}
+if(!loader||matchMedia("(prefers-reduced-motion: reduce)").matches){document.body.classList.remove("loading");if(loader)loader.remove();return;}
 var name=document.getElementById("loaderName"),text=name.textContent;
 name.innerHTML=text.split("").map(function(ch,i){
   return '<span style="animation-delay:'+(i*0.055)+'s">'+(ch===" "?"&nbsp;":ch)+'</span>';
@@ -1376,7 +1476,7 @@ function frame(now){
   pct.textContent=String(val).padStart(3,"0")+"%";
   if(p<1)requestAnimationFrame(frame);
   else setTimeout(function(){
-    sessionStorage.setItem("aa-loaded","1");loader.classList.add("done");
+    loader.classList.add("done");
     document.body.classList.remove("loading");
     setTimeout(function(){loader.remove();},1000);
   },260);
