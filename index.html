@@ -299,7 +299,7 @@ body.loading{overflow:hidden}
   font-family:var(--serif);font-style:italic;font-size:16.5px;line-height:1.55;color:#475569}
 .skill-def.show{max-height:80px;opacity:1;transform:none;margin-top:-8px}
 .skill-def b{display:none}
-.tools span.active{border-color:#ea580c!important;color:#ea580c!important;background:#fff7ed!important;transform:translateY(-2px)}
+.tools span.active{border-color:#000!important;color:#000!important;background:#f1f5f9!important;transform:translateY(-2px)}
 @media(max-width:680px){.skill-def{grid-column:1/-1}}
 
 /* ---------- trail cursor ---------- */
@@ -1586,7 +1586,8 @@ function loop(){
     var scale=down?.6:(hovering&&i===0?2.6:1);
     dots[i].style.transform="translate("+p.x+"px,"+p.y+"px) translate(-50%,-50%) scale("+scale+")";
     dots[i].style.opacity=(1-i/N)*.95;
-    dots[i].style.background=i===0?(hovering?"#ea580c":"#000"):(i<5?"#cbd5e1":"#e2e8f0");
+    dots[i].style.background=i===0?"#000":(i<5?"#cbd5e1":"#e2e8f0");
+    if(i===0){dots[i].style.border=hovering?"2px solid #fff":"none";dots[i].style.boxShadow=hovering?"0 0 0 1.5px #94a3b8":"none";dots[i].style.boxSizing="content-box";}
     px=p.x;py=p.y;
   }
   raf=requestAnimationFrame(loop);
