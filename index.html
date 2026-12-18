@@ -308,6 +308,11 @@ body.loading{overflow:hidden}
 .awards span:nth-child(3){transform:rotate(.8deg)}
 .sig{font-family:var(--serif);font-style:italic;font-size:19px;transform:rotate(-2deg);display:inline-block}
 .hero-sub b{font-weight:700}
+
+/* ---------- trail cursor ---------- */
+.trail-dot{position:fixed;left:0;top:0;background:#000;border-radius:50%;z-index:9999;pointer-events:none;opacity:0}
+@media(pointer:fine){body,a,button,.tools span,.ex-shot{cursor:none}}
+@media(pointer:coarse){.trail-dot{display:none}}
 </style>
 </head>
 <body class="loading">
@@ -1479,5 +1484,43 @@ document.querySelectorAll(".spec-row").forEach(function(row){
 })();
 </script>
 
+
+<script>
+/* G Trail cursor: black head, light grey fading dots follow */
+(function(){
+"use strict";
+if(!matchMedia("(pointer:fine)").matches)return;
+var N=14,dots=[],pts=[];
+for(var i=0;i<N;i++){
+  var d=document.createElement("div");d.className="trail-dot";
+  var size=i===0?22:Math.max(2,10-i*.75);
+  d.style.width=size+"px";d.style.height=size+"px";
+  document.body.appendChild(d);dots.push(d);pts.push({x:innerWidth/2,y:innerHeight/2});
+}
+var tx=innerWidth/2,ty=innerHeight/2,raf=0,down=false,hovering=false;
+function loop(){
+  var px=tx,py=ty;
+  for(var i=0;i<N;i++){
+    var p=pts[i],ease=i===0?.62:.46;
+    p.x+=(px-p.x)*ease;p.y+=(py-p.y)*ease;
+    var scale=down?.8:(hovering&&i===0?1.35:1);
+    dots[i].style.transform="translate("+p.x+"px,"+p.y+"px) translate(-50%,-50%) scale("+scale+")";
+    dots[i].style.opacity=i===0?1:(1-i/N)*.9;
+    dots[i].style.background=i===0?"#000":(i<5?"#cbd5e1":"#e2e8f0");
+    px=p.x;py=p.y;
+  }
+  raf=requestAnimationFrame(loop);
+}
+addEventListener("pointermove",function(e){
+  tx=e.clientX;ty=e.clientY;
+  var t=e.target.closest&&e.target.closest("a,button,.tools span,.ex-shot,.stamp,.awards span,.ev-chip");
+  hovering=!!t;
+  if(!raf)raf=requestAnimationFrame(loop);
+},{passive:true});
+addEventListener("pointerdown",function(){down=true;});
+addEventListener("pointerup",function(){down=false;});
+document.documentElement.addEventListener("pointerleave",function(){dots.forEach(function(d){d.style.opacity=0;});cancelAnimationFrame(raf);raf=0;});
+})();
+</script>
 </body>
 </html>
