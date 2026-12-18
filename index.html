@@ -338,6 +338,30 @@ h1.claim .caret{background:#000}
 /* ---------- hero chips restyle ---------- */
 .ev-chip{font-family:'Inter',sans-serif;font-size:13.5px;font-weight:500;letter-spacing:0;padding:10px 18px;border:1px solid #d4d4d8;border-radius:999px;background:rgba(255,255,255,.75);color:#111;transition:background .3s,color .3s,transform .3s cubic-bezier(.34,1.8,.4,1),border-color .3s}
 .ev-chip:hover{background:#000;color:#fff;border-color:#000;transform:translateY(-3px)}
+
+/* ---------- rail upgrade ---------- */
+#rail{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);padding:30px 22px}
+#rail .mark{font-family:'Archivo','Inter',sans-serif;font-weight:500;font-size:34px;letter-spacing:-.03em;color:#000}
+#rail .who{font-family:'Archivo','Inter',sans-serif;font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;color:#111;line-height:1.45;margin:14px 0 34px}
+#rail .who span{display:block;font-size:12.5px;font-weight:400;color:#71717a;margin-top:2px}
+#rail .rail-status{display:flex!important;align-items:center;gap:7px;margin-top:12px!important;font-size:12px!important}
+#rail .rail-status i{width:7px;height:7px;border-radius:50%;background:#16a34a;animation:pulseDot 1.8s ease-in-out infinite}
+#rail nav{gap:4px}
+#rail nav a{font-family:'Inter',sans-serif;font-size:15.5px;font-weight:500;padding:13px 14px;border-radius:12px;color:#52525b}
+#rail nav a b{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;color:#a1a1aa;margin-right:10px;vertical-align:2px}
+#rail nav a:hover{background:#f4f4f5;color:#000;transform:translateX(4px)}
+#rail nav a.active{background:#000;color:#fff}
+#rail nav a.active b{color:#a1a1aa}
+#rail nav a.active::before{display:none}
+#vprog .lbl{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a1a1aa}
+#vprog .track{height:3px;background:#e4e4e7;border-radius:99px}
+#vprog .fill{background:#000;border-radius:99px}
+.rail-socials{display:flex;flex-direction:column;gap:2px;margin:18px 0 16px}
+.rail-socials a{font-family:'Inter',sans-serif;font-size:13.5px;font-weight:500;color:#52525b;text-decoration:none;padding:7px 2px;transition:color .25s,transform .25s}
+.rail-socials a:hover{color:#000;transform:translateX(4px)}
+#rail .cv{background:#000;color:#fff;border:1px solid #000;border-radius:999px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;padding:14px 18px;text-align:center;transition:transform .3s cubic-bezier(.34,1.8,.4,1),background .3s,color .3s}
+#rail .cv:hover{background:#fff;color:#000;transform:translateY(-2px)}
+@media(max-width:680px){.rail-socials{display:none}#rail .who{display:none}}
 </style>
 </head>
 <body class="loading">
@@ -352,7 +376,7 @@ h1.claim .caret{background:#000}
 
 <header id="rail">
   <a class="mark" href="#top" aria-label="Ayan Ansari home">A<em>.</em>A</a>
-  <p class="who">Ayan Ansari<br>Full Stack · AI</p>
+  <p class="who">Ayan Ansari<span>AI Full Stack Developer</span><span class="rail-status"><i></i>Open to work · Mumbai</span></p>
   <nav aria-label="Sections">
     <a href="#exhibits" data-sec="exhibits"><b>01</b> Projects</a>
     <a href="#instruments" data-sec="instruments"><b>02</b> Skills</a>
@@ -363,7 +387,12 @@ h1.claim .caret{background:#000}
     <span class="lbl"><span>Scrolled</span><span class="pct" id="vpct">0%</span></span>
     <div class="track"><div class="fill" id="vfill"></div></div>
   </div>
-  <a class="cv" href="Ayan_Ansari_Resume.pdf" target="_blank" rel="noopener">RESUME ↗</a>
+  <div class="rail-socials">
+    <a href="https://github.com/Ayan20241" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/ayan-ansari-9773b72b2" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="mailto:ayan.work937@gmail.com">Email ↗</a>
+  </div>
+  <a class="cv" href="Ayan_Ansari_Resume.pdf" target="_blank" rel="noopener">Resume <span>↗</span></a>
   <div id="mprog" aria-hidden="true"></div>
 </header>
 
