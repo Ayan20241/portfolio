@@ -241,6 +241,26 @@ section{padding:140px 0 40px;position:relative}
 .cites a:hover{color:var(--teal)}
 .cites a::before{content:"↗ ";color:var(--teal)}
 
+
+/* ---------- exhibits touch: swipe, parallax, float spring/swipe-down ---------- */
+.exhibit{touch-action:pan-y}
+.exhibit.swipe-in{animation:swipeIn .55s cubic-bezier(.2,.9,.25,1)}
+@keyframes swipeIn{from{opacity:.25;transform:translateX(var(--swipe-from,36px))}to{opacity:1;transform:none}}
+.shot-frame{overflow:hidden;background:#0B0F16}
+.shot-frame img{will-change:transform}
+#shotFloat .panel{transition:transform .55s cubic-bezier(.2,1.35,.3,1)}
+#shotFloat.dragging .panel{transition:none}
+#shotFloat .close{min-height:48px;padding:12px 18px;border-radius:10px}
+#shotFloat .grab{display:none;width:44px;height:4px;border-radius:4px;background:var(--line);margin:2px auto 10px}
+#shotFloat.pinned .grab{display:block}
+.swipe-hint{display:none}
+@media(max-width:680px){
+  .swipe-hint{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted);
+    text-transform:uppercase;text-align:center;padding:0 0 18px}
+  .swipe-hint b{color:var(--teal)}
+}
+@media(prefers-reduced-motion:reduce){.exhibit.swipe-in{animation:none}}
+
 /* ---------- instruments ---------- */
 .spec{border:1px solid var(--line);background:var(--surface)}
 .spec-head{display:grid;grid-template-columns:64px 1.2fr 2fr 1fr;gap:20px;padding:14px 26px;color:var(--muted);border-bottom:1px solid var(--line);
@@ -270,7 +290,7 @@ section{padding:140px 0 40px;position:relative}
   <article class="exhibit reveal" id="ex-a">
     <div class="ex-top"><span class="ex-id">Exhibit A — Flagship</span><span>Filed 2026 · Live system</span><span class="ex-verdict">✓ Verified</span></div>
     <div class="ex-body">
-      <figure class="ex-shot" tabindex="0" role="button" aria-label="View QuadAgent landing page screenshot full size" data-full="quadagent.jpg" data-cap="Fig. A — quadagent.vercel.app"><img src="quadagent.jpg" alt="QuadAgent landing page screenshot" loading="lazy" width="1100" height="688"><figcaption><span>Fig. A — quadagent.vercel.app</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
+      <figure class="ex-shot" tabindex="0" role="button" aria-label="View QuadAgent landing page screenshot full size" data-full="quadagent.jpg" data-cap="Fig. A — quadagent.vercel.app"><span class="shot-frame" style="display:block"><img src="quadagent.jpg" alt="QuadAgent landing page screenshot" loading="lazy" width="1100" height="688"></span><figcaption><span>Fig. A — quadagent.vercel.app</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
       <div class="ex-info">
         <h3>QuadAgent — research that <em>checks itself</em></h3>
         <p class="ex-claim">CLAIM: “AI answers hallucinate citations.”<br>RESPONSE: <b>planner → retriever → writer → critic</b>; every published claim quotes its source verbatim and survives an adversarial panel. Unsupported claims are dropped and disclosed.</p>
@@ -285,7 +305,7 @@ section{padding:140px 0 40px;position:relative}
   <article class="exhibit reveal" id="ex-b">
     <div class="ex-top"><span class="ex-id">Exhibit B — Team build</span><span>VecnaVerse · 36 hours</span><span class="ex-verdict">✓ Top 40</span></div>
     <div class="ex-body">
-      <figure class="ex-shot" tabindex="0" role="button" aria-label="View Locora landing page screenshot full size" data-full="locora.jpg" data-cap="Fig. B — locora-hyperlocal.vercel.app"><img src="locora.jpg" alt="Locora landing page screenshot" loading="lazy" width="1100" height="688"><figcaption><span>Fig. B — locora-hyperlocal.vercel.app</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
+      <figure class="ex-shot" tabindex="0" role="button" aria-label="View Locora landing page screenshot full size" data-full="locora.jpg" data-cap="Fig. B — locora-hyperlocal.vercel.app"><span class="shot-frame" style="display:block"><img src="locora.jpg" alt="Locora landing page screenshot" loading="lazy" width="1100" height="688"></span><figcaption><span>Fig. B — locora-hyperlocal.vercel.app</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
       <div class="ex-info">
         <h3>Locora — events in your <em>neighbourhood</em></h3>
         <p class="ex-claim">CLAIM: “Local events are hard to discover and trust.”<br>RESPONSE: <b>SmartMatch recommendations</b>, Razorpay payments with refunds, Google sign-in, real-time chat and an organiser dashboard.</p>
@@ -300,7 +320,7 @@ section{padding:140px 0 40px;position:relative}
   <article class="exhibit reveal" id="ex-c">
     <div class="ex-top"><span class="ex-id">Exhibit C — Product build</span><span>Full-stack · AI itineraries</span><span class="ex-verdict">✓ Shipped</span></div>
     <div class="ex-body">
-      <figure class="ex-shot" tabindex="0" role="button" aria-label="View TourFlow AI landing page screenshot full size" data-full="tourflow.jpg" data-cap="Fig. C — TourFlow AI"><img src="tourflow.jpg" alt="TourFlow AI landing page screenshot" loading="lazy" width="1100" height="688"><figcaption><span>Fig. C — TourFlow AI</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
+      <figure class="ex-shot" tabindex="0" role="button" aria-label="View TourFlow AI landing page screenshot full size" data-full="tourflow.jpg" data-cap="Fig. C — TourFlow AI"><span class="shot-frame" style="display:block"><img src="tourflow.jpg" alt="TourFlow AI landing page screenshot" loading="lazy" width="1100" height="688"></span><figcaption><span>Fig. C — TourFlow AI</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
       <div class="ex-info">
         <h3>TourFlow AI — trips planned <em>by persona</em></h3>
         <p class="ex-claim">CLAIM: “Trip planning means 40 open tabs.”<br>RESPONSE: <b>persona-based itineraries</b> generated against a real budget, with authenticated saved trips.</p>
@@ -311,6 +331,7 @@ section{padding:140px 0 40px;position:relative}
       </div>
     </div>
   </article>
+  <p class="swipe-hint">Swipe exhibit <b>← →</b> to jump between projects · tap screenshot for full view</p>
 </div></section>
 
 <section id="instruments"><div class="wrap">
@@ -523,7 +544,7 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
   <a href="#notes" data-sec="notes"><b>04</b>Notes</a>
   <a href="Ayan_Ansari_Resume.pdf" target="_blank" rel="noopener"><b>↗</b>Resume</a>
 </nav>
-<div id="shotFloat" aria-hidden="true"><div class="panel" role="dialog" aria-label="Full landing page view">
+<div id="shotFloat" aria-hidden="true"><div class="panel" role="dialog" aria-label="Full landing page view"><div class="grab" aria-hidden="true"></div>
 <img id="shotFloatImg" src="" alt="Full landing page screenshot">
 <div class="cap"><span id="shotFloatCap"></span><button class="close" id="shotFloatClose" type="button">Close ✕</button></div>
 </div></div>
@@ -720,6 +741,62 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
     running=en[0].isIntersecting;
     if(running)frame(); else if(rafId)cancelAnimationFrame(rafId);
   }).observe(cv);
+})();
+
+
+/* exhibit swipe nav + screenshot parallax + float swipe-down dismiss */
+(function(){
+  var exhibits=[].slice.call(document.querySelectorAll(".exhibit"));
+  exhibits.forEach(function(ex,idx){
+    var sx=0,sy=0,tracking=false;
+    ex.addEventListener("touchstart",function(e){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; tracking=true; },{passive:true});
+    ex.addEventListener("touchend",function(e){
+      if(!tracking)return; tracking=false;
+      var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+      if(Math.abs(dx)<64||Math.abs(dy)>56)return;
+      var next=exhibits[idx+(dx<0?1:-1)];
+      if(!next)return;
+      next.style.setProperty("--swipe-from",(dx<0?44:-44)+"px");
+      next.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+      next.classList.remove("swipe-in"); void next.offsetWidth; next.classList.add("swipe-in");
+      if(navigator.vibrate)navigator.vibrate(10);
+    },{passive:true});
+  });
+
+  if(!reduced && matchMedia("(hover:hover) and (pointer:fine)").matches){
+    document.querySelectorAll(".ex-shot").forEach(function(fig){
+      var img=fig.querySelector("img"), raf=null;
+      fig.addEventListener("pointermove",function(e){
+        var r=fig.getBoundingClientRect(), py=(e.clientY-r.top)/r.height-.5, px=(e.clientX-r.left)/r.width-.5;
+        if(raf)cancelAnimationFrame(raf);
+        raf=requestAnimationFrame(function(){
+          img.style.transform="scale(1.07) translate("+(px*-10)+"px,"+(py*-14)+"px)";
+          img.style.transition="transform .35s ease-out";
+        });
+      });
+      fig.addEventListener("pointerleave",function(){ img.style.transform=""; });
+    });
+  }
+
+  var box=document.getElementById("shotFloat"), panel=box.querySelector(".panel");
+  var startY=0,dragY=0,dragging=false;
+  panel.addEventListener("pointerdown",function(e){
+    if(!box.classList.contains("pinned"))return;
+    startY=e.clientY; dragY=0; dragging=true; box.classList.add("dragging");
+  });
+  panel.addEventListener("pointermove",function(e){
+    if(!dragging)return;
+    dragY=Math.max(0,e.clientY-startY);
+    panel.style.transform="translateY("+dragY+"px) scale("+(1-dragY/1600)+")";
+  });
+  function endDrag(){
+    if(!dragging)return; dragging=false; box.classList.remove("dragging");
+    panel.style.transform="";
+    if(dragY>96) document.getElementById("shotFloatClose").click();
+    dragY=0;
+  }
+  panel.addEventListener("pointerup",endDrag);
+  panel.addEventListener("pointercancel",endDrag);
 })();
 
 })();
