@@ -111,7 +111,6 @@ h1.claim .caret{display:inline-block;width:.09em;height:.92em;background:var(--t
 
 /* ---------- hero fx: particles, word-check sweep, stamp shockwave, dossier tilt ---------- */
 .hero{overflow:hidden}
-#heroFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
 .hero .meta-row,.hero .hero-grid{position:relative;z-index:1}
 h1.claim .w{display:inline-block;border-radius:6px;padding:0 .04em;transition:background .3s,color .3s,transform .3s}
 h1.claim .w.checking{background:var(--teal-soft);transform:translateY(-3px)}
@@ -123,7 +122,7 @@ h1.claim .w.checked{box-shadow:none}
 .dossier{transform-style:preserve-3d;will-change:transform;touch-action:pan-y}
 .dossier.tilting{transition:none}
 .dossier.spring{transition:transform .8s cubic-bezier(.2,1.6,.3,1)}
-@media(prefers-reduced-motion:reduce){#heroFx{display:none}.stamp::after{display:none}h1.claim .w{transition:none}}
+@media(prefers-reduced-motion:reduce){.stamp::after{display:none}h1.claim .w{transition:none}}
 
 /* ---------- sections ---------- */
 section{padding:140px 0 40px;position:relative}
@@ -154,25 +153,13 @@ html{scroll-behavior:smooth}
 
 
 
-/* ---------- light tunnel (React Bits LightTunnel, vanilla) — introduction only ---------- */
-#lightTunnel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-@media (prefers-reduced-motion:reduce){#lightTunnel{display:none}}
 
-/* ---------- antigravity (React Bits Antigravity, vanilla) — projects only ---------- */
-#exhibits{overflow:hidden}
-#antigravity{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-#exhibits .wrap{position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){#antigravity{display:none}}
 
 /* ---------- cursor grid (React Bits CursorGrid, vanilla) — cursor, site-wide ---------- */
 #cursorGrid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 @media (prefers-reduced-motion:reduce){#cursorGrid{display:none}}
 
-/* ---------- ripple grid (React Bits RippleGrid, vanilla) — Skills + Experience only ---------- */
-#instruments,#audit{overflow:hidden}
-.rippleGrid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-#instruments .wrap,#audit .wrap{position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){.rippleGrid{display:none}}
+
 </style>
 </head>
 <body>
@@ -197,8 +184,6 @@ html{scroll-behavior:smooth}
 
 <main id="top">
 <div class="wrap hero">
-  <canvas id="lightTunnel" aria-hidden="true"></canvas>
-  <canvas id="heroFx" aria-hidden="true"></canvas>
   <div class="meta-row">
     <span class="meta-id">Full Stack Developer — AI, Python<i>·</i>Mumbai, India</span>
     <span class="status-pill"><span class="pulse"></span>Open to work</span>
@@ -333,7 +318,7 @@ html{scroll-behavior:smooth}
 .spec-note b{color:var(--amber)}
 </style>
 
-<section id="exhibits"><canvas id="antigravity" aria-hidden="true"></canvas><div class="wrap">
+<section id="exhibits"><div class="wrap">
   <div class="sec-head reveal">
     <div class="sec-num">01</div>
     <div><p class="kicker">Evidence locker</p><h2>Exhibits, <em>not promises</em></h2>
@@ -387,7 +372,7 @@ html{scroll-behavior:smooth}
   <p class="swipe-hint">Swipe exhibit <b>← →</b> to jump between projects · tap screenshot for full view</p>
 </div></section>
 
-<section id="instruments"><canvas class="rippleGrid" aria-hidden="true"></canvas><div class="wrap">
+<section id="instruments"><div class="wrap">
   <div class="sec-head reveal">
     <div class="sec-num">02</div>
     <div><p class="kicker">Lab instruments</p><h2>Calibrated <em>toolkit</em></h2>
@@ -574,7 +559,7 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
 @media(max-width:680px){.spec-row{min-width:0}.ex-info{padding:30px 24px}}
 </style>
 
-<section id="audit"><canvas class="rippleGrid" aria-hidden="true"></canvas><div class="wrap">
+<section id="audit"><div class="wrap">
   <div class="sec-head reveal">
     <div class="sec-num">03</div>
     <div><p class="kicker">Audit log</p><h2>Record of <em>work</em></h2>
@@ -813,35 +798,6 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
     dossier.addEventListener("pointercancel",spring);
   }
 
-  var cv=document.getElementById("heroFx");
-  if(!cv || reduced) return;
-  var ctx=cv.getContext("2d"), W,H,pts=[],running=false,rafId=null;
-  function resize(){
-    var r=cv.parentElement.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2);
-    W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n=W<680?20:38; pts=[];
-    for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.7});
-  }
-  function frame(){
-    if(!running)return;
-    ctx.clearRect(0,0,W,H);
-    pts.forEach(function(p){
-      p.x+=p.vx;p.y+=p.vy;
-      if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle="rgba(0,0,0,.65)";ctx.fill();
-    });
-    for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){
-      var a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
-      if(d<12100){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-        ctx.strokeStyle="rgba(0,0,0,"+(0.16*(1-d/12100))+")";ctx.lineWidth=1;ctx.stroke();}
-    }
-    rafId=requestAnimationFrame(frame);
-  }
-  resize(); addEventListener("resize",resize);
-  new IntersectionObserver(function(en){
-    running=en[0].isIntersecting;
-    if(running)frame(); else if(rafId)cancelAnimationFrame(rafId);
-  }).observe(cv);
 })();
 
 
@@ -976,209 +932,6 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
 })();
 </script>
 <script>
-/* LightTunnel (React Bits) adapted to vanilla JS — introduction (hero) only.
-   cableCount 56, pulseDensity 0.5, flowDirection inward, mouseInteraction,
-   clickSurge. White cables/pulses drawn as black ink (lightMode) so they
-   show on the white background. */
-(function(){
-"use strict";
-if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-var hero=document.querySelector(".hero"), canvas=document.getElementById("lightTunnel");
-if(!hero||!canvas||!canvas.getContext) return;
-var ctx=canvas.getContext("2d"); if(!ctx) return;
-var COUNT=56, W=0,H=0,DPR=1,raf=0,visible=false,last=0,time=0,surge=-10;
-var steer={x:0,y:0}, mouse={x:0,y:0,inside:false};
-var cables=[];
-for(var i=0;i<COUNT;i++) cables.push({
-  a:(i/COUNT)*Math.PI*2, jitter:(Math.random()-0.5)*0.06,
-  shade:0.55+Math.random()*0.45, pulse:Math.random()<0.5,
-  phase:Math.random(), speed:0.75+Math.random()*0.6, wave:Math.random()*Math.PI*2
-});
-function resize(){
-  DPR=Math.min(window.devicePixelRatio||1,2);
-  W=hero.clientWidth; H=hero.clientHeight;
-  canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
-  ctx.setTransform(DPR,0,0,DPR,0,0);
-}
-function point(c,r,cx,cy){
-  var a=c.a+c.jitter+Math.sin(time*0.35+c.wave+r*0.002)*0.035+Math.sin(time*0.18)*0.03;
-  return [cx+Math.cos(a)*r, cy+Math.sin(a)*r*0.82];
-}
-function frame(now){
-  raf=0; if(!visible||document.hidden) return;
-  var dt=last?Math.min(0.05,(now-last)/1000):1/60; last=now; time+=dt;
-  var tx=mouse.inside?mouse.x*36:0, ty=mouse.inside?mouse.y*24:0;
-  steer.x+=(tx-steer.x)*(1-Math.exp(-dt/0.6));
-  steer.y+=(ty-steer.y)*(1-Math.exp(-dt/0.6));
-  var cx=W*0.72+steer.x+Math.sin(time*0.22)*10;
-  var cy=H*0.44+steer.y+Math.cos(time*0.17)*8;
-  var maxR=Math.hypot(W,H)*0.72, minR=Math.min(W,H)*0.10;
-  ctx.clearRect(0,0,W,H);
-  ctx.lineCap="round";
-  var surgeAge=time-surge;
-  for(var i=0;i<cables.length;i++){
-    var c=cables[i];
-    /* cable fibre, fadeNear clear centre -> fadeFar edges */
-    ctx.beginPath();
-    for(var s=0;s<=24;s++){
-      var r=minR+(maxR-minR)*(s/24), p=point(c,r,cx,cy);
-      if(s===0)ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]);
-    }
-    ctx.strokeStyle="rgba(0,0,0,"+(0.055*c.shade).toFixed(3)+")";
-    ctx.lineWidth=0.8; ctx.stroke();
-    /* inward pulse on ~half the cables */
-    if(c.pulse){
-      var prog=1-((time*0.14*c.speed+c.phase)%1); /* inward */
-      var pr=minR+(maxR-minR)*prog;
-      var fade=Math.sin(Math.min(1,Math.max(0,prog))*Math.PI);
-      ctx.beginPath();
-      for(var s2=0;s2<=10;s2++){
-        var rr=pr+(s2/10)*maxR*0.16, pp=point(c,rr,cx,cy);
-        if(s2===0)ctx.moveTo(pp[0],pp[1]); else ctx.lineTo(pp[0],pp[1]);
-      }
-      ctx.strokeStyle="rgba(0,0,0,"+(0.34*fade*c.shade).toFixed(3)+")";
-      ctx.lineWidth=1.7; ctx.shadowBlur=7; ctx.shadowColor="rgba(0,0,0,0.35)";
-      ctx.stroke(); ctx.shadowBlur=0;
-    }
-    /* click surge ring racing inward */
-    if(surgeAge<1.6){
-      var sr=maxR*(1-surgeAge/1.6)+minR;
-      var sp=point(c,sr,cx,cy), sp2=point(c,sr+26,cx,cy);
-      ctx.beginPath(); ctx.moveTo(sp[0],sp[1]); ctx.lineTo(sp2[0],sp2[1]);
-      ctx.strokeStyle="rgba(0,0,0,"+(0.5*(1-surgeAge/1.6)).toFixed(3)+")";
-      ctx.lineWidth=2.2; ctx.stroke();
-    }
-  }
-  raf=requestAnimationFrame(frame);
-}
-function start(){ if(visible&&!raf&&!document.hidden){last=0;raf=requestAnimationFrame(frame);} }
-new IntersectionObserver(function(en){
-  visible=en[0].isIntersecting;
-  if(visible) start(); else if(raf){cancelAnimationFrame(raf);raf=0;}
-},{threshold:0.03}).observe(hero);
-hero.addEventListener("pointermove",function(e){
-  var r=hero.getBoundingClientRect();
-  mouse.x=((e.clientX-r.left)/r.width-0.5)*2;
-  mouse.y=((e.clientY-r.top)/r.height-0.5)*2;
-  mouse.inside=true; start();
-},{passive:true});
-hero.addEventListener("pointerleave",function(){mouse.inside=false;});
-hero.addEventListener("pointerdown",function(e){
-  if(e.target.closest&&e.target.closest("a,button")) return;
-  surge=time; start();
-},{passive:true});
-var rt=0; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(resize,150);});
-document.addEventListener("visibilitychange",start);
-resize();
-})();
-</script>
-<script>
-/* Antigravity (React Bits) adapted to vanilla JS — projects (#exhibits) only.
-   colors #000000/#94a3b8/#7eafff, colorMode flow, count 1000, magnetRadius 18,
-   ringRadius 16, particleSize 1, autoAnimate, clickRipple. */
-(function(){
-"use strict";
-if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-var section=document.getElementById("exhibits"), canvas=document.getElementById("antigravity");
-if(!section||!canvas||!canvas.getContext) return;
-var ctx=canvas.getContext("2d"); if(!ctx) return;
-var COLORS=[[0,0,0],[148,163,184],[126,175,255]];
-var W=0,H=0,DPR=1,parts=[],raf=0,visible=false,last=0,time=0;
-var center={x:0,y:0}, mouse={x:0,y:0,inside:false,moved:-9999}, ripples=[];
-function count(){ return Math.min(innerWidth,innerHeight)<768?450:1000; }
-function seed(){
-  parts=[]; var n=count();
-  var cols=Math.max(1,Math.round(Math.sqrt(n*1.45))), rows=Math.ceil(n/cols);
-  for(var i=0;i<n;i++){
-    var row=Math.floor(i/cols), col=i%cols;
-    parts.push({
-      hx:(col+0.5+((row%2)-0.5)*0.5+(Math.random()-0.5)*0.49)/cols,
-      hy:(row+0.5+(Math.random()-0.5)*0.49)/rows,
-      z:Math.random(), phase:Math.random()*Math.PI*2
-    });
-  }
-}
-function resize(){
-  DPR=Math.min(window.devicePixelRatio||1,2);
-  W=section.clientWidth; H=section.clientHeight;
-  canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
-  ctx.setTransform(DPR,0,0,DPR,0,0);
-  if(!center.x){center.x=W/2;center.y=H/2;}
-  seed();
-}
-function flowColor(x,y){
-  var qx=x/Math.max(W,1)*6.7, qy=y/Math.max(H,1)*6.7, t=time*0.35;
-  var f=Math.sin(qx+t)+Math.cos(qy-1.23*t)+0.65*Math.sin(qx*0.7+qy*0.96-1.47*t);
-  var u=Math.max(0,Math.min(1,(f+1.4)/4.14))*(COLORS.length-1);
-  var i=Math.min(COLORS.length-2,Math.floor(u)), k=u-i, a=COLORS[i], b=COLORS[i+1];
-  return [Math.round(a[0]+(b[0]-a[0])*k),Math.round(a[1]+(b[1]-a[1])*k),Math.round(a[2]+(b[2]-a[2])*k)];
-}
-function frame(now){
-  raf=0; if(!visible||document.hidden) return;
-  var dt=last?Math.min(0.05,(now-last)/1000):1/60; last=now; time+=dt;
-  /* autoAnimate drift + pointer follow (lerp) */
-  var idleX=W*(0.5+0.15*Math.sin(time*0.83)+0.052*Math.sin(time*1.57));
-  var idleY=H*(0.5+0.14*Math.sin(time*1.08+0.6)+0.052*Math.sin(time*1.87));
-  var influence=mouse.inside?0.85*Math.exp(-Math.max(0,now-mouse.moved-1100)/2300):0;
-  var tx=idleX+(mouse.x-idleX)*influence, ty=idleY+(mouse.y-idleY)*influence;
-  var ease=1-Math.pow(0.95,dt*45);
-  center.x+=(tx-center.x)*ease; center.y+=(ty-center.y)*ease;
-  var unit=Math.min(W,H)/31.5, magnet=18*unit, ring=16*unit;
-  ctx.clearRect(0,0,W,H); ctx.lineCap="round";
-  ripples=ripples.filter(function(r){return time-r.t<1.2;});
-  for(var i=0;i<parts.length;i++){
-    var p=parts[i];
-    var hx=p.hx*W+Math.sin(time*0.7+p.phase)*5;
-    var hy=p.hy*H+Math.cos(time*0.6+p.phase)*5;
-    var dx=hx-center.x, dy=hy-center.y, radius=Math.hypot(dx,dy)||0.001;
-    var ux=dx/radius, uy=dy/radius, angle=Math.atan2(uy,ux);
-    var wave=1+0.10*Math.sin(angle*3+time*1.35)+0.075*Math.sin(angle*2-time);
-    var infl=1-Math.min(1,Math.max(0,(radius/(magnet*wave)-0.56)/0.58));
-    var dist=radius*(1+0.29*infl); /* repel */
-    var x=center.x+ux*dist, y=center.y+uy*dist;
-    var band=Math.exp(-Math.pow((dist-ring*wave)/(ring*0.55),2));
-    var grow=0.12+0.88*band;
-    for(var r=0;r<ripples.length;r++){
-      var age=time-ripples[r].t, rd=Math.hypot(x-ripples[r].x,y-ripples[r].y);
-      var crest=Math.max(0,1-Math.abs(rd-age*420)/70)*(1-age/1.2);
-      if(crest>0){x+=(x-ripples[r].x)/(rd||1)*crest*22;y+=(y-ripples[r].y)/(rd||1)*crest*22;grow+=crest*0.7;}
-    }
-    var size=(2.2+3.2*grow)*(0.8+0.4*p.z)*(1+0.15*Math.sin(time*3+p.phase));
-    var alpha=0.05+0.5*grow;
-    var col=flowColor(x,y);
-    ctx.strokeStyle="rgba("+col[0]+","+col[1]+","+col[2]+","+alpha.toFixed(3)+")";
-    ctx.lineWidth=Math.max(0.7,size*0.42);
-    ctx.beginPath();
-    ctx.moveTo(x-ux*size*0.5,y-uy*size*0.5);
-    ctx.lineTo(x+ux*size*0.5,y+uy*size*0.5);
-    ctx.stroke();
-  }
-  raf=requestAnimationFrame(frame);
-}
-function start(){ if(visible&&!raf&&!document.hidden){last=0;raf=requestAnimationFrame(frame);} }
-new IntersectionObserver(function(en){
-  visible=en[0].isIntersecting;
-  if(visible) start(); else if(raf){cancelAnimationFrame(raf);raf=0;}
-},{threshold:0.02}).observe(section);
-section.addEventListener("pointermove",function(e){
-  var r=section.getBoundingClientRect();
-  mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top;
-  mouse.inside=true; mouse.moved=performance.now(); start();
-},{passive:true});
-section.addEventListener("pointerleave",function(){mouse.inside=false;});
-section.addEventListener("pointerdown",function(e){
-  if(e.target.closest&&e.target.closest("a,button")) return;
-  var r=section.getBoundingClientRect();
-  ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,t:time});
-  if(ripples.length>4) ripples.shift();
-  start();
-},{passive:true});
-var rt=0; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(resize,150);});
-document.addEventListener("visibilitychange",start);
-resize();
-})();
-</script>
-<script>
 /* CursorGrid (React Bits) adapted to vanilla JS — cursor effect, site-wide.
    cellSize 48, color #94a3b8, highlight area, gridStyle dots, radius 90,
    holdTime 100, fadeDuration 800, fillOpacity 0.06, gridOpacity 0.08,
@@ -1263,101 +1016,6 @@ document.documentElement.addEventListener("pointerleave",function(){mouse.inside
 var rt=0; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(resize,150);});
 document.addEventListener("visibilitychange",start);
 resize();
-})();
-</script>
-<script>
-/* RippleGrid (React Bits) adapted to vanilla JS — Skills + Experience only.
-   color #94a3b8, cellSize 31, lineWidth 0.5, glow 0.4, rippleStrength 0.5,
-   rippleSpeed 0.8, rippleSize 1.05, autoRipple none, rippleInterval 3.4,
-   tilt 10, rotation 90, fade 0.55. Mouse wake + click ripple. */
-(function(){
-"use strict";
-if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-var CELL=31;
-document.querySelectorAll(".rippleGrid").forEach(function(canvas){
-  var section=canvas.parentElement, ctx=canvas.getContext("2d");
-  if(!ctx) return;
-  var W=0,H=0,raf=0,last=0,clock=0,visible=false,ripples=[];
-  var mouse={x:-9999,y:-9999,inside:false,travel:0};
-  function resize(){
-    var r=section.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2);
-    W=Math.max(1,r.width); H=Math.max(1,r.height);
-    canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0); draw();
-  }
-  function bend(x,y){
-    var dx=0,dy=0,lift=0;
-    for(var i=0;i<ripples.length;i++){
-      var rp=ripples[i], age=clock-rp.t;
-      var vx=x-rp.x, vy=y-rp.y, d=Math.hypot(vx,vy)||0.001;
-      var waveLen=CELL*2.4*1.05, xx=(d-age*240*0.8)/waveLen;
-      var packet=Math.exp(-xx*xx*1.8), spread=1/(1+d/(waveLen*5));
-      var wave=Math.sin(xx*6.28318)*packet*spread*rp.s*Math.exp(-age*0.55);
-      dx+=vx/d*wave; dy+=vy/d*wave; lift+=wave;
-    }
-    return [x+dx*0.5*CELL*0.22, y+dy*0.5*CELL*0.22, lift];
-  }
-  function fadeAt(x,y){
-    var f=0.55*0.5;
-    function ss(v){v=Math.max(0,Math.min(1,v));return v*v*v*(v*(v*6-15)+10);}
-    return ss((x/W)/f)*ss((1-x/W)/f)*ss((y/H)/f)*ss((1-y/H)/f);
-  }
-  function line(points){
-    ctx.beginPath();
-    points.forEach(function(p,i){ i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); });
-    ctx.stroke();
-  }
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    var tiltY=1-Math.sin(10*Math.PI/180)*0.35; /* tilt 10deg floor feel */
-    var cols=Math.ceil(W/CELL)+1, rows=Math.ceil(H/(CELL*tiltY))+1;
-    for(var pass=0;pass<2;pass++){
-      ctx.lineWidth=pass?0.5:2.2; /* glow pass then line */
-      for(var c=0;c<=cols;c++){
-        var pts=[], lift=0;
-        for(var y=0;y<=H;y+=CELL/2){ var b=bend(c*CELL,y); pts.push(b); lift=Math.max(lift,Math.abs(b[2])); }
-        var near=mouse.inside?Math.exp(-Math.pow((c*CELL-mouse.x)/(CELL*3.2),2)):0;
-        var a=(pass?0.16:0.05)*(1+lift*1.7+near*1.2);
-        ctx.strokeStyle="rgba(148,163,184,"+Math.min(0.5,a).toFixed(3)+")";
-        line(pts);
-      }
-      for(var r=0;r<=rows;r++){
-        var pts2=[], lift2=0, yy=r*CELL*tiltY;
-        for(var x=0;x<=W;x+=CELL/2){ var b2=bend(x,yy); pts2.push(b2); lift2=Math.max(lift2,Math.abs(b2[2])); }
-        var near2=mouse.inside?Math.exp(-Math.pow((yy-mouse.y)/(CELL*3.2),2)):0;
-        var a2=(pass?0.16:0.05)*(1+lift2*1.7+near2*1.2)*fadeAt(W/2,yy);
-        ctx.strokeStyle="rgba(148,163,184,"+Math.min(0.5,a2).toFixed(3)+")";
-        line(pts2);
-      }
-    }
-  }
-  function frame(now){
-    raf=0; if(!visible||document.hidden) return;
-    var dt=last?Math.min(0.05,(now-last)/1000):1/60; last=now; clock+=dt;
-    ripples=ripples.filter(function(rp){return clock-rp.t<9/0.8;});
-    draw();
-    if(ripples.length||mouse.inside) raf=requestAnimationFrame(frame); else last=0;
-  }
-  function start(){ if(visible&&!raf&&!document.hidden){last=0;raf=requestAnimationFrame(frame);} }
-  section.addEventListener("pointermove",function(e){
-    var r=section.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
-    var step=Math.hypot(x-mouse.x,y-mouse.y);
-    mouse.x=x; mouse.y=y; mouse.inside=true;
-    if(step<CELL*6){ mouse.travel+=step;
-      if(mouse.travel>CELL*1.6){ mouse.travel=0; ripples.push({x:x,y:y,t:clock,s:0.32}); if(ripples.length>12)ripples.shift(); } }
-    start();
-  },{passive:true});
-  section.addEventListener("pointerdown",function(e){
-    var r=section.getBoundingClientRect();
-    ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,t:clock,s:1.2});
-    if(ripples.length>12)ripples.shift();
-    start();
-  },{passive:true});
-  section.addEventListener("pointerleave",function(){mouse.inside=false;start();});
-  new IntersectionObserver(function(es){visible=es.some(function(e){return e.isIntersecting;});if(visible){resize();start();}}).observe(section);
-  var rt=0; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(resize,150);});
-  resize();
-});
 })();
 </script>
 </body>
