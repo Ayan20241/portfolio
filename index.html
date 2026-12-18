@@ -58,11 +58,18 @@ a{color:inherit}
 main{position:relative;z-index:1;margin-left:188px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 44px}
 
-/* ---------- report header / hero ---------- */
+/* ---------- hero meta strip ---------- */
 .hero{padding:48px 44px 110px;position:relative}
-.meta-row{display:flex;flex-wrap:wrap;gap:10px 34px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding:14px 0}
-.meta-row b{color:var(--ink)} .meta-row .dot{color:var(--teal)}
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;
+  font-size:14px;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 0 20px}
+.meta-id b{color:var(--ink);font-weight:700}
+.meta-id i{font-style:normal;color:var(--teal);margin:0 10px}
+.status-pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(94,205,200,.45);
+  border-radius:999px;padding:7px 14px;background:rgba(94,205,200,.07)}
+.status-pill .pulse{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulseDot 1.8s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(94,205,200,.55)}50%{box-shadow:0 0 0 7px rgba(94,205,200,0)}}
+@media (prefers-reduced-motion:reduce){.status-pill .pulse{animation:none}}
 .hero-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:56px;margin-top:64px;align-items:start}
 .claim-tag{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--teal);font-weight:800;text-transform:uppercase}
 .claim-tag::before{content:"▸ "}
@@ -155,11 +162,8 @@ section{padding:140px 0 40px;position:relative}
 <div class="wrap hero">
   <canvas id="heroFx" aria-hidden="true"></canvas>
   <div class="meta-row">
-    <span>Report <b>No. QA-2026-12</b></span>
-    <span>Subject <b>Ansari Ayan</b></span>
-    <span>Role <b>Full Stack Developer — AI, Python</b></span>
-    <span>Base <b>Mumbai, IN</b></span>
-    <span><span class="dot">●</span> Status <b>Open to internships</b></span>
+    <span class="meta-id"><b>Ansari Ayan</b><i>·</i>Full Stack Developer — AI, Python<i>·</i>Mumbai, India</span>
+    <span class="status-pill"><span class="pulse"></span>Open to internships</span>
   </div>
 
   <div class="hero-grid">
