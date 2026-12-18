@@ -293,11 +293,12 @@ body.loading{overflow:hidden}
 
 /* ---------- skill definition textbox ---------- */
 .tools span{cursor:pointer}
-.skill-def{grid-column:2/-1;max-height:0;opacity:0;overflow:hidden;transform:translateY(-6px);
-  transition:max-height .4s cubic-bezier(.2,1,.3,1),opacity .3s,transform .35s,margin .35s,padding .35s;
-  background:#000;color:#fff;border-radius:12px;padding:0 18px;font-size:14.5px;line-height:1.6}
-.skill-def.show{max-height:90px;opacity:1;transform:none;margin-top:4px;padding:13px 18px}
-.skill-def b{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#cbd5e1;margin-right:10px}
+.skill-def{grid-column:3/-1;max-height:0;opacity:0;overflow:hidden;transform:translateY(-4px);
+  transition:max-height .4s cubic-bezier(.2,1,.3,1),opacity .3s,transform .35s,margin .35s;
+  font-family:var(--serif);font-style:italic;font-size:16.5px;line-height:1.55;color:#475569}
+.skill-def.show{max-height:80px;opacity:1;transform:none;margin-top:-8px}
+.skill-def b{display:none}
+.tools span.active{border-color:#ea580c!important;color:#ea580c!important;background:#fff7ed!important;transform:translateY(-2px)}
 @media(max-width:680px){.skill-def{grid-column:1/-1}}
 </style>
 </head>
@@ -1546,8 +1547,8 @@ document.querySelectorAll(".spec-row").forEach(function(row){
     var name=chip.textContent.trim();
     if(!DEFS[name])return;
     chip.tabIndex=0;
-    function show(){box.innerHTML="<b>"+name+"</b>"+DEFS[name];box.classList.add("show");}
-    function hide(){box.classList.remove("show");}
+    function show(){row.querySelectorAll(".tools span").forEach(function(c){c.classList.remove("active");});chip.classList.add("active");box.innerHTML="<b>"+name+"</b>"+DEFS[name];box.classList.add("show");}
+    function hide(){chip.classList.remove("active");box.classList.remove("show");}
     chip.addEventListener("mouseenter",show);
     chip.addEventListener("focus",show);
     chip.addEventListener("click",function(){box.classList.contains("show")&&box.textContent.indexOf(name)===0?hide():show();});
