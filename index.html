@@ -166,6 +166,59 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){#letterGlitch{display:none}}
 
 
+
+/* ---------- animation pack: everything moves ---------- */
+@keyframes riseIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-10px) rotate(.4deg)}}
+@keyframes shineSweep{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(240%) skewX(-18deg)}}
+@keyframes wiggle{0%,88%,100%{transform:rotate(-2deg)}90%{transform:rotate(2deg) scale(1.06)}94%{transform:rotate(-3deg)}97%{transform:rotate(1deg)}}
+@keyframes bounceSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.7) translateY(14px)}70%{transform:scale(1.05)}100%{opacity:1;transform:none}}
+.hero-name{animation:riseIn .9s cubic-bezier(.2,1.2,.3,1) both}
+.hero .meta-row{animation:riseIn .7s ease both}
+h1.claim{animation:riseIn 1s .15s cubic-bezier(.2,1.2,.3,1) both}
+.verdict-row{animation:riseIn 1s .3s ease both}
+.hero-sub{animation:riseIn 1s .55s ease both}
+.hero-cta{animation:riseIn 1s .7s ease both}
+.dossier{animation:riseIn 1.1s .35s ease both,floaty 7s 1.6s ease-in-out infinite}
+.dossier img{transition:transform .6s cubic-bezier(.2,1.2,.3,1)}
+.dossier:hover img{transform:scale(1.04) rotate(-1deg)}
+.stamp{animation:wiggle 5s ease-in-out infinite}
+.ev-chip{animation:popIn .7s cubic-bezier(.2,1.4,.3,1) both}
+.ev-chip:nth-child(1){animation-delay:.45s}.ev-chip:nth-child(2){animation-delay:.58s}
+.ev-chip:nth-child(3){animation-delay:.71s}.ev-chip:nth-child(4){animation-delay:.84s}
+.cta{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s,border-color .25s,box-shadow .25s}
+.cta::after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(148,163,184,.45),transparent);transform:translateX(-130%) skewX(-18deg);pointer-events:none}
+.cta:hover{box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.cta:hover::after{animation:shineSweep .8s ease}
+.sec-num{display:inline-block;animation:bounceSoft 3.2s ease-in-out infinite}
+.exhibit{transition:transform .45s cubic-bezier(.2,1.2,.3,1),box-shadow .45s}
+.exhibit:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(0,0,0,.14)}
+.ex-shot{overflow:hidden}
+.ex-shot img{transition:transform .7s cubic-bezier(.2,1.2,.3,1)}
+.exhibit:hover .ex-shot img{transform:scale(1.045)}
+.exhibit .stamp,.exhibit [class*=verdict]{transition:transform .4s cubic-bezier(.34,1.8,.4,1)}
+.exhibit:hover .stamp{transform:rotate(-4deg) scale(1.08)}
+.spec-row{transition:transform .35s cubic-bezier(.2,1.2,.3,1),background .35s,box-shadow .35s}
+.spec-row:hover{transform:translateX(10px) scale(1.01);box-shadow:-6px 0 0 #000,0 12px 28px rgba(0,0,0,.10)}
+.spec-row .no{display:inline-block;transition:transform .5s cubic-bezier(.34,1.8,.4,1)}
+.spec-row:hover .no{transform:rotate(360deg) scale(1.25)}
+.log{transition:transform .4s cubic-bezier(.2,1.2,.3,1),box-shadow .4s}
+.log:hover{transform:translateY(-6px) rotate(-.3deg);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.tags span{display:inline-block;transition:transform .3s cubic-bezier(.34,1.8,.4,1),background .3s,color .3s}
+.tags span:hover{transform:translateY(-4px) rotate(-2deg) scale(1.08);background:#000;color:#fff}
+.counter{transition:transform .4s cubic-bezier(.2,1.2,.3,1),background .4s}
+.counter:hover{transform:translateY(-8px) scale(1.03);background:#000}
+.counter:hover .num,.counter:hover .cap{color:#fff}
+.counter .num{transition:color .4s}
+.foot-links a{display:inline-block;transition:transform .3s cubic-bezier(.34,1.8,.4,1)}
+.scroll-hint span{animation:bounceSoft 1.6s ease-in-out infinite}
+.reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.2,1.2,.3,1)}
+@media (prefers-reduced-motion:reduce){
+  .hero-name,.hero .meta-row,h1.claim,.verdict-row,.hero-sub,.hero-cta,.dossier,.stamp,.ev-chip,.sec-num,.scroll-hint span{animation:none}
+  .exhibit:hover,.spec-row:hover,.log:hover,.counter:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -1125,6 +1178,38 @@ section.addEventListener("pointerdown",function(e){
 new IntersectionObserver(function(es){visible=es.some(function(e){return e.isIntersecting;});if(visible){resize();start();}}).observe(section);
 var rt=0; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(resize,150);});
 resize();
+})();
+</script>
+<script>
+/* Animation pack: magnetic CTAs, tilting exhibit shots, staggered reveals */
+(function(){
+"use strict";
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var fine=window.matchMedia("(pointer: fine)").matches;
+if(fine){
+  document.querySelectorAll(".cta").forEach(function(el){
+    el.addEventListener("pointermove",function(e){
+      var r=el.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform="translate("+(x*14)+"px,"+(y*10-3)+"px) scale(1.03)";
+    });
+    el.addEventListener("pointerleave",function(){el.style.transform="";});
+  });
+  document.querySelectorAll(".ex-shot").forEach(function(el){
+    el.addEventListener("pointermove",function(e){
+      var r=el.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform="perspective(900px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg)";
+    });
+    el.addEventListener("pointerleave",function(){el.style.transform="";});
+  });
+}
+/* stagger siblings that reveal together */
+document.querySelectorAll("section").forEach(function(sec){
+  sec.querySelectorAll(".reveal").forEach(function(el,i){
+    el.style.transitionDelay=Math.min(i*90,450)+"ms";
+  });
+});
 })();
 </script>
 </body>
