@@ -1835,5 +1835,28 @@ canvas{will-change:auto}
 /* letterglitch visible again */
 .letterGlitch{opacity:1}
 </style>
+
+<style>
+/* footer hover restore */
+.glitch-zone .foot-links{position:relative;z-index:5;pointer-events:auto}
+.foot-links a{transition:transform .35s cubic-bezier(.34,1.56,.64,1),color .25s !important}
+.foot-links a:hover{transform:translateY(-6px) scale(1.5) !important;color:#000}
+.foot-links a:hover::after{transform:scaleX(1);transform-origin:left}
+</style>
+<script>
+/* footer scramble restore */
+(function(){var chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#%&";
+document.querySelectorAll(".foot-links a").forEach(function(a){
+ if(a.dataset.scrBound)return; a.dataset.scrBound="1";
+ var span=a.querySelector(".scr")||a, label=span.textContent.trim(), raf=null;
+ function scramble(){cancelAnimationFrame(raf);var start=performance.now(),dur=550;
+  function frame(now){var p=Math.min(1,(now-start)/dur),out="";
+   for(var i=0;i<label.length;i++){out+=(label[i]===" "||label[i]==="↑"||i/label.length<p)?label[i]:chars[Math.floor(Math.random()*chars.length)];}
+   span.textContent=out; if(p<1)raf=requestAnimationFrame(frame); else span.textContent=label;}
+  raf=requestAnimationFrame(frame);}
+ a.addEventListener("mouseenter",scramble);
+ a.addEventListener("mouseleave",function(){span.textContent=label;});
+});})();
+</script>
 </body>
 </html>
