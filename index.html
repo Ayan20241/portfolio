@@ -310,7 +310,7 @@ body.loading{overflow:hidden}
 
 
 /* ---------- square cursor ---------- */
-#sqCursor{position:fixed;left:0;top:0;width:11px;height:11px;background:#000;z-index:9999;pointer-events:none;opacity:0;transition:width .25s cubic-bezier(.34,1.8,.4,1),height .25s cubic-bezier(.34,1.8,.4,1),background .25s,border-radius .25s}
+#sqCursor{position:fixed;left:0;top:0;width:11px;height:11px;background:#000;z-index:9999;pointer-events:none;opacity:0;transition:width .14s ease,height .14s ease,background .14s,border-radius .14s}
 #sqCursor.on{opacity:1}
 #sqCursor.hovering{width:21px;height:21px;background:rgba(0,0,0,.06);border:1.5px solid #000;border-radius:8px}
 #sqCursor.down{width:7px;height:7px}
@@ -1649,7 +1649,7 @@ if(!matchMedia("(pointer:fine)").matches)return;
 var cur=document.createElement("div");cur.id="sqCursor";document.body.appendChild(cur);
 var x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,raf=0,rot=0;
 function loop(){
-  x+=(tx-x)*.35;y+=(ty-y)*.35;
+  x+=(tx-x)*.68;y+=(ty-y)*.68;
   rot+=((Math.abs(tx-x)+Math.abs(ty-y))*.6-rot)*.08;
   cur.style.transform="translate("+x+"px,"+y+"px) translate(-50%,-50%) rotate("+Math.min(rot,45)+"deg)";
   if(Math.abs(tx-x)>.1||Math.abs(ty-y)>.1||rot>.5)raf=requestAnimationFrame(loop);else raf=0;
