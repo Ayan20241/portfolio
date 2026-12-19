@@ -1823,5 +1823,12 @@ canvas{will-change:auto}
 @keyframes ringSpin{to{transform:rotate(360deg)}}
 @keyframes ringSpinRev{to{transform:rotate(-360deg)}}
 </style>
+
+<style>
+/* loader photo animation v2 */
+.lavatar{animation:lavReveal 1.2s cubic-bezier(.65,0,.25,1) both}
+@keyframes lavReveal{from{clip-path:circle(0% at 50% 50%);filter:blur(6px);transform:scale(1.15)}to{clip-path:circle(75% at 50% 50%);filter:blur(0);transform:scale(1)}}
+.lav-wrap .ring.r1,.lav-wrap .ring.r2{animation:none;opacity:.55}
+</style>
 </body>
 </html>
