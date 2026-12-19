@@ -1555,6 +1555,7 @@ setup("audit","threads");
 (function(){
 "use strict";
 var loader=document.getElementById("loader");
+if(sessionStorage.getItem("loaderSeen")){if(loader)loader.remove();document.body.classList.remove("loading");return;} sessionStorage.setItem("loaderSeen","1");
 if(!loader||matchMedia("(prefers-reduced-motion: reduce)").matches){document.body.classList.remove("loading");if(loader)loader.remove();return;}
 var name=document.getElementById("loaderName"),text=name.textContent;
 name.innerHTML=text.split("").map(function(ch,i){
