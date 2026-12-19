@@ -1286,7 +1286,7 @@ function draw(){
       ctx.fillStyle=cell.color?"rgba(148,163,184,"+Math.min(1,cell.heat).toFixed(2)+")":"rgba(0,0,0,"+Math.min(1,cell.heat).toFixed(2)+")";
       ctx.fillText(cell.ch,x,y);
     } else if(cell.show){
-      var a=0.16*(0.35+0.65*flow)+near*0.45;
+      var a=0.34*(0.35+0.65*flow)+near*0.5;
       ctx.fillStyle="rgba(0,0,0,"+Math.min(0.7,a).toFixed(3)+")";
       ctx.fillText(cell.ch,x,y);
     }
@@ -1829,6 +1829,11 @@ canvas{will-change:auto}
 .lavatar{animation:lavReveal 1.2s cubic-bezier(.65,0,.25,1) both}
 @keyframes lavReveal{from{clip-path:circle(0% at 50% 50%);filter:blur(6px);transform:scale(1.15)}to{clip-path:circle(75% at 50% 50%);filter:blur(0);transform:scale(1)}}
 .lav-wrap .ring.r1,.lav-wrap .ring.r2{animation:none;opacity:.55}
+</style>
+
+<style>
+/* letterglitch visible again */
+.letterGlitch{opacity:1}
 </style>
 </body>
 </html>
