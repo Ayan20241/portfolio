@@ -1766,5 +1766,14 @@ if(dock){
 }
 })();
 </script>
+<style>
+/* popup fix: final cascade winner */
+#shotFloat::before{background:rgba(10,10,10,.66);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+#shotFloat .panel{border:none;border-radius:26px;padding:14px;background:#fff;transform:translateY(70px) scale(.88) rotate(-1.6deg);opacity:0;transition:transform .65s cubic-bezier(.22,1.35,.32,1),opacity .4s ease;box-shadow:0 50px 120px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.25)}
+#shotFloat.show .panel{transform:none;opacity:1;animation:panelFloat 5s 1s ease-in-out infinite}
+#shotFloat .cap{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:none;color:#52525b;margin-top:14px;padding:0 4px}
+#shotFloat .close{border-radius:999px;border:1.5px solid #000;padding:9px 18px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;min-height:44px}
+@media(prefers-reduced-motion:reduce){#shotFloat .panel{transform:none;transition:none;animation:none}}
+</style>
 </body>
 </html>
