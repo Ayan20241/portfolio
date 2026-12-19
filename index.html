@@ -512,7 +512,7 @@ body{-webkit-font-smoothing:antialiased}
       <p class="hero-name">Ayan Ansari</p>
       <h1 class="claim"><span id="typed"></span><span class="caret" id="caret"></span></h1>
       <div class="verdict-row">
-        <p class="verdict-note" id="verdictNote">Three projects below, all live. Click around — everything here actually runs.</p>
+        <p class="verdict-note" id="verdictNote"><span class="live-dot"></span> Three live projects below — click around, everything here actually runs.</p>
       </div>
       <p class="hero-sub">AI Full Stack Developer from Mumbai, currently pursuing B.Tech CSE. I build complete products end to end — AI agents, event platforms, trip planners — and put them live for real users.</p>
       <div class="hero-cta">
@@ -1787,6 +1787,14 @@ canvas{will-change:auto}
   .letterGlitch{display:none}
   #exhibits canvas,#instruments canvas,#audit canvas{opacity:.35}
 }
+</style>
+
+<style>
+/* verdict note restyle */
+.verdict-row{margin:22px 0 6px}
+.verdict-note{display:inline-flex;align-items:center;gap:10px;font-family:'Inter',sans-serif;font-size:14.5px;font-weight:500;color:#3f3f46;background:#fafafa;border:1px solid #e4e4e7;border-radius:999px;padding:10px 20px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:livePulse 2s infinite;flex:none}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.45)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 </style>
 </body>
 </html>
