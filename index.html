@@ -979,17 +979,24 @@ function finishClaim(){
     });
   }
   if(caret) caret.remove();
-  setTimeout(function(){ document.getElementById("stamp").classList.add("slam"); }, reduced?0:650);
+  setTimeout(function(){ var st=document.getElementById("stamp"); if(st) st.classList.add("slam"); }, reduced?0:650);
   document.getElementById("verdictNote").classList.add("show");
   var chips = document.querySelectorAll(".ev-chip");
   chips.forEach(function(c,i){ setTimeout(function(){ c.classList.add("in"); }, 180 + i*140); });
 }
 if(reduced){ finishClaim(); }
 else{
-  var plain = "I build AI systems that verify themselves.";
+  var plain = "Full stack developer building AI products people can trust.";
+  var hlStart = plain.indexOf("AI products"), hlEnd = hlStart + "AI products".length;
   var i = 0;
   (function type(){
-    if(i <= plain.length){ typed.textContent = plain.slice(0,i); i++; setTimeout(type, 34); }
+    if(i <= plain.length){
+      var shown = plain.slice(0,i);
+      typed.innerHTML = shown.slice(0,hlStart) +
+        (i > hlStart ? '<span class="hl">' + shown.slice(hlStart, Math.min(i,hlEnd)) + '</span>' : '') +
+        (i > hlEnd ? shown.slice(hlEnd) : '');
+      i++; setTimeout(type, 34);
+    }
     else setTimeout(finishClaim, 260);
   })();
 }
