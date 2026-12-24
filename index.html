@@ -351,6 +351,8 @@ h1.claim .caret{background:#000}
 #rail nav a b{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;color:#a1a1aa;margin-right:10px;vertical-align:2px}
 #rail nav a:hover{background:#f4f4f5;color:#000;transform:translateX(4px)}
 #rail nav a.active{background:#000;color:#fff}
+#rail nav a.active:hover{background:#000;color:#fff}
+#rail nav a.active:hover b{color:#d4d4d8}
 #rail nav a.active b{color:#a1a1aa}
 #rail nav a.active::before{display:none}
 #vprog .lbl{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a1a1aa}
@@ -1860,7 +1862,7 @@ canvas{will-change:auto}
 /* footer hover restore */
 .glitch-zone .foot-links{position:relative;z-index:5;pointer-events:auto}
 .foot-links a{transition:transform .35s cubic-bezier(.34,1.56,.64,1),color .25s !important}
-.foot-links a:hover{transform:translateY(-6px) scale(1.5) !important;color:#000}
+.foot-links a:hover{transform:translateY(-6px) scale(1.5) !important;color:#000;background:#fff;border-radius:999px;padding-left:10px;padding-right:10px}
 .foot-links a:hover::after{transform:scaleX(1);transform-origin:left}
 /* About glitch a bit lighter */
 #notes .letterGlitch{opacity:.65}
