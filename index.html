@@ -587,8 +587,9 @@ body{-webkit-font-smoothing:antialiased}
 .stack span{border:1px solid var(--line);padding:3px 9px;margin-right:6px;white-space:nowrap;background:var(--paper)}
 .cites{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;font-weight:700}
 .cites a{text-decoration:none;border-bottom:2px solid var(--teal);padding-bottom:2px;transition:.2s}
-.cites a:hover{color:var(--teal)}
-.cites a::before{content:"↗ ";color:var(--teal)}
+.cites a:hover{background:#000;color:#fff;border-color:#000}
+.cites a:first-child:hover{background:#fff;color:#000;border:1.5px solid #000}
+.cites a::before{content:"↗ ";color:inherit}
 
 
 /* ---------- exhibits touch: swipe, parallax, float spring/swipe-down ---------- */
