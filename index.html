@@ -569,7 +569,7 @@ body{-webkit-font-smoothing:antialiased}
 #shotFloat .close{display:none;font-family:var(--mono);font-size:11px;letter-spacing:.1em;cursor:pointer;
   background:none;border:1px solid var(--line);color:var(--ink);padding:8px 14px}
 #shotFloat.pinned{pointer-events:auto}
-#shotFloat.pinned .close{display:block}
+#shotFloat.show .close{display:block}
 @media(prefers-reduced-motion:reduce){#shotFloat,#shotFloat .panel,.ex-shot{transition:none}
   #shotFloat .panel{transform:none}}
 .ex-info{padding:38px 40px 36px}
@@ -639,7 +639,7 @@ body{-webkit-font-smoothing:antialiased}
   <article class="exhibit reveal" id="ex-a">
     <div class="ex-top"><span class="ex-id">Project 01 · my favourite</span><span>2026 · live</span><span class="ex-verdict">Live</span></div>
     <div class="ex-body">
-      <figure class="ex-shot" tabindex="0" role="button" aria-label="View QuadAgent landing page screenshot full size" data-full="quadagent.jpg" data-cap="QuadAgent"><span class="shot-frame" style="display:block"><img src="quadagent.jpg" alt="QuadAgent landing page screenshot" loading="lazy" width="1100" height="688"></span><figcaption><span>QuadAgent</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
+      <figure class="ex-shot" tabindex="0" role="button" aria-label="View QuadAgent landing page screenshot full size" data-full="quadagent.jpg" data-cap="QuadAgent"><span class="shot-frame" style="display:block"><img src="quadagent.jpg" alt="QuadAgent landing page screenshot" loading="lazy" width="1100" height="688"></span><figcaption><span>QuadAgent</span><span class="hint">Click to enlarge</span></figcaption></figure>
       <div class="ex-info">
         <h3>QuadAgent — research that <em>checks itself</em></h3>
         <p class="ex-claim">Chatbots make up citations all the time. So I built one that can't: four agents — <b>planner, retriever, writer, critic</b> — and every claim has to quote its source and survive the critic before you see it.</p>
@@ -654,7 +654,7 @@ body{-webkit-font-smoothing:antialiased}
   <article class="exhibit reveal" id="ex-b">
     <div class="ex-top"><span class="ex-id">Project 02 · with my team</span><span>VecnaVerse · 36 hours</span><span class="ex-verdict">Top 40</span></div>
     <div class="ex-body">
-      <figure class="ex-shot" tabindex="0" role="button" aria-label="View Locora landing page screenshot full size" data-full="locora.jpg" data-cap="Locora"><span class="shot-frame" style="display:block"><img src="locora.jpg" alt="Locora landing page screenshot" loading="lazy" width="1100" height="688"></span><figcaption><span>Locora</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
+      <figure class="ex-shot" tabindex="0" role="button" aria-label="View Locora landing page screenshot full size" data-full="locora.jpg" data-cap="Locora"><span class="shot-frame" style="display:block"><img src="locora.jpg" alt="Locora landing page screenshot" loading="lazy" width="1100" height="688"></span><figcaption><span>Locora</span><span class="hint">Click to enlarge</span></figcaption></figure>
       <div class="ex-info">
         <h3>Locora — events in your <em>neighbourhood</em></h3>
         <p class="ex-claim">Finding good local events is messy. Locora recommends events near you, lets you book and pay with Razorpay, chat with people, and gives organisers a proper dashboard.</p>
@@ -669,7 +669,7 @@ body{-webkit-font-smoothing:antialiased}
   <article class="exhibit reveal" id="ex-c">
     <div class="ex-top"><span class="ex-id">Project 03</span><span>AI trip planner</span><span class="ex-verdict">Live</span></div>
     <div class="ex-body">
-      <figure class="ex-shot" tabindex="0" role="button" aria-label="View TourFlow AI landing page screenshot full size" data-full="tourflow.jpg" data-cap="TourFlow AI"><span class="shot-frame" style="display:block"><img src="tourflow.jpg" alt="TourFlow AI landing page screenshot" loading="lazy" width="1100" height="688"></span><figcaption><span>TourFlow AI</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
+      <figure class="ex-shot" tabindex="0" role="button" aria-label="View TourFlow AI landing page screenshot full size" data-full="tourflow.jpg" data-cap="TourFlow AI"><span class="shot-frame" style="display:block"><img src="tourflow.jpg" alt="TourFlow AI landing page screenshot" loading="lazy" width="1100" height="688"></span><figcaption><span>TourFlow AI</span><span class="hint">Click to enlarge</span></figcaption></figure>
       <div class="ex-info">
         <h3>TourFlow AI — trips planned <em>by persona</em></h3>
         <p class="ex-claim">Planning a trip usually means 40 open tabs. TourFlow asks what kind of traveller you are and builds a day-by-day plan inside your budget.</p>
@@ -680,7 +680,7 @@ body{-webkit-font-smoothing:antialiased}
       </div>
     </div>
   </article>
-  <p class="swipe-hint">Swipe <b>← →</b> between projects · tap a screenshot to see it full size</p>
+  <p class="swipe-hint">Swipe <b>← →</b> between projects · click a screenshot to enlarge</p>
 </div></section>
 
 <section id="instruments"><div class="wrap">
@@ -1024,35 +1024,30 @@ function onScroll(){
 }
 addEventListener("scroll",onScroll,{passive:true}); onScroll();
 
-/* landing-page float: hover/focus preview (desktop), tap to pin (touch) */
+/* landing-page float: click/tap or Enter to open; close button, backdrop, or Escape to close */
 (function(){
   var box=document.getElementById("shotFloat"), img=document.getElementById("shotFloatImg"),
       cap=document.getElementById("shotFloatCap"), closeBtn=document.getElementById("shotFloatClose");
-  var pinned=false, fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
-  function show(fig,pin){
+  var open=false, lastFig=null;
+  function show(fig){
     img.src=fig.dataset.full; img.alt=fig.querySelector("img").alt;
-    cap.textContent=fig.dataset.cap;
-    box.classList.add("show"); box.setAttribute("aria-hidden","false");
-    pinned=!!pin; box.classList.toggle("pinned",pinned);
-    if(pinned) closeBtn.focus();
+    cap.textContent=fig.dataset.cap; lastFig=fig;
+    box.classList.add("show","pinned"); box.setAttribute("aria-hidden","false");
+    open=true; closeBtn.focus();
   }
-  function hide(){ box.classList.remove("show","pinned"); box.setAttribute("aria-hidden","true"); pinned=false; }
+  function hide(){
+    box.classList.remove("show","pinned"); box.setAttribute("aria-hidden","true");
+    open=false; if(lastFig) lastFig.focus();
+  }
   document.querySelectorAll(".ex-shot").forEach(function(fig){
-    if(fine){
-      var hoverTimer=null;
-      fig.addEventListener("mouseenter",function(){ if(!pinned) hoverTimer=setTimeout(function(){ show(fig,false); },500); });
-      fig.addEventListener("mouseleave",function(){ clearTimeout(hoverTimer); if(!pinned) hide(); });
-    }
-    fig.addEventListener("focus",function(){ if(fine && !pinned) show(fig,false); });
-    fig.addEventListener("blur",function(){ if(!pinned) hide(); });
-    fig.addEventListener("click",function(){ pinned ? hide() : show(fig,true); });
+    fig.addEventListener("click",function(){ open ? hide() : show(fig); });
     fig.addEventListener("keydown",function(e){
-      if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pinned ? hide() : show(fig,true); }
+      if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open ? hide() : show(fig); }
     });
   });
   closeBtn.addEventListener("click",hide);
-  box.addEventListener("click",function(e){ if(pinned && e.target===box) hide(); });
-  addEventListener("keydown",function(e){ if(e.key==="Escape" && pinned) hide(); });
+  box.addEventListener("click",function(e){ if(open && e.target===box) hide(); });
+  addEventListener("keydown",function(e){ if(e.key==="Escape" && open) hide(); });
 })();
 
 
