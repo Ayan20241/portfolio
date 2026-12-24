@@ -1857,6 +1857,10 @@ canvas{will-change:auto}
 .foot-links a:hover::after{transform:scaleX(1);transform-origin:left}
 /* About glitch a bit lighter */
 #notes .letterGlitch{opacity:.65}
+/* footer text legibility over glitch background */
+.glitch-zone footer{position:relative;z-index:5}
+.glitch-zone footer .foot span{color:#000;font-weight:700;font-size:12.5px;letter-spacing:.12em;background:#fff;padding:8px 16px;border:1px solid #000;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.glitch-zone .foot-links a{color:#000;font-weight:700;background:#fff;padding:8px 14px;border:1px solid #000;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 </style>
 <script>
 /* footer scramble restore */
