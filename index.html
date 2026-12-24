@@ -466,6 +466,36 @@ body{-webkit-font-smoothing:antialiased}
 #shotFloat .close{border-radius:999px;border:1.5px solid #000;padding:9px 18px;font-family:'Inter',sans-serif;font-weight:600;transition:all .3s}
 #shotFloat .close:hover{background:#000;color:#fff;transform:rotate(-2deg) scale(1.05)}
 </style>
+<style>
+/* deterministic intro: hold every loader animation at frame 0 until JS adds .intro-play */
+#loader{transition:transform .6s cubic-bezier(.76,0,.24,1)}
+#loader .lname{opacity:0}
+body.intro-play #loader .lname{opacity:1}
+#loader .lname span{animation-duration:.6s}
+#loader .ltags{animation-duration:.7s;animation-delay:.3s}
+#loader .lprojects{animation-duration:.8s;animation-delay:.5s}
+.lavatar{animation-duration:.95s}
+#loader .lname span,#loader .ltags,#loader .lprojects,#loader .lavatar,#loader .lscan{animation-play-state:paused!important}
+body.intro-play #loader .lname span,body.intro-play #loader .ltags,body.intro-play #loader .lprojects,body.intro-play #loader .lavatar,body.intro-play #loader .lscan{animation-play-state:running!important}
+html.intro-pending h1.claim{visibility:hidden}
+@media (prefers-reduced-motion:reduce){#loader{display:none!important}html.intro-pending h1.claim{visibility:visible}}
+</style>
+<noscript><style>#loader{display:none!important}body.loading{overflow:auto!important}</style></noscript>
+<script>
+(function(){
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduced)document.documentElement.classList.add("intro-pending");
+  /* back/forward cache restores a finished page with loader already removed: reload so intro replays whole */
+  window.addEventListener("pageshow",function(e){if(e.persisted)window.location.reload();});
+  /* failsafe: never leave loader/headline stuck if a later script fails */
+  window.__introFailsafe=setTimeout(function(){
+    var l=document.getElementById("loader"); if(l)l.remove();
+    document.body.classList.remove("loading");
+    document.documentElement.classList.remove("intro-pending");
+    if(window.__startClaim)window.__startClaim();
+  },4000);
+})();
+</script>
 <script>if("scrollRestoration" in history)history.scrollRestoration="manual";addEventListener("load",function(){scrollTo(0,0);});scrollTo(0,0);</script>
 </head>
 <body class="loading">
@@ -513,7 +543,7 @@ body{-webkit-font-smoothing:antialiased}
   <div class="hero-grid">
     <div>
       <p class="hero-name">Ayan Ansari</p>
-      <h1 class="claim"><span id="typed"></span><span class="caret" id="caret"></span></h1>
+      <h1 class="claim"><span id="typed">Full stack developer building AI products people can trust.</span><span class="caret" id="caret"></span></h1>
       <div class="verdict-row">
         <p class="verdict-note" id="verdictNote"><span class="live-dot"></span> Curious what I've been building? Scroll down ↓</p>
       </div>
@@ -979,8 +1009,13 @@ function finishClaim(){
   var chips = document.querySelectorAll(".ev-chip");
   chips.forEach(function(c,i){ setTimeout(function(){ c.classList.add("in"); }, 180 + i*140); });
 }
-if(reduced){ finishClaim(); }
-else{
+var claimStarted = false;
+function startClaim(){
+  if(claimStarted) return;
+  claimStarted = true;
+  document.documentElement.classList.remove("intro-pending");
+  typed.textContent = "";
+  if(reduced){ finishClaim(); return; }
   var plain = "Full stack developer building AI products people can trust.";
   var hlStart = plain.indexOf("AI products"), hlEnd = hlStart + "AI products".length;
   var i = 0;
@@ -990,11 +1025,13 @@ else{
       typed.innerHTML = shown.slice(0,hlStart) +
         (i > hlStart ? '<span class="hl">' + shown.slice(hlStart, Math.min(i,hlEnd)) + '</span>' : '') +
         (i > hlEnd ? shown.slice(hlEnd) : '');
-      i++; setTimeout(type, 34);
+      i++; setTimeout(type, 18);
     }
-    else setTimeout(finishClaim, 260);
+    else setTimeout(finishClaim, 180);
   })();
 }
+window.__startClaim = startClaim;
+if(reduced){ claimStarted = true; document.documentElement.classList.remove("intro-pending"); finishClaim(); }
 
 /* reveal on scroll + confidence bars + counters */
 function animateCount(el){
@@ -1567,14 +1604,19 @@ setup("audit","threads");
 (function(){
 "use strict";
 var loader=document.getElementById("loader");
-if(sessionStorage.getItem("loaderSeen")){if(loader)loader.remove();document.body.classList.remove("loading");return;} sessionStorage.setItem("loaderSeen","1");
-if(!loader||matchMedia("(prefers-reduced-motion: reduce)").matches){document.body.classList.remove("loading");if(loader)loader.remove();return;}
+if(!loader||matchMedia("(prefers-reduced-motion: reduce)").matches){
+  document.body.classList.remove("loading");
+  document.documentElement.classList.remove("intro-pending");
+  if(loader)loader.remove();
+  if(window.__startClaim)window.__startClaim();
+  return;
+}
 var name=document.getElementById("loaderName"),text=name.textContent;
 name.innerHTML=text.split("").map(function(ch,i){
-  return '<span style="animation-delay:'+(i*0.055)+'s">'+(ch===" "?"&nbsp;":ch)+'</span>';
+  return '<span style="animation-delay:'+(i*0.035)+'s">'+(ch===" "?"&nbsp;":ch)+'</span>';
 }).join("");
 var bar=document.getElementById("loaderBar"),rule=document.getElementById("loaderRule"),pct=document.getElementById("loaderPct");
-var start=null,DUR=2100;
+var start=null,DUR=1050,begun=false;
 function frame(now){
   if(!start)start=now;
   var p=Math.min(1,(now-start)/DUR);
@@ -1587,10 +1629,24 @@ function frame(now){
   else setTimeout(function(){
     loader.classList.add("done");
     document.body.classList.remove("loading");
-    setTimeout(function(){loader.remove();},1000);
-  },260);
+    /* headline typing starts only as the curtain lifts, never behind the loader */
+    if(window.__startClaim)window.__startClaim();
+    clearTimeout(window.__introFailsafe);
+    setTimeout(function(){loader.remove();},700);
+  },120);
 }
-requestAnimationFrame(frame);
+function begin(){
+  if(begun)return; begun=true;
+  /* release CSS animations and progress together on the same frame */
+  requestAnimationFrame(function(){
+    document.body.classList.add("intro-play");
+    requestAnimationFrame(frame);
+  });
+}
+/* wait briefly for fonts so letters/headline do not reflow mid-animation; cap the wait */
+if(document.fonts&&document.fonts.ready){
+  Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,300);})]).then(begin,begin);
+}else begin();
 })();
 </script>
 
