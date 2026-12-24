@@ -100,6 +100,11 @@ h1.claim .caret{display:inline-block;width:.09em;height:.92em;background:var(--t
 .dossier:hover{border-color:var(--teal)}
 .dossier::before{content:"AYAN ANSARI · MUMBAI, INDIA";position:absolute;z-index:2;top:-14px;left:20px;background:#fff;color:#000;border:1px solid #000;border-radius:6px;padding:7px 14px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;box-shadow:0 4px 14px rgba(0,0,0,.10)}
 .dossier img{width:100%;display:block;filter:saturate(.92) contrast(1.05)}
+.dossier-photo{margin:0;cursor:zoom-in}
+.dossier-photo figcaption{margin-top:8px;text-align:right;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.dossier-photo:focus-visible{outline:2px solid #000;outline-offset:3px;border-radius:16px}
+#shotFloat.portrait .panel{width:min(520px,94vw)}
+#shotFloat.portrait img{width:auto;max-width:100%;max-height:calc(92vh - 110px);margin:0 auto}
 .dossier table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
 .dossier td{padding:7px 2px;border-bottom:1px dashed var(--line);vertical-align:top}
 .dossier td:first-child{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;width:38%;padding-top:10px}
@@ -314,7 +319,7 @@ body.loading{overflow:hidden}
 #sqCursor.on{opacity:1}
 #sqCursor.hovering{width:21px;height:21px;background:rgba(0,0,0,.06);border:1.5px solid #000;border-radius:8px}
 #sqCursor.down{width:7px;height:7px}
-@media(pointer:fine){body,a,button,.tools span,.ex-shot{cursor:none}}
+@media(pointer:fine){body,a,button,.tools span,.ex-shot,.dossier-photo{cursor:none}}
 @media(pointer:coarse){#sqCursor{display:none}}
 
 /* ---------- thin grotesque headings, like reference ---------- */
@@ -555,7 +560,7 @@ html.intro-pending h1.claim{visibility:hidden}
     </div>
 
     <aside class="dossier" aria-label="About me">
-      <img src="profile.jpg" alt="Portrait of Ayan Ansari">
+      <figure class="dossier-photo" tabindex="0" role="button" aria-label="View portrait of Ayan Ansari full size" title="Click to enlarge" data-full="profile.jpg" data-cap="Ayan Ansari · Mumbai, India"><img src="profile.jpg" alt="Portrait of Ayan Ansari"><figcaption>Click to enlarge</figcaption></figure>
       <table>
         <tr><td>Education</td><td>B.Tech CSE, CSMU Panvel · Diploma in Computer Engg, 82.29%</td></tr>
         <tr><td>Into</td><td>AI agents, RAG, full stack apps</td></tr>
@@ -1077,15 +1082,20 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
 (function(){
   var box=document.getElementById("shotFloat"), img=document.getElementById("shotFloatImg"),
       cap=document.getElementById("shotFloatCap"), closeBtn=document.getElementById("shotFloatClose");
-  var pinned=false, fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var pinned=false, fine=matchMedia("(hover:hover) and (pointer:fine)").matches, lastTrigger=null;
   function show(fig,pin){
     img.src=fig.dataset.full; img.alt=fig.querySelector("img").alt;
     cap.textContent=fig.dataset.cap;
     box.classList.add("show"); box.setAttribute("aria-hidden","false");
+    box.classList.toggle("portrait",fig.classList.contains("dossier-photo"));
     pinned=!!pin; box.classList.toggle("pinned",pinned);
-    if(pinned) closeBtn.focus();
+    if(pinned){ lastTrigger=fig; closeBtn.focus(); }
   }
-  function hide(){ box.classList.remove("show","pinned"); box.setAttribute("aria-hidden","true"); pinned=false; }
+  function hide(){
+    box.classList.remove("show","pinned","portrait"); box.setAttribute("aria-hidden","true"); pinned=false;
+    if(lastTrigger && lastTrigger.classList.contains("dossier-photo")) lastTrigger.focus();
+    lastTrigger=null;
+  }
   document.querySelectorAll(".ex-shot").forEach(function(fig){
     if(fine){
       var hoverTimer=null;
@@ -1094,6 +1104,13 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
     }
     fig.addEventListener("focus",function(){ if(fine && !pinned) show(fig,false); });
     fig.addEventListener("blur",function(){ if(!pinned) hide(); });
+    fig.addEventListener("click",function(){ pinned ? hide() : show(fig,true); });
+    fig.addEventListener("keydown",function(e){
+      if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pinned ? hide() : show(fig,true); }
+    });
+  });
+  /* portrait: click/tap or Enter/Space only — never on hover or focus */
+  document.querySelectorAll(".dossier-photo").forEach(function(fig){
     fig.addEventListener("click",function(){ pinned ? hide() : show(fig,true); });
     fig.addEventListener("keydown",function(e){
       if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pinned ? hide() : show(fig,true); }
@@ -1724,7 +1741,7 @@ function loop(){
 }
 addEventListener("pointermove",function(e){
   tx=e.clientX;ty=e.clientY;cur.classList.add("on");
-  var t=e.target.closest&&e.target.closest("a,button,.tools span,.ex-shot,.stamp,.awards span,.ev-chip");
+  var t=e.target.closest&&e.target.closest("a,button,.tools span,.ex-shot,.dossier-photo,.stamp,.awards span,.ev-chip");
   cur.classList.toggle("hovering",!!t);
   if(!raf)raf=requestAnimationFrame(loop);
 },{passive:true});
