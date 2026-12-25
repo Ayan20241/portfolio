@@ -314,12 +314,6 @@ body.loading{overflow:hidden}
 .hero-sub b{font-weight:700}
 
 
-/* ---------- square cursor ---------- */
-#sqCursor{position:fixed;left:0;top:0;width:14px;height:14px;box-sizing:border-box;background:#123B36;border:1.5px solid #1E6B5A;box-shadow:0 0 0 1.5px #fff,0 2px 9px rgba(18,59,54,.45);z-index:9999;pointer-events:none;opacity:0;transform-origin:50% 50%;transition:scale .14s ease,background .14s,border-color .14s,border-radius .14s,opacity .12s,box-shadow .14s}
-#sqCursor.on{opacity:1}
-#sqCursor.hovering{background:rgba(30,107,90,.10);border:1.5px solid #1E6B5A;border-radius:7px;box-shadow:0 0 0 1.5px #fff,0 3px 12px rgba(18,59,54,.35)}
-@media(pointer:fine){html,body,body *{cursor:none!important}}
-@media(pointer:coarse){#sqCursor{display:none}}
 
 /* ---------- thin grotesque headings, like reference ---------- */
 .hero-name{font-family:'Archivo','Inter',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(3.4rem,8.5vw,7.5rem);line-height:1.04}
@@ -1735,28 +1729,6 @@ document.querySelectorAll(".spec-row").forEach(function(row){
 
 
 
-<script>
-/* A Square cursor — locked 1:1 to pointer, no lerp/lag */
-(function(){
-"use strict";
-if(!matchMedia("(pointer:fine)").matches)return;
-var cur=document.createElement("div");cur.id="sqCursor";document.body.appendChild(cur);
-var x=0,y=0,raf=0,lastTarget=null;
-function draw(){raf=0;cur.style.transform="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%)";}
-addEventListener("pointermove",function(e){
-  if(e.pointerType&&e.pointerType!=="mouse")return;
-  x=e.clientX;y=e.clientY;cur.classList.add("on");
-  if(e.target!==lastTarget){lastTarget=e.target;
-    var t=e.target.closest&&e.target.closest("a,button,.tools span,.ex-shot,.dossier-photo,.stamp,.awards span,.ev-chip");
-    cur.classList.toggle("hovering",!!t);}
-  draw();
-},{passive:true});
-addEventListener("pointerdown",function(e){if(!e.pointerType||e.pointerType==="mouse")cur.classList.add("down");},{passive:true});
-addEventListener("pointerup",function(){cur.classList.remove("down");},{passive:true});
-document.documentElement.addEventListener("pointerleave",function(){cur.classList.remove("on","down");lastTarget=null;});
-addEventListener("blur",function(){cur.classList.remove("on","down");});
-})();
-</script>
 
 <script>
 /* Rail live Mumbai clock + number-key navigation */
@@ -2098,8 +2070,6 @@ document.querySelectorAll(".foot-links a").forEach(function(a){
 .lcorner.br{color:var(--accent-deep)}
 .lscan{background:linear-gradient(90deg,transparent,rgba(30,107,90,.4),transparent)}
 .lavatar{border-color:var(--accent-deep)}
-/* cursor */
-#sqCursor.hovering{background:rgba(30,107,90,.08);border-color:var(--accent)}
 </style>
 
 <style>
@@ -2458,10 +2428,7 @@ if(window.__moveNavPill)window.__moveNavPill();
 @media(prefers-reduced-motion:reduce){.nav-inner::after{animation:none}#topnav{transition:none}}
 </style>
 <style>
-/* perf: cursor scales via transform, no width/height layout; trim will-change */
-#sqCursor{transition:scale .14s ease,background .14s,border-radius .14s}
-#sqCursor.hovering{width:14px;height:14px;scale:1.75}
-#sqCursor.down{scale:.7}
+/* perf: trim will-change */
 .dossier,.shot-frame img{will-change:auto}
 .anim-paused,.anim-paused *{animation-play-state:paused!important}
 </style>
