@@ -1953,7 +1953,7 @@ canvas{will-change:auto}
   .verdict-note{font-size:11px;line-height:1.6}
   .hero-sub{font-size:15px;line-height:1.72;margin-top:16px}
   .hero-cta{gap:10px;margin-top:24px}
-  .cta{flex:1 1 140px;min-height:50px;padding:14px 16px;font-size:12px;letter-spacing:.1em}
+  .cta{flex:1 1 140px;min-height:52px;padding:14px 10px;font-size:11px;letter-spacing:.06em;gap:6px;white-space:nowrap}
   .dossier{transform:none;animation:riseIn .8s ease both;padding:14px 14px 16px;border-radius:20px}
   .dossier::before{font-size:9.5px;letter-spacing:.12em;left:14px;top:-12px;padding:6px 10px}
   .dossier img{height:min(56vh,420px);object-fit:cover;object-position:center 18%;border-radius:14px}
@@ -1983,12 +1983,12 @@ canvas{will-change:auto}
   .cites{gap:10px}
   .cites a{display:inline-flex;align-items:center;min-height:48px;padding:12px 18px;font-size:13px}
   .swipe-hint{padding:2px 0 6px}
-  .spec{gap:12px;margin:0 -20px;padding:4px 20px 12px}
+  .spec{gap:12px;margin:0 -20px;padding:4px 20px 12px;align-items:flex-start}
   .spec-row{flex:0 0 86%;margin:0;padding:20px 18px;border-radius:18px;gap:8px 14px}
   .spec-row .no{font-size:24px}
   .spec-row h3{font-size:18px}
   .spec-row .tools{line-height:1}
-  .spec-row .tools span{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;margin:0 6px 6px 0;border-radius:999px;font-size:11px}
+  .spec-row .tools span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;margin:0 6px 6px 0;border-radius:999px;font-size:11px}
   .skill-def{font-size:15px;line-height:1.55}
   .meter{font-size:9.5px;letter-spacing:.12em}
   .spec-note{font-size:11px;line-height:1.65;margin-top:12px}
@@ -2018,6 +2018,12 @@ canvas{will-change:auto}
   #shotFloat .panel{width:100%;padding:10px;border-radius:20px}
   #shotFloat .cap{font-size:10px;letter-spacing:.1em}
   .ev-chip{min-height:44px;padding:10px 14px;font-size:12.5px}
+  .audit{margin-left:8px}
+  .counters{grid-template-columns:repeat(3,1fr)}
+  .counter{padding:18px 12px;border-right:1px dashed var(--line);border-bottom:none;text-align:center}
+  .counter:last-child{border-right:none}
+  .counter .num{font-size:1.7rem}
+  .counter .cap{font-size:8.5px;letter-spacing:.1em}
 }
 </style>
 <script>
