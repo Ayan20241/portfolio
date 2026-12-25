@@ -467,7 +467,11 @@ body{-webkit-font-smoothing:antialiased}
 </style>
 <style>
 /* deterministic intro: hold every loader animation at frame 0 until JS adds .intro-play */
-#loader{transition:transform .6s cubic-bezier(.76,0,.24,1)}
+#loader{transition:transform .45s cubic-bezier(.76,0,.24,1)}
+#loader .lbar i,#loader .lrule i{width:100%;transform:scaleX(0);transform-origin:0 50%}
+#loader .lscan{display:none}
+.lavatar{animation:lavCheap .55s cubic-bezier(.2,1,.3,1) both}
+@keyframes lavCheap{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
 #loader .lname{opacity:0}
 body.intro-play #loader .lname{opacity:1}
 #loader .lname span{animation-duration:.6s}
@@ -492,10 +496,18 @@ html.intro-pending h1.claim{visibility:hidden}
     document.body.classList.remove("loading");
     document.documentElement.classList.remove("intro-pending");
     if(window.__startClaim)window.__startClaim();
+    if(window.__releaseIntro)window.__releaseIntro();
   },4000);
 })();
 </script>
 <script>if("scrollRestoration" in history)history.scrollRestoration="manual";addEventListener("load",function(){scrollTo(0,0);});scrollTo(0,0);</script>
+<script>
+/* perf gate: heavy canvas/WebGL effects wait until the intro curtain lifts */
+window.__introDone=false;window.__introWaiters=[];
+window.__whenIntro=function(fn){if(window.__introDone)fn();else window.__introWaiters.push(fn);};
+window.__releaseIntro=function(){if(window.__introDone)return;window.__introDone=true;
+  var w=window.__introWaiters;window.__introWaiters=[];w.forEach(function(fn){try{fn();}catch(e){}});};
+</script>
 </head>
 <body class="loading">
 <div id="loader" aria-hidden="true">
@@ -1027,7 +1039,7 @@ function startClaim(){
       typed.innerHTML = shown.slice(0,hlStart) +
         (i > hlStart ? '<span class="hl">' + shown.slice(hlStart, Math.min(i,hlEnd)) + '</span>' : '') +
         (i > hlEnd ? shown.slice(hlEnd) : '');
-      i++; setTimeout(type, 18);
+      i+=2; setTimeout(type, 26);
     }
     else setTimeout(finishClaim, 180);
   })();
@@ -1658,6 +1670,7 @@ if(!loader||matchMedia("(prefers-reduced-motion: reduce)").matches){
   document.documentElement.classList.remove("intro-pending");
   if(loader)loader.remove();
   if(window.__startClaim)window.__startClaim();
+  if(window.__releaseIntro)window.__releaseIntro();
   return;
 }
 var name=document.getElementById("loaderName"),text=name.textContent;
@@ -1665,24 +1678,25 @@ name.innerHTML=text.split("").map(function(ch,i){
   return '<span style="animation-delay:'+(i*0.035)+'s">'+(ch===" "?"&nbsp;":ch)+'</span>';
 }).join("");
 var bar=document.getElementById("loaderBar"),rule=document.getElementById("loaderRule"),pct=document.getElementById("loaderPct");
-var start=null,DUR=1050,begun=false;
+var start=null,DUR=700,begun=false,lastVal=-1;
 function frame(now){
   if(!start)start=now;
   var p=Math.min(1,(now-start)/DUR);
   var eased=1-Math.pow(1-p,2.2);
   var val=Math.round(eased*100);
-  bar.style.width=(eased*100)+"%";
-  rule.style.width=(eased*100)+"%";
-  pct.textContent=String(val).padStart(3,"0")+"%";var gh=document.getElementById("loaderGhost");if(gh)gh.textContent=val;
+  bar.style.transform="scaleX("+eased+")";
+  rule.style.transform="scaleX("+eased+")";
+  if(val!==lastVal){lastVal=val;pct.textContent=String(val).padStart(3,"0")+"%";}
   if(p<1)requestAnimationFrame(frame);
   else setTimeout(function(){
     loader.classList.add("done");
     document.body.classList.remove("loading");
+    if(window.__releaseIntro)window.__releaseIntro();
     /* headline typing starts only as the curtain lifts, never behind the loader */
     if(window.__startClaim)window.__startClaim();
     clearTimeout(window.__introFailsafe);
-    setTimeout(function(){loader.remove();},700);
-  },120);
+    setTimeout(function(){loader.remove();},500);
+  },60);
 }
 function begin(){
   if(begun)return; begun=true;
@@ -1694,7 +1708,7 @@ function begin(){
 }
 /* wait briefly for fonts so letters/headline do not reflow mid-animation; cap the wait */
 if(document.fonts&&document.fonts.ready){
-  Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,300);})]).then(begin,begin);
+  Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,120);})]).then(begin,begin);
 }else begin();
 })();
 </script>
@@ -2349,7 +2363,7 @@ update();
 .nav-inner{background:rgba(255,255,255,.62);backdrop-filter:blur(22px) saturate(1.65);
   -webkit-backdrop-filter:blur(22px) saturate(1.65);
   box-shadow:0 14px 44px rgba(18,59,54,.13),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(18,59,54,.05);
-  animation:navDrop .9s cubic-bezier(.34,1.45,.64,1) 1.28s both;
+  animation:navDrop .55s cubic-bezier(.34,1.45,.64,1) .72s both;
   transition:height .45s cubic-bezier(.34,1.3,.64,1),background .35s ease,box-shadow .45s ease}
 @keyframes navDrop{from{opacity:0;transform:translateY(-150%) scale(.96)}60%{opacity:1}to{opacity:1;transform:none}}
 #topnav.scrolled .nav-inner{background:rgba(255,255,255,.86);
