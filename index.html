@@ -2971,5 +2971,221 @@ if(img.complete&&img.naturalWidth)start();
 else{img.addEventListener("load",start);img.addEventListener("error",function(){canvas.remove();});}
 })();
 </script>
+<style>
+/* TargetCursor (React Bits, vanilla): rotating corner brackets + centre dot,
+   brackets lock onto interactive targets. Maalik props: spinDuration 4.2,
+   size 21, cornerSize 6, thickness 1, padding 13, dotSize 5, parallaxOn,
+   hideDefaultCursor, blendMode exclusion. Colour note: #000 with exclusion
+   is the identity blend (invisible on light bg), so brackets/dot/label are
+   #fff under exclusion — renders black on white, inverts over green/photo,
+   which is the black-cursor look he picked. */
+.target-cursor{position:fixed;inset:0;z-index:2147483647;pointer-events:none;
+  mix-blend-mode:exclusion;opacity:0;--tc-color:#ffffff}
+.target-cursor__corner{position:absolute;top:0;left:0;width:6px;height:6px;
+  box-sizing:border-box;border:0 solid var(--tc-color);
+  border-top-width:1px;border-left-width:1px;transform-origin:0 0;will-change:transform}
+.target-cursor__dot{position:absolute;top:0;left:0;width:5px;height:5px;
+  border-radius:50%;background:var(--tc-color);will-change:transform}
+.target-cursor__label{position:absolute;top:0;left:0;color:var(--tc-color);
+  font-family:var(--mono,monospace);font-size:10px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;line-height:1;white-space:nowrap;
+  opacity:0;will-change:transform,opacity}
+@media(hover:hover) and (pointer:fine){
+  html.tc-on,html.tc-on *{cursor:none!important}
+}
+</style>
+<script>
+(function(){"use strict";
+if(!matchMedia("(hover: hover) and (pointer: fine)").matches)return;
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var SIZE=21,CORNER=6,PADDING=13,SPIN=reduce?0:4.2,HOVER=0.2;
+var SELECTOR="a,button,.tools span,.stack span,.tags span,.awards span,"+
+  ".ex-shot,.dossier-photo,.exhibit,.spec-row,.counter,.stamp";
+var ANGLES=[0,90,180,270],QUARTER=Math.PI/2;
+
+var root=document.createElement("div");
+root.className="target-cursor";root.setAttribute("aria-hidden","true");
+var corners=ANGLES.map(function(){
+  var s=document.createElement("span");s.className="target-cursor__corner";
+  root.appendChild(s);return s;});
+var dot=document.createElement("span");dot.className="target-cursor__dot";
+root.appendChild(dot);
+var label=document.createElement("span");label.className="target-cursor__label";
+root.appendChild(label);
+document.body.appendChild(root);
+
+function spring(st,goal,k,c,dt){
+  var h=dt/2;
+  for(var i=0;i<2;i++){st.v+=(k*(goal-st.x)-c*st.v)*h;st.x+=st.v*h;}
+}
+function S(x){return{x:x,v:0};}
+var pointer={x:0,y:0,inside:false,seen:false,pressed:false};
+var cx=S(0),cy=S(0),halfW=S(SIZE/2),halfH=S(SIZE/2),radius=S(1.5),
+    turn=S(0),lock=S(0),press=S(0),presence=S(0);
+var target=null,targetRadius=0,quarter=0,spinSpeed=0,raf=0,last=0,lastLabel="";
+
+function labelFor(t){
+  if(!t)return"";
+  var d=t.getAttribute&&t.getAttribute("data-cursor-label");
+  if(d)return d;
+  if(t.classList.contains("nav-resume"))return"Resume";
+  if(t.classList.contains("dossier-photo"))return"Enlarge";
+  if(t.classList.contains("ex-shot"))return"View";
+  var txt=(t.textContent||"").trim().replace(/\s+/g," ");
+  if(/^try it live/i.test(txt))return"Open";
+  if(/^github/i.test(txt))return"GitHub";
+  if(/^resume/i.test(txt))return"Resume";
+  if(t.tagName==="A"||t.tagName==="BUTTON")return"";
+  return"";
+}
+function findTarget(x,y,el){
+  var node=el||document.elementFromPoint(x,y);
+  var found=node&&node.closest?node.closest(SELECTOR):null;
+  if(found){
+    var r=found.getBoundingClientRect();
+    if(r.width<2||r.height<2)found=null;
+  }
+  return found;
+}
+function lockOn(next){
+  if(next===target)return;
+  target=next;
+  if(target){
+    quarter=Math.round(turn.x/QUARTER);
+    targetRadius=parseFloat(getComputedStyle(target).borderTopLeftRadius)||0;
+    spinSpeed=0;
+  }
+}
+function drawDot(){
+  var s=1-press.x*0.35;
+  dot.style.transform="translate3d("+pointer.x+"px,"+pointer.y+"px,0) "+
+    "translate(-50%,-50%) scale("+s.toFixed(3)+")";
+}
+function frame(now){
+  raf=0;
+  if(document.hidden){last=0;return;}
+  var dt=last?Math.min(0.05,(now-last)/1000):1/60;last=now;
+  if(target&&!target.isConnected)lockOn(null);
+  var rect=target?target.getBoundingClientRect():null;
+  var locked=!!rect&&pointer.inside;
+  var snapW=4.6/HOVER,snapK=snapW*snapW,snapC=2*0.62*snapW;
+
+  spring(presence,pointer.inside?1:0,260,32,dt);
+  spring(lock,locked?1:0,snapK,2*snapW,dt);
+  spring(press,pointer.pressed?1:0,900,40,dt);
+
+  var goalX=pointer.x,goalY=pointer.y,goalW=SIZE/2,goalH=SIZE/2,
+      goalR=Math.min(2,CORNER/4);
+  if(locked){
+    var tcx=rect.left+rect.width/2,tcy=rect.top+rect.height/2;
+    goalX=tcx+(pointer.x-tcx)*0.08;
+    goalY=tcy+(pointer.y-tcy)*0.08;
+    var odd=Math.abs(quarter)%2===1;
+    var w=rect.width/2+PADDING,h=rect.height/2+PADDING;
+    goalW=odd?h:w;goalH=odd?w:h;
+    goalR=Math.min(targetRadius+PADDING,CORNER);
+  }
+  if(!pointer.inside&&presence.x<0.01)pointer.seen=false;
+  if(!pointer.seen){
+    cx.x=goalX;cy.x=goalY;halfW.x=goalW;halfH.x=goalH;
+    cx.v=cy.v=halfW.v=halfH.v=0;
+    pointer.seen=pointer.inside;
+  }
+  if(reduce){
+    cx.x=goalX;cy.x=goalY;halfW.x=goalW;halfH.x=goalH;radius.x=goalR;
+    if(locked)turn.x=quarter*QUARTER;
+  }else{
+    var follow=locked?snapK:2200;
+    var followC=locked?snapC:2*Math.sqrt(2200);
+    spring(cx,goalX,follow,followC,dt);
+    spring(cy,goalY,follow,followC,dt);
+    spring(halfW,goalW,snapK,snapC,dt);
+    spring(halfH,goalH,snapK,snapC,dt);
+    spring(radius,goalR,snapK,2*snapW,dt);
+    if(locked){
+      spring(turn,quarter*QUARTER,snapK,snapC,dt);
+    }else{
+      var speed=SPIN>0?(Math.PI*2)/SPIN:0;
+      spinSpeed+=(speed-spinSpeed)*(1-Math.exp(-dt*3));
+      turn.v=spinSpeed;turn.x+=spinSpeed*dt;
+    }
+  }
+
+  var squeeze=1-press.x*0.14;
+  var cos=Math.cos(turn.x),sin=Math.sin(turn.x);
+  var bw=Math.max(0,halfW.x)*squeeze,bh=Math.max(0,halfH.x)*squeeze;
+  var local=[[-bw,-bh],[bw,-bh],[bw,bh],[-bw,bh]];
+  var r=Math.max(0,Math.min(radius.x,CORNER));
+  var deg=turn.x*180/Math.PI,left=Infinity,top=Infinity;
+  corners.forEach(function(corner,i){
+    var lx=local[i][0],ly=local[i][1];
+    var x=cx.x+lx*cos-ly*sin,y=cy.x+lx*sin+ly*cos;
+    if(x<left)left=x;if(y<top)top=y;
+    corner.style.transform="translate3d("+x.toFixed(2)+"px,"+y.toFixed(2)+
+      "px,0) rotate("+(ANGLES[i]+deg).toFixed(2)+"deg)";
+    corner.style.borderTopLeftRadius=r.toFixed(2)+"px";
+  });
+  drawDot();
+
+  var text=target?labelFor(target):"";
+  if(text&&text!==lastLabel)label.textContent=text;
+  if(text)lastLabel=text;
+  var shown=text?Math.max(0,Math.min(1,lock.x)):0;
+  if(top<30){
+    label.style.transform="translate3d("+left.toFixed(2)+"px,"+
+      (top+2*bh+8).toFixed(2)+"px,0) translateY("+((1-shown)*-4).toFixed(2)+"px)";
+  }else{
+    label.style.transform="translate3d("+left.toFixed(2)+"px,"+
+      (top-8).toFixed(2)+"px,0) translateY(-100%) translateY("+
+      ((1-shown)*4).toFixed(2)+"px)";
+  }
+  label.style.opacity=shown.toFixed(3);
+  root.style.opacity=Math.max(0,Math.min(1,presence.x)).toFixed(3);
+
+  var resting=!pointer.inside&&presence.x<0.002&&Math.abs(lock.x)<0.002&&
+    Math.abs(press.x)<0.002;
+  var spinning=pointer.inside&&!locked&&spinSpeed>0.0001;
+  var moving=Math.abs(cx.v)+Math.abs(cy.v)+Math.abs(halfW.v)+
+    Math.abs(halfH.v)>0.01||
+    Math.abs(goalX-cx.x)+Math.abs(goalY-cy.x)>0.05||
+    Math.abs(lock.v)+Math.abs(press.v)+Math.abs(presence.v)>0.001;
+  if(!resting&&(spinning||moving||locked))raf=requestAnimationFrame(frame);
+  else last=0;
+}
+function wake(){if(!raf&&!document.hidden)raf=requestAnimationFrame(frame);}
+
+addEventListener("pointermove",function(e){
+  if(e.pointerType&&e.pointerType!=="mouse")return;
+  pointer.x=e.clientX;pointer.y=e.clientY;
+  if(!pointer.inside){
+    pointer.inside=true;
+    document.documentElement.classList.add("tc-on");
+  }
+  drawDot();
+  lockOn(findTarget(pointer.x,pointer.y,e.target));
+  wake();
+},{passive:true});
+addEventListener("pointerdown",function(e){
+  if(e.pointerType&&e.pointerType!=="mouse")return;
+  pointer.pressed=true;drawDot();wake();
+},{passive:true});
+addEventListener("pointerup",function(){
+  pointer.pressed=false;wake();
+},{passive:true});
+addEventListener("scroll",function(){
+  if(!pointer.inside)return;
+  lockOn(findTarget(pointer.x,pointer.y));
+  wake();
+},{passive:true,capture:true});
+function leave(){
+  pointer.inside=false;pointer.pressed=false;lockOn(null);
+  document.documentElement.classList.remove("tc-on");
+  wake();
+}
+document.documentElement.addEventListener("pointerleave",leave);
+addEventListener("blur",leave);
+document.addEventListener("visibilitychange",function(){last=0;wake();});
+})();
+</script>
 </body>
 </html>
