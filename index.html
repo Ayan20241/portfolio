@@ -2224,16 +2224,18 @@ section{padding:112px 0 36px;scroll-margin-top:96px}
 @media(max-width:680px){.impact{gap:4px 10px;padding:12px 0 10px}.impact b{font-size:1.55rem}.impact span{font-size:9.5px}}
 </style>
 <style>
-/* subtle forest-green gradient wash + grain at section edges */
+/* subtle forest-green gradient wash from both top corners + grain */
 .hero,section{background-image:
   radial-gradient(rgba(18,59,54,.028) 1px,transparent 1.15px),
-  linear-gradient(180deg,rgba(228,238,234,.62) 0,rgba(228,238,234,0) 190px,rgba(228,238,234,0) calc(100% - 170px),rgba(228,238,234,.5) 100%);
-  background-size:22px 22px,100% 100%}
+  radial-gradient(ellipse 58% 380px at 0% 0%,rgba(30,107,90,.13) 0,rgba(228,238,234,.72) 42%,rgba(228,238,234,0) 72%),
+  radial-gradient(ellipse 58% 380px at 100% 0%,rgba(30,107,90,.13) 0,rgba(228,238,234,.72) 42%,rgba(228,238,234,0) 72%);
+  background-size:22px 22px,100% 100%,100% 100%;background-repeat:repeat,no-repeat,no-repeat}
 #notes{background-image:none}
 @media(max-width:680px){.hero,section{background-image:
   radial-gradient(rgba(18,59,54,.022) 1px,transparent 1.15px),
-  linear-gradient(180deg,rgba(228,238,234,.5) 0,rgba(228,238,234,0) 130px,rgba(228,238,234,0) calc(100% - 110px),rgba(228,238,234,.42) 100%);
-  background-size:20px 20px,100% 100%}#notes{background-image:none}}
+  radial-gradient(ellipse 78% 260px at 0% 0%,rgba(30,107,90,.11) 0,rgba(228,238,234,.62) 45%,rgba(228,238,234,0) 74%),
+  radial-gradient(ellipse 78% 260px at 100% 0%,rgba(30,107,90,.11) 0,rgba(228,238,234,.62) 45%,rgba(228,238,234,0) 74%);
+  background-size:20px 20px,100% 100%,100% 100%}#notes{background-image:none}}
 </style>
 <script>
 /* navbar mobile menu */
