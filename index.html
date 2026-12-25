@@ -2041,5 +2041,72 @@ document.querySelectorAll(".foot-links a").forEach(function(a){
  a.addEventListener("mouseleave",function(){span.textContent=label;});
 });})();
 </script>
+<style>
+/* ---------- Forest Green secondary accent (B) ---------- */
+/* nav / rail / dock */
+#rail .mark em{color:var(--accent)}
+#rail nav a b{color:var(--accent)}
+#rail nav a:hover{background:var(--accent-tint);color:var(--accent-deep)}
+#rail nav a.active,#rail nav a.active:hover{background:var(--accent-deep);color:#fff}
+#rail nav a.active b,#rail nav a.active:hover b{color:#A9CDB8}
+#rail .rail-status i{background:var(--accent)}
+#vprog .fill{background:var(--accent)}
+#vprog .pct{color:var(--accent-deep)}
+.rail-socials a:hover{color:var(--accent-deep)}
+#rail .cv{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+#rail .cv:hover{background:#fff;color:var(--accent-deep);border-color:var(--accent-deep)}
+.rail-avatar{border-color:var(--accent-deep)}
+#mprog{background:var(--accent)}
+#dock a.active{color:var(--accent-deep);background:var(--accent-tint)}
+#dock a.active b{color:var(--accent-deep)}
+#dock a.active::after{background:var(--accent)}
+#toTop{background:var(--accent-deep);border-color:var(--accent-deep)}
+/* hero / dossier / links */
+.dossier::before{color:var(--accent-deep);border-color:var(--accent-deep)}
+.dossier:hover{border-color:var(--accent)}
+.dossier td a,.margin-note a{color:var(--accent-deep);font-weight:700}
+.ev-chip{border-color:rgba(30,107,90,.35)}
+.ev-chip b{color:var(--accent-deep)}
+.ev-chip:hover{background:var(--accent-deep);color:#fff;border-color:var(--accent-deep)}
+.cta-ghost{border-color:rgba(18,59,54,.55)}
+.cta-ghost:hover{border-color:var(--accent);color:var(--accent-deep);background:var(--accent-tint)}
+/* projects */
+.ex-top .ex-id{color:var(--accent-deep)}
+.ex-top .ex-verdict{background:var(--accent-tint);border-color:var(--accent);color:var(--accent-deep)}
+.exhibit:hover{border-color:rgba(30,107,90,.45)}
+.stack span,.tools span{background:var(--accent-tint);border-color:rgba(30,107,90,.28);color:var(--accent-deep)}
+.cites a{border-color:var(--accent-deep);color:var(--accent-deep)}
+.cites a:first-child{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.cites a:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.cites a:first-child:hover{background:#fff;color:var(--accent-deep);border-color:var(--accent-deep)}
+#shotFloat .close{border-color:var(--accent-deep);color:var(--accent-deep)}
+#shotFloat .close:hover{background:var(--accent-deep);color:#fff}
+/* skills / journey / counters / awards */
+.spec-row:hover{background:var(--accent-tint);box-shadow:-6px 0 0 var(--accent),0 12px 28px rgba(18,59,54,.10)}
+.meter .ticks i.on{background:var(--accent)}
+.tags span,.awards span{background:var(--accent-tint);border-color:rgba(30,107,90,.28)}
+.tags span:hover,.awards span:hover{background:var(--accent-deep);color:#fff;border-color:var(--accent-deep)}
+.counter .num{color:var(--accent-deep)}
+.counter:hover{background:var(--accent-tint)}
+.counter:hover .num{color:var(--accent-deep)}
+.counter:hover .cap{color:var(--ink)}
+.log.in::before{background:var(--accent)}
+/* footer pills: deep green hover, white text stays legible over glitch */
+.glitch-zone .foot-links a{border-color:var(--accent-deep)}
+.foot-links a:hover{color:#fff !important;background:var(--accent-deep);border-color:var(--accent-deep)}
+.foot-links a::after{background:#A9CDB8}
+.glitch-zone footer .foot span{border-color:var(--accent-deep)}
+.foot a:hover{color:var(--accent-deep)}
+/* loader touches */
+#loader .lbar i{background:var(--accent)}
+#loader .lpct{color:var(--accent-deep)}
+.ring.r2{border-top-color:var(--accent)}
+.orbit-dot{background:var(--accent)}
+.lcorner.br{color:var(--accent-deep)}
+.lscan{background:linear-gradient(90deg,transparent,rgba(30,107,90,.4),transparent)}
+.lavatar{border-color:var(--accent-deep)}
+/* cursor */
+#sqCursor.hovering{background:rgba(30,107,90,.08);border-color:var(--accent)}
+</style>
 </body>
 </html>
