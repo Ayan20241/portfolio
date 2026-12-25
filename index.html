@@ -2746,11 +2746,13 @@ update();
 })();
 </script>
 <style>
-/* HalftoneReveal (React Bits, vanilla WebGL2): portrait as forest-green duotone
-   halftone print; cursor/touch reveals the real photo, click burst ring.
-   Props: mode duotone, shape dot, cellSize 5, angle 45, ink #123B36,
-   accent #1E6B5A, paper #f6faf8, revealRadius 140, softness .7, contrast 1.15. */
-.dossier-photo .halftone-wrap{position:relative;display:block;border-radius:18px;overflow:hidden;touch-action:pan-y}
+/* HalftoneReveal (React Bits, vanilla WebGL2): portrait as mono halftone
+   print; cursor/touch reveals the real photo, click burst ring.
+   Maalik props: mode mono, shape dot, cellSize 3, angle 45, ink #f4f1ea,
+   paper #0b0b0c, revealRadius 320, accent #000000, softness 1, linger 1.5. */
+.dossier-photo .halftone-wrap{position:relative;display:block;border-radius:18px;overflow:hidden;touch-action:pan-y;
+  background:#0b0b0c;border:1px solid rgba(11,11,12,.88);
+  box-shadow:0 18px 42px -18px rgba(11,11,12,.55),0 0 0 1px rgba(244,241,234,.08) inset}
 .dossier-photo .halftone-wrap img{border-radius:18px}
 .dossier-photo canvas.halftone{position:absolute;inset:0;width:100%;height:100%;display:block;
   border-radius:18px;opacity:0;transition:opacity .5s ease;pointer-events:none;touch-action:pan-y}
@@ -2780,24 +2782,28 @@ var FRAG=[
 "uniform vec2 uRes;uniform float uDpr;uniform vec4 uFrame;",
 "uniform float uIntro;uniform vec4 uTrail[20];uniform vec4 uBurst;",
 "out vec4 outColor;",
-"const vec3 INK=vec3(0.0706,0.2314,0.2118);",
-"const vec3 ACCENT=vec3(0.1176,0.4196,0.3529);",
-"const vec3 PAPER=vec3(0.9647,0.9804,0.9725);",
-"const float CELL=5.0;",
+"const vec3 INK=vec3(0.9569,0.9451,0.9176);",
+"const vec3 ACCENT=vec3(0.0,0.0,0.0);",
+"const vec3 PAPER=vec3(0.0431,0.0431,0.0471);",
+"const float CELL=3.0;",
 "mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}",
 "float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}",
 "vec3 photo(vec2 p){vec2 uv=(p-uFrame.xy)/uFrame.zw;",
 " vec3 c=texture(uImage,clamp(uv,0.,1.)).rgb;",
-" return clamp((c-0.5)*1.12+0.56,0.,1.);}",
-"float coverage(vec2 p){float lum=dot(pow(photo(p),vec3(1.5)),vec3(0.2126,0.7152,0.0722));",
-" return 0.03+clamp(1.0-lum,0.,1.)*0.84;}",
+" return clamp((c-0.5)*1.1+0.5,0.,1.);}",
+"float coverage(vec2 p){vec3 luma=vec3(0.2126,0.7152,0.0722);",
+" float shade=dot(pow(photo(p),vec3(1.5)),luma);",
+" float paper=dot(pow(PAPER,vec3(1.5)),luma);",
+" float ink=dot(pow(INK,vec3(1.5)),luma);",
+" float t=(shade-paper)/max(ink-paper,0.02);",
+" return 0.05+clamp(t,0.,1.)*0.89;}",
 "float reach(float t){t=clamp(t,0.,1.);",
 " return t<0.785?sqrt(t/3.14159):mix(0.5,0.72,(t-0.785)/0.215);}",
 "vec2 center(vec2 p,float a){vec2 q=rot(a)*p/CELL;",
 " return rot(-a)*(floor(q)+0.5)*CELL;}",
 "float dots(vec2 p,float a,float t,float grow){",
 " vec2 q=rot(a)*p/CELL;float d=length(fract(q)-0.5);",
-" float r=reach(t)*0.95*grow;",
+" float r=reach(t)*1.0*grow;",
 " float w=max(fwidth(d),0.0001)*0.75;",
 " return smoothstep(r+w,r-w,d)*clamp(r/(w*2.0),0.,1.);}",
 "void main(){",
@@ -2807,14 +2813,12 @@ var FRAG=[
 " float delay=length(field)*1.15+hash(floor(p/CELL))*0.06;",
 " float grow=smoothstep(0.,1.,clamp((uIntro*1.7-delay)/0.45,0.,1.));",
 " float t=coverage(center(p,base));",
-" float tB=coverage(center(p,base+0.5236));",
-" float kA=dots(p,base,pow(t,1.6),grow);",
-" float kB=dots(p,base+0.5236,clamp(tB*1.25,0.,1.)*0.75,grow);",
-" vec3 print=PAPER*mix(vec3(1.),ACCENT,kB)*mix(vec3(1.),INK,kA);",
+" float kA=dots(p,base,t,grow);",
+" vec3 print=mix(PAPER,INK,kA);",
 " float shown=0.;",
 " for(int i=0;i<20;i++){vec4 tr=uTrail[i];if(tr.z<=0.001)continue;",
 "  float d=distance(p,tr.xy);",
-"  float brush=clamp((tr.w-d)/(tr.w*0.7),0.,1.);brush=brush*brush*(3.0-2.0*brush)*tr.z;",
+"  float brush=clamp((tr.w-d)/(tr.w*1.0),0.,1.);brush=brush*brush*(3.0-2.0*brush)*tr.z;",
 "  shown=max(shown,brush);}",
 " if(uBurst.z>0.001){float ring=abs(distance(p,uBurst.xy)-uBurst.w);",
 "  shown=max(shown,clamp(1.0-ring/90.0,0.,1.)*uBurst.z);}",
@@ -2853,7 +2857,7 @@ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
 var W=1,H=1,DPR=1,ready=false,visible=true,raf=0,introStart=0;
 var trail=[],burst=null,presence=0,pointerIn=false,lastPt=null;
 var trailData=new Float32Array(80);
-var LINGER=1200,RADIUS=140;
+var LINGER=1500,RADIUS=320;
 
 function resize(){
   var r=wrap.getBoundingClientRect();
