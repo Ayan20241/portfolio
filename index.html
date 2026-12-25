@@ -169,8 +169,12 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){.letterGlitch{display:none}}
 
 /* ---------- FluxLines (React Bits, vanilla WebGL2) — introduction only ---------- */
-.hero{position:relative}
-#fluxLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero{position:relative;overflow:visible}
+/* full-bleed: covers whole introduction edge-to-edge incl. corners + behind navbar */
+#fluxLines{position:absolute;left:50%;transform:translateX(-50%);
+  top:calc(-1 * (var(--nav-top,14px) + var(--nav-h,60px) + 18px));
+  width:100vw;height:calc(100% + var(--nav-top,14px) + var(--nav-h,60px) + 18px);
+  pointer-events:none;z-index:0}
 .hero .meta-row,.hero .hero-grid{position:relative;z-index:1}
 
 
@@ -1403,9 +1407,10 @@ document.querySelectorAll("section").forEach(function(sec){
 </script>
 <script>
 /* FluxLines (React Bits) adapted to vanilla WebGL2 — introduction (hero) only.
-   Forest-green ink lines on light background: colors #123B36/#1E6B5A/#7FB3A3,
-   lightMode, transparent, opacity 0.38 (headline stays readable), speed 0.4,
-   scale 1.6, glow 1.7, lineWidth 1, flow down, mouse magnet + click swirl. */
+   Light mint-green ink lines on light background: colors #2E6B5A/#5E9C86/#9CC4B0,
+   lightMode, transparent, opacity 0.22 (headline stays readable), speed 0.4,
+   scale 1.6, glow 1.45, lineWidth 1, flow down, mouse magnet + click swirl.
+   Canvas is full-bleed across the whole introduction incl. corners. */
 (function(){
 "use strict";
 var hero=document.querySelector(".hero"), canvas=document.getElementById("fluxLines");
@@ -1432,9 +1437,9 @@ var FRAG=[
 " return (2.0*vn(p,s,seed)+1.5*vn(p+vec2(o,o),s,seed+0.1)+1.25*vn(p+vec2(-o,o),s,seed+0.2)",
 " +1.125*vn(p+vec2(o,-o),s,seed+0.3)+vn(p+vec2(-o,-o),s,seed+0.4))/7.0;}",
 "vec3 palette(float h){",
-" vec3 c0=vec3(0.0706,0.2314,0.2118);", /* #123B36 */
-" vec3 c1=vec3(0.1176,0.4196,0.3529);", /* #1E6B5A */
-" vec3 c2=vec3(0.4980,0.7020,0.6392);", /* #7FB3A3 */
+" vec3 c0=vec3(0.1804,0.4196,0.3529);", /* #2E6B5A */
+" vec3 c1=vec3(0.3686,0.6118,0.5255);", /* #5E9C86 */
+" vec3 c2=vec3(0.6118,0.7686,0.6902);", /* #9CC4B0 */
 " float x=clamp(h,0.0,1.0)*2.0;",
 " return x<1.0?mix(c0,c1,smoothstep(0.0,1.0,x)):mix(c1,c2,smoothstep(0.0,1.0,x-1.0));}",
 "void main(){",
@@ -1458,20 +1463,20 @@ var FRAG=[
 " float slope=length(vec2(dFdx(field),dFdy(field)));",
 " float gap=abs(field-0.4);",
 " float pixels=gap/max(slope,1e-6);",
-" float across=max(gap/0.08,pixels/(28.0));",
-" float band=5.0*0.16*(1.0-across);",
+" float across=max(gap/0.07,pixels/(28.0));",
+" float band=5.0*0.14*(1.0-across);",
 " float reveal=smoothstep(0.2,0.85,pull);",
 " float shimmer=vn(p+dir*(t*spd*0.5),60.0,12.0)*0.55*(1.0-reveal*0.75);",
 " float lit=clamp(band-shimmer,0.0,1.0);",
-" float glow=pow(lit,2.2)*1.7*(1.0+reveal*0.25);",
-" float core=smoothstep(1.25,0.25,pixels)*max(smoothstep(0.08,0.6,glow),reveal);",
+" float glow=pow(lit,2.2)*1.45*(1.0+reveal*0.25);",
+" float core=smoothstep(1.0,0.15,pixels)*max(smoothstep(0.08,0.6,glow),reveal);",
 " float shine=clamp(glow,0.0,1.0);",
 " float energy=max(shine*shine,core*0.85)*uReveal;",
 " float h=clamp(0.5+(peaks-peaks2)*0.8,0.0,1.0);",
 " vec3 tint=palette(h);",
 " float chroma=max(tint.r,max(tint.g,tint.b))-min(tint.r,min(tint.g,tint.b));",
-" vec3 ink=mix(vec3(0.07,0.07,0.08),tint*0.55,clamp(chroma*1.6,0.0,1.0));",
-" float cover=energy*0.38;",
+" vec3 ink=mix(vec3(0.25,0.38,0.34),tint*0.65,clamp(chroma*1.6,0.0,1.0));",
+" float cover=energy*0.22;",
 " outColor=vec4(ink*cover,cover);",
 "}"
 ].join("\n");
@@ -1526,7 +1531,7 @@ function frame(now){
 }
 function wake(){ if(!reduce&&!raf&&visible&&!document.hidden){last=0;raf=requestAnimationFrame(frame);} }
 function resize(){
-  var r=hero.getBoundingClientRect();
+  var r=canvas.getBoundingClientRect();
   var cap=innerWidth<680?1:1.25;
   var dpr=Math.min(devicePixelRatio||1,cap);
   canvas.width=Math.max(1,Math.round(r.width*dpr));
@@ -1534,7 +1539,7 @@ function resize(){
   render(); wake();
 }
 function locate(e){
-  var r=hero.getBoundingClientRect();
+  var r=canvas.getBoundingClientRect();
   var x=e.clientX-r.left, y=e.clientY-r.top;
   var ratio=canvas.width/Math.max(1,r.width);
   pointer.inside=x>=0&&y>=0&&x<=r.width&&y<=r.height;
