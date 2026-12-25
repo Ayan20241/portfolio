@@ -2468,6 +2468,33 @@ document.querySelectorAll(".dossier,.stamp,.awards,.sec-head,.status-pill,.glitc
 @media(max-width:680px){
   .exhibit,.scroll-stack-card,.dossier,.log,.counters{border-radius:20px!important}
 }
+/* chips, buttons, pills: one pill family, one hover */
+.tools span,.stack span,.tags span,.awards span,.ev-chip{
+  border:1px solid var(--chip-border)!important;border-radius:999px!important;
+  background:var(--accent-tint)!important;color:var(--accent-deep)!important;
+  transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s!important;
+}
+.tools span:hover,.stack span:hover,.tags span:hover,.awards span:hover,.ev-chip:hover{
+  background:var(--accent-deep)!important;color:#fff!important;border-color:var(--accent-deep)!important;
+  transform:translateY(-2px)!important;
+}
+.tools span.active{background:var(--accent-deep)!important;color:#fff!important;border-color:var(--accent-deep)!important}
+.cta,.cites a,.foot-links a,.status-pill,.verdict-note{border-radius:999px!important}
+.cta{box-shadow:0 14px 30px -14px rgba(18,59,54,.45)!important}
+.cta-ghost{border:1px solid var(--chip-border)!important;background:rgba(255,255,255,.75)!important}
+.cta-ghost:hover{border-color:var(--accent)!important;color:var(--accent-deep)!important;background:var(--accent-tint)!important}
+.cites a{border:1px solid var(--chip-border)!important;padding:8px 16px!important;text-decoration:none!important}
+.cites a:hover,.cites a:first-child:hover{background:var(--accent-deep)!important;color:#fff!important;border-color:var(--accent-deep)!important}
+.foot-links a{border:1px solid var(--chip-border)!important;background:rgba(255,255,255,.85)!important;color:var(--accent-deep)!important}
+.foot-links a:hover{background:var(--accent-deep)!important;color:#fff!important;border-color:var(--accent-deep)!important}
+.status-pill,.verdict-note{border:1px solid var(--chip-border)!important;background:rgba(255,255,255,.8)!important;color:var(--accent-deep)!important}
+.live-dot,.status-pill .pulse{background:var(--accent)!important;box-shadow:0 0 0 0 rgba(30,107,90,.45)!important}
+.counter:hover{background:var(--accent-tint)!important}
+.counter:hover .num{color:var(--accent-deep)!important}
+.counter:hover .cap{color:var(--muted)!important}
+#shotFloat .panel{border:1px solid var(--card-border)!important;border-radius:var(--card-radius)!important}
+#shotFloat .close{border:1px solid var(--chip-border)!important;border-radius:999px!important;color:var(--accent-deep)!important}
+#toTop{border:1px solid var(--chip-border)!important;background:var(--accent-deep)!important;color:#fff!important;border-radius:999px!important;box-shadow:0 14px 30px -12px rgba(18,59,54,.5)!important}
 </style>
 
 <script>
