@@ -315,11 +315,10 @@ body.loading{overflow:hidden}
 
 
 /* ---------- square cursor ---------- */
-#sqCursor{position:fixed;left:0;top:0;width:11px;height:11px;background:#000;z-index:9999;pointer-events:none;opacity:0;transition:width .14s ease,height .14s ease,background .14s,border-radius .14s}
+#sqCursor{position:fixed;left:0;top:0;width:11px;height:11px;background:#000;z-index:9999;pointer-events:none;opacity:0;transform-origin:50% 50%;transition:scale .14s ease,background .14s,border-color .14s,border-radius .14s,opacity .12s}
 #sqCursor.on{opacity:1}
-#sqCursor.hovering{width:21px;height:21px;background:rgba(0,0,0,.06);border:1.5px solid #000;border-radius:8px}
-#sqCursor.down{width:7px;height:7px}
-@media(pointer:fine){body,a,button,.tools span,.ex-shot,.dossier-photo{cursor:none}}
+#sqCursor.hovering{background:rgba(0,0,0,.06);border:1.5px solid #000;border-radius:8px}
+@media(pointer:fine){html,body,body *{cursor:none!important}}
 @media(pointer:coarse){#sqCursor{display:none}}
 
 /* ---------- thin grotesque headings, like reference ---------- */
@@ -1737,29 +1736,25 @@ document.querySelectorAll(".spec-row").forEach(function(row){
 
 
 <script>
-/* A Square cursor */
+/* A Square cursor — locked 1:1 to pointer, no lerp/lag */
 (function(){
 "use strict";
 if(!matchMedia("(pointer:fine)").matches)return;
 var cur=document.createElement("div");cur.id="sqCursor";document.body.appendChild(cur);
-var x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,raf=0,rot=0;
-function loop(){
-  x+=(tx-x)*.68;y+=(ty-y)*.68;
-  rot+=((Math.abs(tx-x)+Math.abs(ty-y))*.6-rot)*.08;
-  cur.style.transform="translate("+x+"px,"+y+"px) translate(-50%,-50%) rotate("+Math.min(rot,45)+"deg)";
-  if(Math.abs(tx-x)>.1||Math.abs(ty-y)>.1||rot>.5)raf=requestAnimationFrame(loop);else raf=0;
-}
-var lastTarget=null;
+var x=0,y=0,raf=0,lastTarget=null;
+function draw(){raf=0;cur.style.transform="translate3d("+x+"px,"+y+"px,0) translate(-50%,-50%)";}
 addEventListener("pointermove",function(e){
-  tx=e.clientX;ty=e.clientY;cur.classList.add("on");
+  if(e.pointerType&&e.pointerType!=="mouse")return;
+  x=e.clientX;y=e.clientY;cur.classList.add("on");
   if(e.target!==lastTarget){lastTarget=e.target;
     var t=e.target.closest&&e.target.closest("a,button,.tools span,.ex-shot,.dossier-photo,.stamp,.awards span,.ev-chip");
     cur.classList.toggle("hovering",!!t);}
-  if(!raf)raf=requestAnimationFrame(loop);
+  if(!raf)raf=requestAnimationFrame(draw);
 },{passive:true});
-addEventListener("pointerdown",function(){cur.classList.add("down");});
-addEventListener("pointerup",function(){cur.classList.remove("down");});
-document.documentElement.addEventListener("pointerleave",function(){cur.classList.remove("on");});
+addEventListener("pointerdown",function(e){if(!e.pointerType||e.pointerType==="mouse")cur.classList.add("down");},{passive:true});
+addEventListener("pointerup",function(){cur.classList.remove("down");},{passive:true});
+document.documentElement.addEventListener("pointerleave",function(){cur.classList.remove("on","down");lastTarget=null;});
+addEventListener("blur",function(){cur.classList.remove("on","down");});
 })();
 </script>
 
