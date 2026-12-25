@@ -731,25 +731,24 @@ html.intro-pending h1.claim{visibility:hidden}
     <div><p class="kicker">Skills</p><h2>What I <em>work with</em></h2>
     <p>Hover any chip — I'll tell you what it is and where I used it.</p></div>
   </div>
-  <div class="spec reveal" role="table" aria-label="Skills">
-    <div class="spec-head"><span>#</span><span>Area</span><span>Tools</span><span>Where I used it</span></div>
-    <div class="spec-row"><span class="no">I</span><h3>AI Engineering</h3>
+  <div class="spec scroll-stack scroll-stack--window" aria-label="Skills">
+    <div class="scroll-stack__slot" data-stack-slot style="--i:0"><div class="spec-row scroll-stack-card"><span class="no">I</span><h3>AI Engineering</h3>
       <p class="tools"><span>LLMs</span><span>LangGraph</span><span>RAG</span><span>Agentic AI</span><span>Prompt Engg</span><span>NLP</span></p>
-      <div class="meter">Mostly in QuadAgent<div class="ticks" data-on="9"></div></div></div>
-    <div class="spec-row"><span class="no">II</span><h3>Backend &amp; Data</h3>
+      <div class="meter">Mostly in QuadAgent<div class="ticks" data-on="9"></div><span class="scroll-stack-card__shade" aria-hidden="true"></span></div></div>
+    <div class="scroll-stack__slot" data-stack-slot style="--i:1"><div class="spec-row scroll-stack-card"><span class="no">II</span><h3>Backend &amp; Data</h3>
       <p class="tools"><span>Python</span><span>FastAPI</span><span>Node.js</span><span>Express</span><span>SQL</span><span>Supabase</span><span>PostgreSQL</span><span>MongoDB</span></p>
-      <div class="meter">In all 3 projects<div class="ticks" data-on="9"></div></div></div>
-    <div class="spec-row"><span class="no">III</span><h3>Frontend Engineering</h3>
+      <div class="meter">In all 3 projects<div class="ticks" data-on="9"></div><span class="scroll-stack-card__shade" aria-hidden="true"></span></div></div>
+    <div class="scroll-stack__slot" data-stack-slot style="--i:2"><div class="spec-row scroll-stack-card"><span class="no">III</span><h3>Frontend Engineering</h3>
       <p class="tools"><span>React</span><span>TypeScript</span><span>Next.js</span><span>Vite</span><span>Tailwind</span><span>HTML/CSS</span></p>
-      <div class="meter">Locora + QuadAgent<div class="ticks" data-on="8"></div></div></div>
-    <div class="spec-row"><span class="no">IV</span><h3>Cloud &amp; Deployment</h3>
+      <div class="meter">Locora + QuadAgent<div class="ticks" data-on="8"></div><span class="scroll-stack-card__shade" aria-hidden="true"></span></div></div>
+    <div class="scroll-stack__slot" data-stack-slot style="--i:3"><div class="spec-row scroll-stack-card"><span class="no">IV</span><h3>Cloud &amp; Deployment</h3>
       <p class="tools"><span>Vercel</span><span>Render</span><span>GitHub Actions</span><span>Supabase Auth</span><span>Razorpay</span><span>Google OAuth</span></p>
-      <div class="meter">Running free in prod<div class="ticks" data-on="8"></div></div></div>
-    <div class="spec-row"><span class="no">V</span><h3>Product &amp; Craft</h3>
+      <div class="meter">Running free in prod<div class="ticks" data-on="8"></div><span class="scroll-stack-card__shade" aria-hidden="true"></span></div></div>
+    <div class="scroll-stack__slot" data-stack-slot style="--i:4"><div class="spec-row scroll-stack-card"><span class="no">V</span><h3>Product &amp; Craft</h3>
       <p class="tools"><span>PRDs</span><span>System Design</span><span>Benchmarking / Evals</span><span>Security Hardening</span></p>
-      <div class="meter">Learned by doing<div class="ticks" data-on="7"></div></div></div>
+      <div class="meter">Learned by doing<div class="ticks" data-on="7"></div><span class="scroll-stack-card__shade" aria-hidden="true"></span></div></div>
+    <div class="scroll-stack__end" aria-hidden="true"></div>
   </div>
-  <div class="spec-dots" id="specDots" aria-hidden="true"></div>
   <p class="spec-note">Everything here is stuff I've actually used in the projects above — hover any chip for what it means.</p>
 </div></section>
 
@@ -2412,5 +2411,45 @@ var io=new IntersectionObserver(function(es){
 document.querySelectorAll(".dossier,.stamp,.awards,.sec-head,.status-pill,.glitch-zone").forEach(function(el){io.observe(el);});
 })();
 </script>
+
+<style>
+/* ---------- ScrollStack (React Bits, vanilla) — skills, window scroll ---------- */
+#instruments{overflow:visible}
+.scroll-stack{position:relative;width:100%;border:none;background:none}
+.scroll-stack__slot{position:sticky;top:calc(max(15vh,96px) + var(--i)*20px);z-index:calc(var(--i) + 1);
+  margin-bottom:calc((4 - var(--i))*20px)}
+.scroll-stack__slot + .scroll-stack__slot{margin-top:90px}
+.scroll-stack__end{height:160px}
+.scroll-stack-card{position:relative;box-sizing:border-box;width:100%;min-height:190px;
+  padding:38px 40px;border-radius:24px;background:#fff;color:var(--ink);
+  border:1px solid rgba(18,59,54,.16);
+  box-shadow:0 0 0 1px rgba(18,59,54,.04),0 -12px 40px -18px rgba(18,59,54,.35),0 24px 48px -24px rgba(18,59,54,.35);
+  transform-origin:50% 0;will-change:transform;align-items:center;transition:background .3s,box-shadow .3s}
+.scroll-stack-card:hover{transform:none;background:#fff;box-shadow:0 0 0 1px rgba(30,107,90,.25),0 -12px 40px -18px rgba(18,59,54,.35),0 28px 54px -24px rgba(18,59,54,.4)}
+.scroll-stack-card .no{-webkit-text-stroke-color:var(--accent);color:transparent}
+.scroll-stack-card__shade{position:absolute;inset:0;border-radius:inherit;background:#123B36;
+  opacity:var(--scroll-stack-dim,0);pointer-events:none}
+.spec .skill-def{grid-column:3/-1}
+@media(max-width:900px){
+  .scroll-stack-card{grid-template-columns:44px minmax(0,1fr);padding:28px 24px;min-height:0}
+  .scroll-stack-card .tools,.scroll-stack-card .meter,.spec .skill-def{grid-column:2}
+}
+@media(max-width:680px){
+  .scroll-stack{display:block;overflow:visible;margin:0;padding:0}
+  .scroll-stack__slot{top:calc(max(13vh,88px) + var(--i)*14px);margin-bottom:calc((4 - var(--i))*14px)}
+  .scroll-stack__slot + .scroll-stack__slot{margin-top:64px}
+  .scroll-stack__end{height:110px}
+  .scroll-stack-card{flex:none;width:100%;padding:24px 20px;border-radius:20px;gap:10px 14px}
+  .scroll-stack-card .tools span{min-height:44px}
+  .spec .skill-def{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+  .scroll-stack__slot{position:static;margin-bottom:18px}
+  .scroll-stack__slot + .scroll-stack__slot{margin-top:0}
+  .scroll-stack__end{display:none}
+  .scroll-stack-card{transform:none!important;will-change:auto}
+  .scroll-stack-card__shade{display:none}
+}
+</style>
 </body>
 </html>
