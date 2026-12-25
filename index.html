@@ -2648,6 +2648,35 @@ footer{border-top:1px solid var(--card-border)!important;color:var(--muted)!impo
 }
 </style>
 
+<style>
+/* ---------- section background blending: no hard edges between sections ----------
+   Every animated background fades out over a long edge zone and overlaps the
+   neighbouring section, so hero/projects/skills/experience/about/footer
+   crossfade into the continuous body wash instead of clashing at a line. */
+/* hero FluxLines: extend below the hero into Projects, fade out over 260px */
+#fluxLines{height:calc(100% + var(--nav-top,14px) + var(--nav-h,60px) + 18px + 190px);
+  -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 300px),transparent calc(100% - 10px));
+          mask-image:linear-gradient(180deg,#000 calc(100% - 300px),transparent calc(100% - 10px))}
+/* projects aurora: unclip so it overlaps hero/skills, long top+bottom fades */
+#exhibits{overflow:visible}
+#exhibits::before{
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 300px,#000 calc(100% - 300px),transparent);
+          mask-image:linear-gradient(180deg,transparent,#000 300px,#000 calc(100% - 300px),transparent)}
+#exhibits::after{inset:-170px -40px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 260px,#000 calc(100% - 260px),transparent);
+          mask-image:linear-gradient(180deg,transparent,#000 260px,#000 calc(100% - 260px),transparent)}
+@media(max-width:680px){
+  #fluxLines{height:calc(100% + var(--nav-top,14px) + var(--nav-h,60px) + 18px + 130px);
+    -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 200px),transparent calc(100% - 8px));
+            mask-image:linear-gradient(180deg,#000 calc(100% - 200px),transparent calc(100% - 8px))}
+  #exhibits::before{-webkit-mask-image:linear-gradient(180deg,transparent,#000 200px,#000 calc(100% - 200px),transparent);
+            mask-image:linear-gradient(180deg,transparent,#000 200px,#000 calc(100% - 200px),transparent)}
+  #exhibits::after{inset:-120px -24px;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 180px,#000 calc(100% - 180px),transparent);
+            mask-image:linear-gradient(180deg,transparent,#000 180px,#000 calc(100% - 180px),transparent)}
+}
+</style>
+
 <script>
 /* ScrollStack (React Bits, vanilla): buried skill cards scale + dim as next card covers.
    Props: useWindowScroll, stackPosition max(15vh,96px), itemDistance 90, itemStackDistance 20,
