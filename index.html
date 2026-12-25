@@ -692,7 +692,8 @@ html.intro-pending h1.claim{visibility:hidden}
         <h3>QuadAgent — research that <em>checks itself</em></h3>
         <p class="ex-claim">Chatbots make up citations all the time. So I built one that can't: four agents — <b>planner, retriever, writer, critic</b> — and every claim has to quote its source and survive the critic before you see it.</p>
         <p>I benchmarked it against a normal single-model setup (23 of 50 questions done so far). It also has Google sign-in, topic watching, a public API, and I security-hardened the whole thing.</p>
-        <div class="conf"><div class="conf-lbl"><span>Unsupported claims: 35.4% → 7.9% (23/50 so far)</span><b>−78% relative</b></div><div class="bar"><i data-w="94"></i></div></div>
+        <div class="impact"><b>35.4% → 7.9%</b><span>unsupported claims · 23/50 benchmark</span></div>
+        <div class="conf"><div class="conf-lbl"><span>Unsupported-claim rate</span><b>−78% relative</b></div><div class="bar"><i data-w="94"></i></div></div>
         <p class="stack"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>React</span><span>TypeScript</span><span>Supabase</span></p>
         <div class="cites"><a href="https://quadagent.vercel.app" target="_blank" rel="noopener">Try it live ↗</a><a href="https://github.com/Ayan20241/quadagent" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
@@ -707,7 +708,8 @@ html.intro-pending h1.claim{visibility:hidden}
         <h3>Locora — events in your <em>neighbourhood</em></h3>
         <p class="ex-claim">Finding good local events is messy. Locora recommends events near you, lets you book and pay with Razorpay, chat with people, and gives organisers a proper dashboard.</p>
         <p>We built it at VecnaVerse with team Error 404! — Top 40 out of 700+ teams in 36 hours. After the hackathon we kept going: OTP login, refunds, an AI assistant.</p>
-        <div class="conf"><div class="conf-lbl"><span>Field position: Top 40 of 700+ teams</span><b>Top 6%</b></div><div class="bar"><i data-w="94"></i></div></div>
+        <div class="impact"><b>Top 40 / 700+</b><span>teams at VecnaVerse · built in 36 hours</span></div>
+        <div class="conf"><div class="conf-lbl"><span>Field position</span><b>Top 6%</b></div><div class="bar"><i data-w="94"></i></div></div>
         <p class="stack"><span>React</span><span>TypeScript</span><span>Node.js</span><span>Supabase</span><span>Razorpay</span></p>
         <div class="cites"><a href="https://locora-hyperlocal.vercel.app" target="_blank" rel="noopener">Try it live ↗</a><a href="https://github.com/Adeen469/ERROR_404_AYAN" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
@@ -722,7 +724,8 @@ html.intro-pending h1.claim{visibility:hidden}
         <h3>TourFlow AI — trips planned <em>by persona</em></h3>
         <p class="ex-claim">Planning a trip usually means 40 open tabs. TourFlow asks what kind of traveller you are and builds a day-by-day plan inside your budget.</p>
         <p>I recently rebuilt the whole frontend — green travel theme, boarding-pass cards, a dashboard with a journey timeline and budget gauge. Next.js + FastAPI, deploys itself on every push.</p>
-        <div class="conf"><div class="conf-lbl"><span>Seed destinations live</span><b>5 cities</b></div><div class="bar"><i data-w="72"></i></div></div>
+        <div class="impact"><b>5 cities</b><span>seed destinations live · day-by-day plans</span></div>
+        <div class="conf"><div class="conf-lbl"><span>Seed destinations</span><b>Live</b></div><div class="bar"><i data-w="72"></i></div></div>
         <p class="stack"><span>Next.js</span><span>FastAPI</span><span>Supabase</span><span>SQLAlchemy</span></p>
         <div class="cites"><a href="https://tourflow-frontend.vercel.app" target="_blank" rel="noopener">Try it live ↗</a><a href="https://github.com/Ayan20241/TRAVEL" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
@@ -2208,6 +2211,17 @@ section{padding:112px 0 36px;scroll-margin-top:96px}
 #ex-a::before{content:"01"}#ex-b::before{content:"02"}#ex-c::before{content:"03"}
 .ex-top,.ex-body{position:relative;z-index:1}
 @media(max-width:680px){.exhibit::before{top:52px;right:6px;font-size:6.2rem;color:rgba(18,59,54,.045)}}
+</style>
+<style>
+/* one-line impact stat per project */
+.impact{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:20px 0 4px;
+  padding:14px 0 12px;border-top:1px solid rgba(18,59,54,.18);border-bottom:1px solid rgba(18,59,54,.18)}
+.impact b{font-family:'Archivo','Inter',sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1;
+  font-size:clamp(1.65rem,3.4vw,2.35rem);color:#123B36;white-space:nowrap}
+.impact span{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:#3f5a54;line-height:1.6}
+.impact+.conf{margin-top:12px}
+@media(max-width:680px){.impact{gap:4px 10px;padding:12px 0 10px}.impact b{font-size:1.55rem}.impact span{font-size:9.5px}}
 </style>
 <script>
 /* navbar mobile menu */
