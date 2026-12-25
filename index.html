@@ -3330,5 +3330,28 @@ new IntersectionObserver(function(es){
 update();
 })();
 </script>
+<style>
+/* perf overhaul: paint-cheap final overrides (look kept, repaint removed) */
+/* navbar: solid translucent, no backdrop blur over scrolling content */
+.nav-inner{background:rgba(255,255,255,.94)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#topnav.scrolled .nav-inner{background:rgba(255,255,255,.97)!important}
+#navPanel{background:rgba(255,255,255,.98)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* no infinite shine sweep repaint */
+.nav-inner::after{animation:none!important;opacity:0}
+/* pulses: transform/opacity instead of box-shadow animation */
+.status-pill .pulse,.live-dot{animation:pulseCheap 1.8s ease-in-out infinite!important;box-shadow:0 0 0 3px rgba(30,107,90,.18)!important}
+@keyframes pulseCheap{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.65}}
+.log.active::before{animation:nodePulseCheap 1.8s ease-in-out infinite!important}
+@keyframes nodePulseCheap{0%,100%{transform:scale(1.22)}50%{transform:scale(1.42)}}
+/* will-change only where actively transformed */
+.scroll-stack-card{will-change:auto!important;transition:background .3s!important}
+#exhibits::before,#exhibits::after{will-change:auto!important}
+/* lighter card shadows (scroll repaint) */
+.scroll-stack-card{box-shadow:0 10px 28px -18px rgba(18,59,54,.35)!important}
+.exhibit,.log,.counter,.dossier{box-shadow:0 12px 30px -20px rgba(18,59,54,.35)}
+/* reveals: shorter, transform/opacity only */
+.reveal{transition:opacity .45s ease,transform .45s ease}
+.log.reveal{transition:opacity .55s ease,transform .55s cubic-bezier(.2,1.15,.3,1)!important}
+</style>
 </body>
 </html>
