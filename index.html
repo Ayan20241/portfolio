@@ -919,20 +919,20 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
     <div><p class="kicker">Journey</p><h2>How I got <em>here</em></h2>
     <p>The short version.</p></div>
   </div>
-  <div class="audit">
-    <article class="log reveal"><span class="entry-no"></span>
+  <div class="audit"><span class="audit-rail" aria-hidden="true"><i class="audit-fill"></i><i class="audit-dot"></i></span>
+    <article class="log reveal"><span class="entry-no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15c5-3.5 7-8.5 7-12-3.5 0-8.5 2-12 7l-3 7 7-3z"/><circle cx="14.5" cy="9.5" r="1.8"/><path d="M5 15c-1.5.5-2.5 2-3 4 2-.5 3.5-1.5 4-3"/></svg></span><span class="year-mark" aria-hidden="true">2025</span>
       <p class="when">2025 — now</p>
       <h3>Building my own products</h3>
       <p>Most of my learning happens here — building QuadAgent, Locora and TourFlow, breaking things, fixing them, and keeping everything running on free-tier infrastructure.</p>
       <p class="tags"><span>3 live systems</span><span>84 backend tests</span><span>CI eval gate</span></p>
     </article>
-    <article class="log reveal"><span class="entry-no"></span>
+    <article class="log reveal"><span class="entry-no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="m4 7 6-3 5 4 5-4"/></svg></span><span class="year-mark" aria-hidden="true">2025</span>
       <p class="when">Jun — Aug 2025 · LiveTech India, On-site, Thane</p>
       <h3>Data Science &amp; GenAI Intern</h3>
       <p>My first internship. Cleaned and analysed data with Python and Pandas, built Power BI dashboards, and got my first real taste of ML and NLP work.</p>
       <p class="tags"><span>Python</span><span>Pandas</span><span>Power BI</span><span>NLP</span></p>
     </article>
-    <article class="log reveal"><span class="entry-no"></span>
+    <article class="log reveal"><span class="entry-no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 10 5-10 5L2 9l10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg></span><span class="year-mark" aria-hidden="true">2023</span>
       <p class="when">2023 — 2029</p>
       <h3>Diploma, now B.Tech CSE at CSMU Panvel</h3>
       <p>Finished my diploma in Computer Engineering with 82.29%, now pursuing B.Tech CSE. College gave me the basics — projects taught me the rest.</p>
@@ -3184,6 +3184,106 @@ function leave(){
 document.documentElement.addEventListener("pointerleave",leave);
 addEventListener("blur",leave);
 document.addEventListener("visibilitychange",function(){last=0;wake();});
+})();
+</script>
+
+<style>
+/* ---------- Journey timeline: scroll-drawn line, glowing nodes ---------- */
+.audit{border-left:none!important;margin-left:26px;padding:8px 0 4px}
+.audit::before{display:none!important}
+.audit-rail{position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:99px;
+  background:linear-gradient(180deg,rgba(30,107,90,.10),rgba(30,107,90,.18),rgba(30,107,90,.10));z-index:0}
+.audit-fill{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:99px;
+  background:linear-gradient(180deg,#2E8B72,var(--accent) 45%,var(--accent-deep));
+  transform:scaleY(0);transform-origin:top;box-shadow:0 0 12px rgba(30,107,90,.45)}
+.audit-dot{position:absolute;left:50%;top:0;width:13px;height:13px;border-radius:50%;
+  background:#fff;border:3px solid var(--accent);box-shadow:0 0 0 5px rgba(30,107,90,.16),0 0 16px rgba(30,107,90,.65);
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+.audit.live .audit-dot{opacity:1}
+.log{margin:0 0 28px 56px;padding:30px 36px 30px!important;overflow:hidden;isolation:isolate;
+  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(228,238,234,.55))!important}
+.log:nth-of-type(odd){background:linear-gradient(225deg,rgba(255,255,255,.96),rgba(214,233,224,.65))!important}
+.log::before{left:-66px;top:36px;width:19px;height:19px;z-index:2;background:#fff;
+  border:3px solid rgba(30,107,90,.45);box-shadow:0 0 0 5px rgba(30,107,90,.10);
+  transition:transform .45s cubic-bezier(.2,1.8,.3,1),background .3s,border-color .3s,box-shadow .3s}
+.log::after{content:"";position:absolute;left:-56px;top:45px;width:56px;height:2px;z-index:1;
+  background:linear-gradient(90deg,rgba(30,107,90,.55),rgba(30,107,90,.12));transform-origin:left;
+  transition:transform .6s cubic-bezier(.2,1,.3,1)}
+.log.active::before{background:var(--accent);border-color:var(--accent-deep);transform:scale(1.22);
+  box-shadow:0 0 0 7px rgba(30,107,90,.16),0 0 20px rgba(30,107,90,.75);animation:nodePulse 1.8s ease-in-out infinite}
+.log.active{border-color:rgba(30,107,90,.42)!important}
+@keyframes nodePulse{0%,100%{box-shadow:0 0 0 6px rgba(30,107,90,.16),0 0 16px rgba(30,107,90,.6)}
+  50%{box-shadow:0 0 0 11px rgba(30,107,90,.07),0 0 26px rgba(30,107,90,.85)}}
+.log.reveal{opacity:0;transform:translateX(42px) translateY(10px) rotate(.4deg);
+  transition:opacity .75s ease,transform .75s cubic-bezier(.2,1.15,.3,1),box-shadow .35s,border-color .35s}
+.log.reveal:nth-of-type(2){transition-delay:.08s}.log.reveal:nth-of-type(3){transition-delay:.16s}
+.log.reveal.in{opacity:1;transform:none}
+.log.reveal.in:hover{transform:translateY(-6px);border-color:rgba(30,107,90,.45)!important;
+  box-shadow:0 28px 56px -22px rgba(18,59,54,.42),inset 0 1px 0 rgba(255,255,255,.95)!important}
+.log .when{display:inline-flex;align-items:center;gap:8px;background:var(--accent-deep);color:#fff!important;
+  border-radius:999px;padding:6px 14px;font-size:10.5px;letter-spacing:.16em;
+  box-shadow:0 10px 22px -12px rgba(18,59,54,.65)}
+.log .when::before{content:"";width:6px;height:6px;border-radius:50%;background:#7FB3A3;
+  box-shadow:0 0 8px rgba(127,179,163,.95)}
+.log h3{margin:16px 0 10px;max-width:88%}
+.log p{max-width:720px;position:relative;z-index:1}
+.log .tags{margin-top:16px;position:relative;z-index:1}
+.log .entry-no{right:26px;top:24px;width:46px;height:46px;display:grid;place-items:center;border-radius:15px;
+  color:var(--accent-deep);background:rgba(228,238,234,.9);border:1px solid rgba(30,107,90,.24);
+  box-shadow:0 12px 26px -16px rgba(18,59,54,.5);transition:transform .35s cubic-bezier(.2,1.4,.3,1),background .3s,color .3s}
+.log .entry-no svg{width:24px;height:24px}
+.log:hover .entry-no{transform:translateY(-3px) rotate(-4deg) scale(1.06);background:var(--accent-deep);color:#fff}
+.log .year-mark{position:absolute;right:8px;bottom:-26px;z-index:0;font-family:'Archivo',sans-serif;
+  font-size:118px;font-weight:800;letter-spacing:-.05em;line-height:1;color:transparent;
+  -webkit-text-stroke:1.5px rgba(30,107,90,.16);pointer-events:none;user-select:none}
+@media(max-width:680px){
+  .audit{margin-left:10px;padding:4px 0 2px}
+  .log{margin:0 0 20px 38px;padding:22px 20px!important}
+  .log::before{left:-48px;top:28px;width:16px;height:16px}
+  .log::after{left:-38px;top:35px;width:38px}
+  .log .when{font-size:9.5px;padding:5px 11px;letter-spacing:.12em;max-width:calc(100% - 54px);line-height:1.5}
+  .log h3{max-width:100%;margin-top:13px}
+  .log .entry-no{right:16px;top:16px;width:38px;height:38px;border-radius:12px}
+  .log .entry-no svg{width:20px;height:20px}
+  .log .year-mark{font-size:76px;bottom:-16px;right:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .log.reveal{opacity:1;transform:none;transition:none}
+  .log.active::before{animation:none}
+  .audit-fill{transform:scaleY(1)}
+  .audit-dot{display:none}
+}
+</style>
+<script>
+/* Journey timeline: scroll-drawn fill, travelling dot, active node */
+(function(){
+"use strict";
+var audit=document.querySelector(".audit");if(!audit)return;
+var fill=audit.querySelector(".audit-fill"),dot=audit.querySelector(".audit-dot"),
+    rail=audit.querySelector(".audit-rail"),logs=[].slice.call(audit.querySelectorAll(".log"));
+if(!fill||!dot||!rail)return;
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduce){logs.forEach(function(l){l.classList.add("active");});return;}
+var ticking=false;
+function update(){
+  ticking=false;
+  var r=audit.getBoundingClientRect(),vh=innerHeight||800;
+  var line=vh*0.55,total=Math.max(1,r.height-28);
+  var p=Math.min(1,Math.max(0,(line-r.top-14)/total));
+  fill.style.transform="scaleY("+p.toFixed(4)+")";
+  dot.style.transform="translate(-50%,-50%) translateY("+(p*total).toFixed(1)+"px)";
+  audit.classList.toggle("live",r.bottom>0&&r.top<vh);
+  var current=-1;
+  logs.forEach(function(l,i){
+    var nodeY=l.getBoundingClientRect().top+45;
+    if(nodeY<=line+30)current=i;
+  });
+  logs.forEach(function(l,i){l.classList.toggle("active",i===current);});
+}
+function queue(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
+addEventListener("scroll",queue,{passive:true});
+addEventListener("resize",queue,{passive:true});
+update();
 })();
 </script>
 </body>
