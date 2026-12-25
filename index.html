@@ -2685,6 +2685,24 @@ footer{border-top:1px solid var(--card-border)!important;color:var(--muted)!impo
     -webkit-mask-image:linear-gradient(180deg,transparent,#000 230px,#000 calc(100% - 230px),transparent);
             mask-image:linear-gradient(180deg,transparent,#000 230px,#000 calc(100% - 230px),transparent)}
 }
+/* about + footer glitch: fade in from experience, crossfade into each other */
+#notes,.glitch-zone{background:transparent}
+#notes{overflow:visible}
+#notes .letterGlitch{top:-170px;bottom:auto;height:calc(100% + 340px);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 320px,#000 calc(100% - 320px),transparent);
+          mask-image:linear-gradient(180deg,transparent,#000 320px,#000 calc(100% - 320px),transparent)}
+.glitch-zone{overflow:visible}
+.glitch-zone .letterGlitch{top:-190px;bottom:auto;height:calc(100% + 190px);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 340px,#000 calc(100% - 90px),transparent);
+          mask-image:linear-gradient(180deg,transparent,#000 340px,#000 calc(100% - 90px),transparent)}
+@media(max-width:680px){
+  #notes .letterGlitch{top:-120px;height:calc(100% + 240px);
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 220px,#000 calc(100% - 220px),transparent);
+            mask-image:linear-gradient(180deg,transparent,#000 220px,#000 calc(100% - 220px),transparent)}
+  .glitch-zone .letterGlitch{top:-130px;height:calc(100% + 130px);
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 240px,#000 calc(100% - 70px),transparent);
+            mask-image:linear-gradient(180deg,transparent,#000 240px,#000 calc(100% - 70px),transparent)}
+}
 </style>
 
 <script>
