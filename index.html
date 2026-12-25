@@ -1164,14 +1164,14 @@ measureSecs(); onScroll();
     stamp.classList.remove("slam"); void stamp.offsetWidth; stamp.classList.add("slam");
     if(navigator.vibrate) navigator.vibrate(12);
   }
-  stamp.addEventListener("click",replay);
-  stamp.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();replay();} });
+  if(stamp)stamp.addEventListener("click",replay);
+  if(stamp)stamp.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();replay();} });
 
   var dossier=document.querySelector(".dossier");
   if(dossier && !reduced){
-    var raf=null;
+    var raf=null,dr=null;
     function tilt(x,y){
-      var r=dossier.getBoundingClientRect();
+      var r=dr||(dr=dossier.getBoundingClientRect());
       var px=(x-r.left)/r.width-.5, py=(y-r.top)/r.height-.5;
       dossier.classList.add("tilting"); dossier.classList.remove("spring");
       if(raf)cancelAnimationFrame(raf);
@@ -1179,7 +1179,7 @@ measureSecs(); onScroll();
         dossier.style.transform="perspective(900px) rotateY("+(px*10)+"deg) rotateX("+(-py*8)+"deg) translateY(-4px)";
       });
     }
-    function spring(){ dossier.classList.remove("tilting"); dossier.classList.add("spring"); dossier.style.transform=""; }
+    function spring(){ dr=null; dossier.classList.remove("tilting"); dossier.classList.add("spring"); dossier.style.transform=""; }
     dossier.addEventListener("pointermove",function(e){ if(e.pointerType==="mouse"||e.buttons) tilt(e.clientX,e.clientY); });
     dossier.addEventListener("pointerdown",function(e){ tilt(e.clientX,e.clientY); });
     dossier.addEventListener("pointerup",spring);
