@@ -2382,5 +2382,29 @@ document.querySelectorAll(".nav-links a[data-sec]").forEach(function(a){
 if(window.__moveNavPill)window.__moveNavPill();
 })();
 </script>
+<style>
+/* navbar mobile: spring panel, staggered links, morphing hamburger */
+#navMenuBtn{transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .25s ease,border-color .25s ease}
+#navMenuBtn:active{transform:scale(.9)}
+#topnav.menu-open #navMenuBtn{background:var(--accent-tint);border-color:rgba(30,107,90,.35);transform:rotate(90deg)}
+#navMenuBtn span{transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .25s ease,width .3s ease}
+#navMenuBtn span:nth-child(2){width:13px}
+#topnav.menu-open #navMenuBtn span:nth-child(2){width:18px}
+@media(max-width:920px){
+  #navPanel{transform:translateY(-14px) scale(.97);transform-origin:top center;
+    transition:opacity .35s ease,transform .5s cubic-bezier(.34,1.4,.64,1)}
+  #topnav.menu-open #navPanel{transform:none}
+  #navPanel nav a{opacity:0;transform:translateX(-16px);
+    transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.4,.64,1),background .2s ease,color .2s ease}
+  #topnav.menu-open #navPanel nav a{opacity:1;transform:none}
+  #topnav.menu-open #navPanel nav a:nth-child(1){transition-delay:.05s}
+  #topnav.menu-open #navPanel nav a:nth-child(2){transition-delay:.11s}
+  #topnav.menu-open #navPanel nav a:nth-child(3){transition-delay:.17s}
+  #topnav.menu-open #navPanel nav a:nth-child(4){transition-delay:.23s}
+  #topnav.menu-open #navPanel nav a:nth-child(5){transition-delay:.29s}
+  #navPanel nav a:active{transform:scale(.98)}
+}
+@media(prefers-reduced-motion:reduce){#navMenuBtn,#navMenuBtn span,#navPanel,#navPanel nav a{transition:none!important}#navPanel nav a{opacity:1;transform:none}}
+</style>
 </body>
 </html>
