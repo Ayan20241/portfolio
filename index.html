@@ -1247,21 +1247,6 @@ measureSecs(); onScroll();
   },{threshold:.25});
   document.querySelectorAll(".sec-head,.audit").forEach(function(el){ io2.observe(el); });
 
-  var spec=document.querySelector(".spec"), dots=document.getElementById("specDots");
-  if(spec&&dots){
-    var rows=spec.querySelectorAll(".spec-row");
-    rows.forEach(function(_,i){ var d=document.createElement("i"); if(!i)d.className="on"; dots.appendChild(d); });
-    var ticking=false;
-    spec.addEventListener("scroll",function(){
-      if(ticking)return; ticking=true;
-      requestAnimationFrame(function(){
-        var idx=Math.round(spec.scrollLeft/(spec.scrollWidth/rows.length));
-        idx=Math.max(0,Math.min(rows.length-1,idx));
-        dots.querySelectorAll("i").forEach(function(d,i){ d.classList.toggle("on",i===idx); });
-        ticking=false;
-      });
-    },{passive:true});
-  }
 
   /* suppress screenshot tap-open right after an exhibit swipe */
   var lastSwipe=0;
@@ -2451,5 +2436,46 @@ document.querySelectorAll(".dossier,.stamp,.awards,.sec-head,.status-pill,.glitc
   .scroll-stack-card__shade{display:none}
 }
 </style>
+
+<script>
+/* ScrollStack (React Bits, vanilla): buried skill cards scale + dim as next card covers.
+   Props: useWindowScroll, stackPosition max(15vh,96px), itemDistance 90, itemStackDistance 20,
+   itemScale .04, baseScale .85, dimAmount .18, holdDistance 160. No wheel hijack, no snap. */
+(function(){"use strict";
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var root=document.querySelector(".scroll-stack");if(!root)return;
+var slots=[].slice.call(root.querySelectorAll("[data-stack-slot]"));
+var cards=slots.map(function(sl){return sl.firstElementChild;});
+var frame=0,lastT="",lastD="";
+function update(){
+  frame=0;
+  var tops=slots.map(function(sl){return sl.getBoundingClientRect().top;});
+  var heights=slots.map(function(sl){return sl.offsetHeight;});
+  var pin0=parseFloat(getComputedStyle(slots[0]).top)||96;
+  var offset=slots.length>1?Math.max(0,(parseFloat(getComputedStyle(slots[1]).top)||pin0)-pin0):20;
+  var depths=slots.map(function(){return 0;});
+  for(var j=1;j<slots.length;j++){
+    var pinBefore=pin0+(j-1)*offset;
+    var start=pinBefore+heights[j-1];
+    var span=Math.max(1,start-pinBefore-offset);
+    var cover=Math.min(1,Math.max(0,(start-tops[j])/span));
+    for(var i=0;i<j;i++)depths[i]+=cover;
+  }
+  cards.forEach(function(card,i){
+    var d=depths[i];
+    var scale=Math.max(.85,1-d*.04);
+    var dim=1-Math.pow(1-.18,d);
+    var t=d<.0005?"":"scale("+scale.toFixed(4)+")";
+    if(card._st!==t){card._st=t;card.style.transform=t;}
+    var dv=dim.toFixed(3);
+    if(card._sd!==dv){card._sd=dv;card.style.setProperty("--scroll-stack-dim",dv);}
+  });
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(update);}
+addEventListener("scroll",schedule,{passive:true});
+addEventListener("resize",schedule,{passive:true});
+update();
+})();
+</script>
 </body>
 </html>
