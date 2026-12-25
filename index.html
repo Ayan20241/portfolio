@@ -2444,20 +2444,21 @@ document.querySelectorAll(".dossier,.stamp,.awards,.sec-head,.status-pill,.glitc
 </script>
 <style>
 /* cursor B: native cursor + forest-green ring, instant 1:1 */
-#cursorRing{position:fixed;left:0;top:0;width:34px;height:34px;box-sizing:border-box;border:1.5px solid #1E6B5A;border-radius:50%;background:rgba(30,107,90,.06);z-index:9999;pointer-events:none;opacity:0;transform-origin:50% 50%;transition:scale .16s ease,opacity .12s ease,background .16s ease,border-color .16s ease}
+#cursorRing{position:fixed;left:0;top:0;width:34px;height:34px;z-index:9999;pointer-events:none;opacity:0;transition:opacity .12s ease}
+#cursorRing .cursorRingInner{position:absolute;inset:0;box-sizing:border-box;border:1.5px solid #1E6B5A;border-radius:50%;background:rgba(30,107,90,.06);transform:scale(1);transform-origin:50% 50%;transition:transform .16s ease,background .16s ease,border-color .16s ease}
 #cursorRing.on{opacity:1}
-#cursorRing.hovering{scale:1.35;background:rgba(30,107,90,.10)}
-#cursorRing.down{scale:.8}
-#cursorRing.hovering.down{scale:1.05}
+#cursorRing.hovering .cursorRingInner{transform:scale(1.35);background:rgba(30,107,90,.10)}
+#cursorRing.down .cursorRingInner{transform:scale(.8)}
+#cursorRing.hovering.down .cursorRingInner{transform:scale(1.05)}
 @media(pointer:coarse){#cursorRing{display:none}}
-@media(prefers-reduced-motion:reduce){#cursorRing{transition:opacity .12s ease}}
+@media(prefers-reduced-motion:reduce){#cursorRing .cursorRingInner{transition:background .16s ease,border-color .16s ease}}
 </style>
 <script>
 /* Native cursor stays visible; ring centred on pointer, synchronous, no lerp */
 (function(){
 "use strict";
 if(!matchMedia("(pointer:fine)").matches)return;
-var ring=document.createElement("div");ring.id="cursorRing";ring.setAttribute("aria-hidden","true");document.body.appendChild(ring);
+var ring=document.createElement("div");ring.id="cursorRing";ring.setAttribute("aria-hidden","true");var ringInner=document.createElement("div");ringInner.className="cursorRingInner";ring.appendChild(ringInner);document.body.appendChild(ring);
 var lastTarget=null;
 addEventListener("pointermove",function(e){
   if(e.pointerType&&e.pointerType!=="mouse")return;
