@@ -2346,5 +2346,41 @@ update();
 @media(max-width:920px){#topnav.scrolled{width:calc(100% - 24px)}}
 @media(prefers-reduced-motion:reduce){.nav-inner{animation:none}.nav-inner::before{animation:none}#topnav{transition:none}}
 </style>
+<style>
+/* navbar link roll, spring pill, resume shine, avatar ring */
+.nav-pill{transition:left .55s cubic-bezier(.34,1.45,.64,1),width .55s cubic-bezier(.34,1.45,.64,1),opacity .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1);
+  background:linear-gradient(135deg,rgba(228,238,234,.95),rgba(169,205,184,.55));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 14px rgba(30,107,90,.14)}
+.nav-links:hover .nav-pill{transform:scale(1.05)}
+.nav-links a{transition:color .2s ease,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.nav-links a:hover{transform:translateY(-1.5px)}
+.nav-links a:active{transform:translateY(0) scale(.96)}
+.nav-roll{display:block;overflow:hidden;height:1.25em;line-height:1.25em}
+.nav-roll i{display:block;font-style:normal;transition:transform .45s cubic-bezier(.65,0,.25,1)}
+.nav-links a:hover .nav-roll i,.nav-links a:focus-visible .nav-roll i{transform:translateY(-1.25em)}
+.nav-resume{position:relative;overflow:hidden;transition:background .25s ease,transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease}
+.nav-resume::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);
+  transition:left .6s ease}
+.nav-resume:hover{transform:translateY(-2px) scale(1.03)}
+.nav-resume:hover::after{left:130%}
+.nav-resume span{transition:transform .35s cubic-bezier(.34,1.8,.64,1)}
+.nav-resume:hover span{transform:translate(2px,-2px) rotate(8deg)}
+.nav-avatar{box-shadow:0 0 0 0 rgba(30,107,90,.35);animation:avatarRing 3.2s ease-out infinite}
+@keyframes avatarRing{0%{box-shadow:0 0 0 0 rgba(30,107,90,.32)}55%{box-shadow:0 0 0 6px rgba(30,107,90,0)}100%{box-shadow:0 0 0 0 rgba(30,107,90,0)}}
+.nav-brand:hover .nav-name{color:var(--accent-deep)}
+.nav-name{transition:color .25s ease}
+@media(prefers-reduced-motion:reduce){.nav-pill,.nav-links a,.nav-roll i,.nav-resume,.nav-resume::after,.nav-resume span{transition:none}.nav-avatar{animation:none}}
+</style>
+<script>
+/* navbar link text-roll: duplicate label for hover roll (decorative copy hidden from AT) */
+(function(){"use strict";
+document.querySelectorAll(".nav-links a[data-sec]").forEach(function(a){
+  var t=a.textContent.trim();
+  a.innerHTML='<span class="nav-roll"><i>'+t+'</i><i aria-hidden="true">'+t+'</i></span>';
+});
+if(window.__moveNavPill)window.__moveNavPill();
+})();
+</script>
 </body>
 </html>
