@@ -2572,7 +2572,7 @@ footer{border-top:1px solid var(--card-border)!important;color:var(--muted)!impo
     radial-gradient(44% 30% at 30% 96%, rgba(127,179,163,.26), rgba(127,179,163,0) 72%),
     radial-gradient(36% 24% at 94% 92%, rgba(30,107,90,.16),  rgba(30,107,90,0) 70%),
     linear-gradient(180deg, rgba(228,238,234,.55), rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, rgba(228,238,234,.5));
-  animation:auroraDrift 26s ease-in-out infinite alternate;
+  animation:none; /* static aurora */
 }
 #exhibits::after{
   inset:-40px;
@@ -3294,6 +3294,15 @@ update();
 /* reveals: shorter, transform/opacity only */
 .reveal{transition:opacity .45s ease,transform .45s ease}
 .log.reveal{transition:opacity .55s ease,transform .55s cubic-bezier(.2,1.15,.3,1)!important}
+</style>
+<style>
+/* drastic perf: near-zero idle — all infinite CSS animation static */
+.status-pill .pulse,.live-dot,.log.active::before,.scroll-hint span,.stamp,.sec-num,
+.awards span,.status-pill,#rail .rail-status i,.ring.r1,.ring.r2,.orbit-dot,
+.lav-wrap .ring.r1,.lav-wrap .ring.r2,.lwm,.lscan,.nav-inner::before,.nav-inner::after,
+.nav-avatar,#shotFloat.show .panel,.dossier{animation:none!important}
+.dossier{animation:riseIn .6s ease both!important}
+h1.claim .caret{animation:none!important;opacity:1}
 </style>
 </body>
 </html>
