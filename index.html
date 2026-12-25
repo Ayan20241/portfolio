@@ -2373,9 +2373,9 @@ update();
 .nav-links a{transition:color .2s ease,transform .35s cubic-bezier(.34,1.56,.64,1)}
 .nav-links a:hover{transform:translateY(-1.5px)}
 .nav-links a:active{transform:translateY(0) scale(.96)}
-.nav-roll{display:block;overflow:hidden;height:1.25em;line-height:1.25em}
-.nav-roll i{display:block;font-style:normal;transition:transform .45s cubic-bezier(.65,0,.25,1)}
-.nav-links a:hover .nav-roll i,.nav-links a:focus-visible .nav-roll i{transform:translateY(-1.25em)}
+.nav-roll{display:block;line-height:1.25em}
+.nav-roll i{display:block;font-style:normal}
+.nav-links a:hover .nav-roll i,.nav-links a:focus-visible .nav-roll i{color:var(--accent-deep)}
 .nav-resume{position:relative;overflow:hidden;transition:background .25s ease,transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease}
 .nav-resume::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
   background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);
@@ -2391,11 +2391,11 @@ update();
 @media(prefers-reduced-motion:reduce){.nav-pill,.nav-links a,.nav-roll i,.nav-resume,.nav-resume::after,.nav-resume span{transition:none}.nav-avatar{animation:none}}
 </style>
 <script>
-/* navbar link text-roll: duplicate label for hover roll (decorative copy hidden from AT) */
+/* navbar link label wrap (single label; roll removed, it garbled mid-hover) */
 (function(){"use strict";
 document.querySelectorAll(".nav-links a[data-sec]").forEach(function(a){
   var t=a.textContent.trim();
-  a.innerHTML='<span class="nav-roll"><i>'+t+'</i><i aria-hidden="true">'+t+'</i></span>';
+  a.innerHTML='<span class="nav-roll"><i>'+t+'</i></span>';
 });
 if(window.__moveNavPill)window.__moveNavPill();
 })();
