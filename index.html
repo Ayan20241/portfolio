@@ -997,13 +997,6 @@ a,button,.ex-shot{-webkit-tap-highlight-color:transparent}
 </div>
 </main>
 <button id="toTop" aria-label="Back to top">↑</button>
-<nav id="dock" aria-label="Sections">
-  <a href="#exhibits" data-sec="exhibits"><b>01</b>Projects</a>
-  <a href="#instruments" data-sec="instruments"><b>02</b>Skills</a>
-  <a href="#audit" data-sec="audit"><b>03</b>Journey</a>
-  <a href="#notes" data-sec="notes"><b>04</b>About</a>
-  <a href="Ayan_Ansari_Resume.pdf" target="_blank" rel="noopener"><b>↗</b>Resume</a>
-</nav>
 <div id="shotFloat" aria-hidden="true"><div class="panel" role="dialog" aria-label="Full landing page view"><div class="grab" aria-hidden="true"></div>
 <img id="shotFloatImg" src="" alt="Full landing page screenshot">
 <div class="cap"><span id="shotFloatCap"></span><button class="close" id="shotFloatClose" type="button">Close ✕</button></div>
@@ -1085,14 +1078,13 @@ document.querySelectorAll(".ticks").forEach(function(t){
 });
 
 /* verification progress + scrollspy */
-var vfill=document.getElementById("vfill"), vpct=document.getElementById("vpct");
 var secs=["exhibits","instruments","audit","notes"].map(function(id){return document.getElementById(id);});
-var navLinks=document.querySelectorAll("#rail nav a");
+var navLinks=document.querySelectorAll("#topnav a[data-sec]");
+var topnav=document.getElementById("topnav");
 function onScroll(){
-  var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
-  var p=max>0?Math.round(h.scrollTop/max*100):0;
-  if(vfill)vfill.style.width=p+"%"; if(vpct)vpct.textContent=p+"%";
-  var current=null;
+  var h=document.documentElement;
+  if(topnav)topnav.classList.toggle("scrolled",h.scrollTop>24);
+  var current="top";
   secs.forEach(function(s){ if(s && s.getBoundingClientRect().top<innerHeight*.45) current=s.id; });
   navLinks.forEach(function(a){ a.classList.toggle("active", a.dataset.sec===current); });
 }
@@ -1142,21 +1134,17 @@ addEventListener("scroll",onScroll,{passive:true}); onScroll();
 })();
 
 
-/* mobile dock scrollspy + top progress + touch ripple */
+/* top progress + touch ripple */
 (function(){
-  var dockLinks=document.querySelectorAll("#dock a[data-sec]");
   var mprog=document.getElementById("mprog");
   function sync(){
     var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
     var p=max>0?h.scrollTop/max*100:0;
     if(mprog)mprog.style.width=p+"%";
-    var current=null;
-    secs.forEach(function(s){ if(s && s.getBoundingClientRect().top<innerHeight*.45) current=s.id; });
-    dockLinks.forEach(function(a){ a.classList.toggle("active", a.dataset.sec===current); });
   }
   addEventListener("scroll",sync,{passive:true}); sync();
   if(reduced) return;
-  document.querySelectorAll(".ev-chip,.cites a,.foot-links a,#dock a,.ex-shot").forEach(function(el){
+  document.querySelectorAll(".ev-chip,.cites a,.foot-links a,.ex-shot").forEach(function(el){
     el.classList.add("pressable");
     el.addEventListener("pointerdown",function(e){
       var r=el.getBoundingClientRect(), d=Math.max(r.width,r.height);
@@ -1800,7 +1788,7 @@ addEventListener("scroll",function(){
   if(top)top.classList.toggle("show",h.scrollTop>700);
 },{passive:true});
 if(top)top.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"});if(navigator.vibrate)navigator.vibrate(10);});
-document.querySelectorAll("#dock a,.skill-chip,.cites a").forEach(function(a){
+document.querySelectorAll("#topnav a,.skill-chip,.cites a").forEach(function(a){
   a.addEventListener("click",function(){if(navigator.vibrate)navigator.vibrate(8);});
 });
 /* swipe left/right on hero jumps to projects / about */
@@ -1854,21 +1842,6 @@ document.querySelectorAll(".awards span,.tags span").forEach(function(a){
     if(navigator.vibrate)navigator.vibrate(8);
   });
 });
-var dock=document.getElementById("dock"),dx0=null;
-if(dock){
-  dock.addEventListener("touchstart",function(e){dx0=e.touches[0].clientX;},{passive:true});
-  dock.addEventListener("touchend",function(e){
-    if(dx0===null)return;
-    var dx=e.changedTouches[0].clientX-dx0;dx0=null;
-    if(Math.abs(dx)<60)return;
-    var secs=["exhibits","instruments","audit","notes"],cur=0;
-    secs.forEach(function(id,i){var el=document.getElementById(id);
-      if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=i;});
-    var next=Math.max(0,Math.min(3,cur+(dx<0?1:-1)));
-    document.getElementById(secs[next]).scrollIntoView({behavior:"smooth"});
-    if(navigator.vibrate)navigator.vibrate(12);
-  },{passive:true});
-}
 })();
 </script>
 <style>
@@ -2186,7 +2159,7 @@ section{padding:112px 0 36px;scroll-margin-top:76px}
   .nav-name small{display:none}
   .nav-avatar{width:38px;height:38px}
   .nav-resume{min-height:46px;padding:10px 18px}
-  #navPanel{display:block;position:absolute;top:100%;left:12px;right:12px;margin-top:8px;background:rgba(255,255,255,.98);
+  #navPanel{display:block;position:absolute;top:100%;left:12px;right:12px;margin-top:8px;background:#fff;
     border:1px solid rgba(18,59,54,.18);border-radius:18px;box-shadow:0 24px 54px rgba(18,59,54,.16);padding:10px;
     opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
   #navPanel[hidden]{display:none}
@@ -2213,5 +2186,31 @@ section{padding:112px 0 36px;scroll-margin-top:76px}
 }
 @media(prefers-reduced-motion:reduce){#topnav,.nav-inner,#navPanel,#navMenuBtn span{transition:none}}
 </style>
+
+<style>
+/* navbar is primary on mobile too: no bottom dock */
+#dock{display:none!important}
+@media(max-width:680px){body{padding-bottom:0}#toTop{bottom:22px}}
+</style>
+<script>
+/* navbar mobile menu */
+(function(){
+"use strict";
+var nav=document.getElementById("topnav"),btn=document.getElementById("navMenuBtn"),panel=document.getElementById("navPanel");
+if(!nav||!btn||!panel)return;
+function setOpen(open){
+  nav.classList.toggle("menu-open",open);
+  btn.setAttribute("aria-expanded",open?"true":"false");
+  btn.setAttribute("aria-label",open?"Close menu":"Open menu");
+  if(open){panel.hidden=false;}
+  else{setTimeout(function(){if(!nav.classList.contains("menu-open"))panel.hidden=true;},260);}
+}
+btn.addEventListener("click",function(e){e.stopPropagation();setOpen(!nav.classList.contains("menu-open"));});
+panel.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setOpen(false);});});
+document.addEventListener("click",function(e){if(nav.classList.contains("menu-open")&&!nav.contains(e.target))setOpen(false);});
+addEventListener("keydown",function(e){if(e.key==="Escape"&&nav.classList.contains("menu-open")){setOpen(false);btn.focus();}});
+addEventListener("resize",function(){if(innerWidth>920&&nav.classList.contains("menu-open"))setOpen(false);});
+})();
+</script>
 </body>
 </html>
