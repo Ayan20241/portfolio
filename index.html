@@ -1328,11 +1328,11 @@ function draw(){
     var cell=cells[r*cols+c], x=c*CW+CW/2, y=r*CH+CH/2;
     var flow=0.5+0.5*Math.sin(x*0.006+clock*0.5)*Math.cos(y*0.008-clock*0.35);
     if(cell.heat>0.02){
-      ctx.fillStyle=cell.color?"rgba(125,150,138,"+Math.min(1,cell.heat).toFixed(2)+")":"rgba(0,0,0,"+Math.min(1,cell.heat).toFixed(2)+")";
+      ctx.fillStyle=cell.color?"rgba(125,150,138,"+Math.min(1,cell.heat).toFixed(2)+")":"rgba(72,102,90,"+Math.min(1,cell.heat).toFixed(2)+")";
       ctx.fillText(cell.ch,x,y);
     } else if(cell.show){
       var a=0.34*(0.35+0.65*flow);
-      ctx.fillStyle="rgba(0,0,0,"+Math.min(0.7,a).toFixed(3)+")";
+      ctx.fillStyle="rgba(72,102,90,"+Math.min(0.7,a).toFixed(3)+")";
       ctx.fillText(cell.ch,x,y);
     }
   }
@@ -1839,8 +1839,8 @@ canvas{will-change:auto}
 </style>
 
 <style>
-/* letterglitch visible again */
-.letterGlitch{opacity:1}
+/* letterglitch visible again, lightened for text readability */
+.letterGlitch{opacity:.65}
 </style>
 
 <style>
@@ -1850,7 +1850,7 @@ canvas{will-change:auto}
 .foot-links a:hover{transform:translateY(-6px) scale(1.5) !important;color:#000;background:#fff;border-radius:999px;padding-left:10px;padding-right:10px}
 .foot-links a:hover::after{transform:scaleX(1);transform-origin:left}
 /* About glitch a bit lighter */
-#notes .letterGlitch{opacity:.65}
+#notes .letterGlitch{opacity:.42}
 /* footer text legibility over glitch background */
 .glitch-zone footer{position:relative;z-index:5}
 .glitch-zone footer .foot span{color:#000;font-weight:700;font-size:12.5px;letter-spacing:.12em;background:#fff;padding:8px 16px;border:1px solid #000;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
