@@ -2266,10 +2266,13 @@ addEventListener("resize",function(){if(innerWidth>920&&nav.classList.contains("
 "use strict";
 var wrap=document.querySelector(".nav-links"),pill=wrap&&wrap.querySelector(".nav-pill");
 if(!wrap||!pill)return;
-var links=[].slice.call(wrap.querySelectorAll("a[data-sec]")),hovered=null;
+var links=[].slice.call(wrap.querySelectorAll("a[data-sec]")),hovered=null,pos=[];
+function measure(){pos=links.map(function(a){return{x:a.offsetLeft,w:a.offsetWidth};});}
 function moveTo(a){
-  if(!a||!a.offsetWidth)return;
-  pill.style.left=a.offsetLeft+"px";pill.style.width=a.offsetWidth+"px";
+  var i=links.indexOf(a); if(i<0)return;
+  if(!pos.length)measure();
+  var m=pos[i]; if(!m||!m.w)return;
+  pill.style.transform="translateX("+m.x+"px) scaleX("+(m.w/100)+")";
   wrap.classList.add("pill-ready");
 }
 function rest(){moveTo(hovered||wrap.querySelector("a.active")||links[0]);}
@@ -2280,8 +2283,8 @@ links.forEach(function(a){
   a.addEventListener("blur",function(){hovered=null;rest();});
 });
 wrap.addEventListener("mouseleave",function(){hovered=null;rest();});
-addEventListener("resize",rest);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rest);
+var rzt=0;addEventListener("resize",function(){clearTimeout(rzt);rzt=setTimeout(function(){measure();rest();},120);},{passive:true});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();rest();});
 rest();
 })();
 </script>
@@ -2405,6 +2408,39 @@ if(window.__moveNavPill)window.__moveNavPill();
   #navPanel nav a:active{transform:scale(.98)}
 }
 @media(prefers-reduced-motion:reduce){#navMenuBtn,#navMenuBtn span,#navPanel,#navPanel nav a{transition:none!important}#navPanel nav a{opacity:1;transform:none}}
+</style>
+<style>
+/* perf: cheap navbar — compositor-only animation, light glass */
+#topnav{transition:transform .45s cubic-bezier(.34,1.3,.64,1)}
+#topnav.scrolled{width:min(1120px,calc(100% - 32px));transform:translateX(-50%) scale(.985)}
+.nav-inner{overflow:hidden;background:rgba(255,255,255,.82);
+  backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);
+  box-shadow:0 10px 30px rgba(18,59,54,.10),inset 0 1px 0 rgba(255,255,255,.9);
+  transition:background .3s ease,box-shadow .3s ease}
+#topnav.scrolled .nav-inner{height:var(--nav-h);background:rgba(255,255,255,.92);
+  box-shadow:0 14px 36px rgba(18,59,54,.15),inset 0 1px 0 rgba(255,255,255,.95)}
+/* static gradient ring (was per-frame conic repaint) + transform shine sweep */
+.nav-inner::before{animation:none;opacity:.85;
+  background:linear-gradient(100deg,rgba(30,107,90,.55),transparent 30%,transparent 62%,rgba(46,139,114,.5))}
+.nav-inner::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;z-index:2;
+  background:linear-gradient(105deg,transparent,rgba(30,107,90,.10),transparent);
+  transform:translateX(-160%) skewX(-18deg);animation:navShine 7s ease-in-out infinite}
+@keyframes navShine{0%,55%{transform:translateX(-160%) skewX(-18deg)}85%,100%{transform:translateX(340%) skewX(-18deg)}}
+#topnav a:focus-visible,#navMenuBtn:focus-visible{outline-offset:-2px}
+/* sliding pill: transform only, fixed base width scaled by JS */
+.nav-pill{left:0;width:100px;transform-origin:0 50%;
+  transition:transform .5s cubic-bezier(.34,1.45,.64,1),opacity .25s ease}
+.nav-links:hover .nav-pill{transform:none}
+.nav-avatar{animation:none;box-shadow:0 0 0 2px rgba(30,107,90,.18)}
+.nav-resume::after{left:0;transform:translateX(-170%) skewX(-20deg);transition:transform .6s ease}
+.nav-resume:hover::after{transform:translateX(340%) skewX(-20deg)}
+#scrollProgress i{will-change:auto;box-shadow:0 0 6px rgba(30,107,90,.45)}
+@media(max-width:920px){
+  #topnav.scrolled{width:calc(100% - 24px)}
+  #navPanel{background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+}
+@media(prefers-reduced-motion:reduce){.nav-inner::after{animation:none}#topnav{transition:none}}
 </style>
 </body>
 </html>
