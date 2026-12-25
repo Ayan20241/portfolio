@@ -315,9 +315,9 @@ body.loading{overflow:hidden}
 
 
 /* ---------- square cursor ---------- */
-#sqCursor{position:fixed;left:0;top:0;width:11px;height:11px;background:#000;z-index:9999;pointer-events:none;opacity:0;transform-origin:50% 50%;transition:scale .14s ease,background .14s,border-color .14s,border-radius .14s,opacity .12s}
+#sqCursor{position:fixed;left:0;top:0;width:14px;height:14px;box-sizing:border-box;background:#123B36;border:1.5px solid #1E6B5A;box-shadow:0 0 0 1.5px #fff,0 2px 9px rgba(18,59,54,.45);z-index:9999;pointer-events:none;opacity:0;transform-origin:50% 50%;transition:scale .14s ease,background .14s,border-color .14s,border-radius .14s,opacity .12s,box-shadow .14s}
 #sqCursor.on{opacity:1}
-#sqCursor.hovering{background:rgba(0,0,0,.06);border:1.5px solid #000;border-radius:8px}
+#sqCursor.hovering{background:rgba(30,107,90,.10);border:1.5px solid #1E6B5A;border-radius:7px;box-shadow:0 0 0 1.5px #fff,0 3px 12px rgba(18,59,54,.35)}
 @media(pointer:fine){html,body,body *{cursor:none!important}}
 @media(pointer:coarse){#sqCursor{display:none}}
 
@@ -2460,7 +2460,7 @@ if(window.__moveNavPill)window.__moveNavPill();
 <style>
 /* perf: cursor scales via transform, no width/height layout; trim will-change */
 #sqCursor{transition:scale .14s ease,background .14s,border-radius .14s}
-#sqCursor.hovering{width:11px;height:11px;scale:1.9}
+#sqCursor.hovering{width:14px;height:14px;scale:1.75}
 #sqCursor.down{scale:.7}
 .dossier,.shot-frame img{will-change:auto}
 .anim-paused,.anim-paused *{animation-play-state:paused!important}
