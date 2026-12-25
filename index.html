@@ -2464,8 +2464,8 @@ if(window.__moveNavPill)window.__moveNavPill();
 </style>
 <style>
 /* perf: cursor scales via transform, no width/height layout; trim will-change */
-#sqCursor{transition:transform .14s ease,background .14s,border-radius .14s}
-#sqCursor.hovering{width:11px;height:11px;scale:2.6}
+#sqCursor{transition:scale .14s ease,background .14s,border-radius .14s}
+#sqCursor.hovering{width:11px;height:11px;scale:1.9}
 #sqCursor.down{scale:.7}
 .dossier,.shot-frame img{will-change:auto}
 .anim-paused,.anim-paused *{animation-play-state:paused!important}
