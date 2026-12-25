@@ -1569,7 +1569,7 @@ resize();
 </script>
 
 <script>
-/* Elegant section backgrounds: orbits (projects), silk waves (skills), light threads (experience) */
+/* Elegant section backgrounds: silk waves (skills), light threads (experience). Projects uses CSS aurora below. */
 (function(){
 "use strict";
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -1640,7 +1640,6 @@ function setup(id,mode){
   }
   new IntersectionObserver(function(es){visible=es.some(function(e){return e.isIntersecting;});if(visible&&!raf)raf=requestAnimationFrame(draw);}).observe(sec);
 }
-setup("exhibits","orbits");
 setup("instruments","waves");
 setup("audit","threads");
 })();
@@ -2466,7 +2465,7 @@ if(!("IntersectionObserver" in window))return;
 var io=new IntersectionObserver(function(es){
   es.forEach(function(e){e.target.classList.toggle("anim-paused",!e.isIntersecting);});
 },{rootMargin:"80px"});
-document.querySelectorAll(".dossier,.stamp,.awards,.sec-head,.status-pill,.glitch-zone").forEach(function(el){io.observe(el);});
+document.querySelectorAll("#exhibits,.dossier,.stamp,.awards,.sec-head,.status-pill,.glitch-zone").forEach(function(el){io.observe(el);});
 })();
 </script>
 
@@ -2594,6 +2593,57 @@ footer{border-top:1px solid var(--card-border)!important;color:var(--muted)!impo
 .margin-note a{display:inline-block;color:#fff!important;background:var(--accent-deep,#123B36);border-radius:999px;padding:3px 12px;margin-left:4px;font-weight:700;font-size:12px;text-decoration:none!important;transition:background .2s,transform .2s}
 .margin-note a:hover{background:var(--accent,#1E6B5A);transform:translateY(-1px)}
 @media(max-width:680px){.margin-note{font-size:13px!important;padding:14px 16px!important;border-radius:16px!important;margin-bottom:12px!important}}
+</style>
+
+
+<style>
+/* ---------- projects background: light aurora + dotted grid + contour rings ----------
+   CSS-only, transform/opacity animation, edge-to-edge incl. corners, cards stay readable. */
+#exhibits{isolation:isolate}
+#exhibits::before,#exhibits::after{content:"";position:absolute;pointer-events:none;z-index:0}
+#exhibits::before{
+  inset:-18% -12%;
+  background:
+    radial-gradient(42% 30% at 12% 8%,  rgba(127,179,163,.34), rgba(127,179,163,0) 70%),
+    radial-gradient(38% 26% at 88% 14%, rgba(30,107,90,.20),  rgba(30,107,90,0) 70%),
+    radial-gradient(46% 30% at 78% 52%, rgba(169,205,184,.30), rgba(169,205,184,0) 72%),
+    radial-gradient(40% 28% at 8% 68%,  rgba(94,156,134,.22), rgba(94,156,134,0) 70%),
+    radial-gradient(44% 30% at 30% 96%, rgba(127,179,163,.26), rgba(127,179,163,0) 72%),
+    radial-gradient(36% 24% at 94% 92%, rgba(30,107,90,.16),  rgba(30,107,90,0) 70%),
+    linear-gradient(180deg, rgba(228,238,234,.55), rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, rgba(228,238,234,.5));
+  animation:auroraDrift 26s ease-in-out infinite alternate;
+  will-change:transform;
+}
+#exhibits::after{
+  inset:-40px;
+  background:
+    radial-gradient(rgba(18,59,54,.15) 1px, rgba(18,59,54,0) 1.5px),
+    repeating-radial-gradient(circle at 92% 4%,  rgba(30,107,90,0) 0 52px, rgba(30,107,90,.09) 52px 53px, rgba(30,107,90,0) 53px 104px),
+    repeating-radial-gradient(circle at 4% 98%,  rgba(30,107,90,0) 0 52px, rgba(30,107,90,.08) 52px 53px, rgba(30,107,90,0) 53px 104px);
+  background-size:28px 28px,auto,auto;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);
+          mask-image:linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);
+  opacity:.55;
+  animation:auroraGrid 34s linear infinite alternate;
+  will-change:transform;
+}
+@keyframes auroraDrift{
+  from{transform:translate3d(-2.5%,-1.5%,0) scale(1)}
+  50% {transform:translate3d(1.5%,1%,0) scale(1.06)}
+  to  {transform:translate3d(3%,2.5%,0) scale(1.03)}
+}
+@keyframes auroraGrid{
+  from{transform:translate3d(0,0,0)}
+  to  {transform:translate3d(28px,28px,0)}
+}
+#exhibits.anim-paused::before,#exhibits.anim-paused::after{animation-play-state:paused}
+@media(max-width:680px){
+  #exhibits::before{opacity:.75}
+  #exhibits::after{opacity:.38;background-size:24px 24px,auto,auto}
+}
+@media(prefers-reduced-motion:reduce){
+  #exhibits::before,#exhibits::after{animation:none;will-change:auto}
+}
 </style>
 
 <script>
