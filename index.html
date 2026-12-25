@@ -2442,5 +2442,37 @@ var io=new IntersectionObserver(function(es){
 document.querySelectorAll(".dossier,.stamp,.awards,.sec-head,.status-pill,.glitch-zone").forEach(function(el){io.observe(el);});
 })();
 </script>
+<style>
+/* cursor B: native cursor + forest-green ring, instant 1:1 */
+#cursorRing{position:fixed;left:0;top:0;width:34px;height:34px;box-sizing:border-box;border:1.5px solid #1E6B5A;border-radius:50%;background:rgba(30,107,90,.06);z-index:9999;pointer-events:none;opacity:0;transform-origin:50% 50%;transition:scale .16s ease,opacity .12s ease,background .16s ease,border-color .16s ease}
+#cursorRing.on{opacity:1}
+#cursorRing.hovering{scale:1.35;background:rgba(30,107,90,.10)}
+#cursorRing.down{scale:.8}
+#cursorRing.hovering.down{scale:1.05}
+@media(pointer:coarse){#cursorRing{display:none}}
+@media(prefers-reduced-motion:reduce){#cursorRing{transition:opacity .12s ease}}
+</style>
+<script>
+/* Native cursor stays visible; ring centred on pointer, synchronous, no lerp */
+(function(){
+"use strict";
+if(!matchMedia("(pointer:fine)").matches)return;
+var ring=document.createElement("div");ring.id="cursorRing";ring.setAttribute("aria-hidden","true");document.body.appendChild(ring);
+var lastTarget=null;
+addEventListener("pointermove",function(e){
+  if(e.pointerType&&e.pointerType!=="mouse")return;
+  ring.style.transform="translate3d("+e.clientX+"px,"+e.clientY+"px,0) translate(-50%,-50%)";
+  ring.classList.add("on");
+  if(e.target!==lastTarget){lastTarget=e.target;
+    var t=e.target.closest&&e.target.closest("a,button,.tools span,.ex-shot,.dossier-photo,.stamp,.awards span,.ev-chip,input,textarea,select,label,[role=button]");
+    ring.classList.toggle("hovering",!!t);}
+},{passive:true});
+addEventListener("pointerdown",function(e){if(!e.pointerType||e.pointerType==="mouse")ring.classList.add("down");},{passive:true});
+addEventListener("pointerup",function(){ring.classList.remove("down");},{passive:true});
+addEventListener("pointercancel",function(){ring.classList.remove("down");},{passive:true});
+document.documentElement.addEventListener("pointerleave",function(){ring.classList.remove("on","down","hovering");lastTarget=null;});
+addEventListener("blur",function(){ring.classList.remove("on","down","hovering");lastTarget=null;});
+})();
+</script>
 </body>
 </html>
