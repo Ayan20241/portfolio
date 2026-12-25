@@ -1333,7 +1333,7 @@ var CW=17, CH=22, W=0,H=0,cols=0,rows=0,cells=[],raf=0,last=0,clock=0,visible=fa
 var mouse={x:-9999,y:-9999,inside:false};
 function rnd(){return CHARS[(Math.random()*CHARS.length)|0];}
 function resize(){
-  var r=section.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,1.5);
+  var r=section.getBoundingClientRect(), dpr=1;
   W=Math.max(1,r.width); H=Math.max(1,r.height);
   canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -1366,6 +1366,7 @@ function draw(){
 }
 function frame(now){
   raf=0; if(!visible||document.hidden) return;
+  if(last&&now-last<33){raf=requestAnimationFrame(frame);return;}
   var dt=last?Math.min(0.05,(now-last)/1000):1/60; last=now; clock+=dt;
   var n=cells.length, i;
   /* rest scramble */
@@ -1465,7 +1466,7 @@ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 var hero=document.querySelector(".hero"), canvas=document.getElementById("particles");
 if(!hero||!canvas) return;
 var ctx=canvas.getContext("2d"); if(!ctx) return;
-var COLORS=["#000000","#000000","#262422"], COUNT=innerWidth<680?70:150;
+var COLORS=["#000000","#000000","#262422"], COUNT=innerWidth<680?45:90;
 var W=0,H=0,raf=0,last=0,clock=0,visible=false,pts=[],bursts=[];
 var mouse={x:0,y:0,inside:false}, par={x:0,y:0};
 function spawn(p,far){
@@ -1476,7 +1477,7 @@ function spawn(p,far){
   return p;
 }
 function resize(){
-  var r=hero.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,1.5);
+  var r=hero.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,1.25);
   W=Math.max(1,r.width); H=Math.max(1,r.height);
   canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -1499,8 +1500,8 @@ function draw(){
   ctx.lineWidth=1;
   for(i=0;i<proj.length;i++) for(j=i+1;j<proj.length;j++){
     var dx=proj[i].x-proj[j].x, dy=proj[i].y-proj[j].y, d2=dx*dx+dy*dy;
-    if(d2>240*240) continue;
-    var fade=1-Math.sqrt(d2)/240;
+    if(d2>190*190) continue;
+    var fade=1-Math.sqrt(d2)/190;
     ctx.strokeStyle="rgba(0,0,0,"+(fade*fade*0.24*Math.min(proj[i].a,proj[j].a)).toFixed(3)+")";
     ctx.beginPath(); ctx.moveTo(proj[i].x,proj[i].y); ctx.lineTo(proj[j].x,proj[j].y); ctx.stroke();
   }
@@ -1557,15 +1558,18 @@ function setup(id,mode){
   var c=document.createElement("canvas");c.className="sec-bg";c.setAttribute("aria-hidden","true");
   sec.insertBefore(c,sec.firstChild);
   var ctx=c.getContext("2d"),W=0,H=0,raf=0,visible=false,t=Math.random()*100;
-  var dpr=Math.min(devicePixelRatio||1,1.6);
+  var dpr=1;
   function size(){W=sec.clientWidth;H=sec.clientHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
-  size();addEventListener("resize",size);
+  size();var srz=0;addEventListener("resize",function(){clearTimeout(srz);srz=setTimeout(size,180);},{passive:true});
   var stars=[],threads=[],i;
-  for(i=0;i<95;i++)stars.push({a:Math.random()*6.28,r:60+Math.random()*Math.max(300,innerWidth*.42),s:.6+Math.random()*1.7,sp:(.04+Math.random()*.09)*(Math.random()<.5?-1:1),o:.25+Math.random()*.75});
-  for(i=0;i<36;i++)threads.push({x:Math.random(),y:Math.random(),len:115+Math.random()*265,sp:.45+Math.random()*1.25,o:.32+Math.random()*.5,ph:Math.random()*6.28});
-  function draw(){
+  for(i=0;i<60;i++)stars.push({a:Math.random()*6.28,r:60+Math.random()*Math.max(300,innerWidth*.42),s:.6+Math.random()*1.7,sp:(.04+Math.random()*.09)*(Math.random()<.5?-1:1),o:.25+Math.random()*.75});
+  for(i=0;i<24;i++)threads.push({x:Math.random(),y:Math.random(),len:115+Math.random()*265,sp:.45+Math.random()*1.25,o:.32+Math.random()*.5,ph:Math.random()*6.28});
+  var lastDraw=0;
+  function draw(now){
     raf=0;if(!visible||document.hidden)return;
-    t+=.013;ctx.clearRect(0,0,W,H);
+    if(now&&lastDraw&&now-lastDraw<33){raf=requestAnimationFrame(draw);return;}
+    lastDraw=now||0;
+    t+=.026;ctx.clearRect(0,0,W,H);
     if(mode==="orbits"){
       var cx=W*.82,cy=H*.16;
       [90,160,240,330,430].forEach(function(r,k){
@@ -1587,7 +1591,7 @@ function setup(id,mode){
       for(var k=0;k<11;k++){
         ctx.beginPath();
         var baseY=H*(.08+k*.085),amp=34+k*8,ph=t*(1.1+k*.08)+k*.9;
-        for(var x=0;x<=W;x+=14){
+        for(var x=0;x<=W;x+=22){
           var y=baseY+Math.sin(x*.004+ph)*amp+Math.sin(x*.011-ph*1.4)*amp*.28;
           x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
         }
