@@ -1167,26 +1167,7 @@ measureSecs(); onScroll();
   if(stamp)stamp.addEventListener("click",replay);
   if(stamp)stamp.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();replay();} });
 
-  var dossier=document.querySelector(".dossier");
-  if(dossier && !reduced){
-    var raf=null,dr=null;
-    function tilt(x,y){
-      var r=dr||(dr=dossier.getBoundingClientRect());
-      var px=(x-r.left)/r.width-.5, py=(y-r.top)/r.height-.5;
-      dossier.classList.add("tilting"); dossier.classList.remove("spring");
-      if(raf)cancelAnimationFrame(raf);
-      raf=requestAnimationFrame(function(){
-        dossier.style.transform="perspective(900px) rotateY("+(px*10)+"deg) rotateX("+(-py*8)+"deg) translateY(-4px)";
-      });
-    }
-    function spring(){ dr=null; dossier.classList.remove("tilting"); dossier.classList.add("spring"); dossier.style.transform=""; }
-    dossier.addEventListener("pointermove",function(e){ if(e.pointerType==="mouse"||e.buttons) tilt(e.clientX,e.clientY); });
-    dossier.addEventListener("pointerdown",function(e){ tilt(e.clientX,e.clientY); });
-    dossier.addEventListener("pointerup",spring);
-    dossier.addEventListener("pointerleave",spring);
-    dossier.addEventListener("pointercancel",spring);
-  }
-
+  /* dossier tilt removed for perf: static card */
 })();
 
 
@@ -1362,33 +1343,11 @@ if(window.__whenIntro)window.__whenIntro(function(){if(visible){resize();}});
 (function(){
 "use strict";
 if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-var fine=window.matchMedia("(pointer: fine)").matches;
-if(fine){
-  document.querySelectorAll(".cta").forEach(function(el){
-    var cr=null;
-    el.addEventListener("pointerenter",function(){cr=el.getBoundingClientRect();});
-    el.addEventListener("pointermove",function(e){
-      var r=cr||(cr=el.getBoundingClientRect());
-      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      el.style.transform="translate("+(x*14)+"px,"+(y*10-3)+"px) scale(1.03)";
-    });
-    el.addEventListener("pointerleave",function(){cr=null;el.style.transform="";});
-  });
-  document.querySelectorAll(".ex-shot").forEach(function(el){
-    var cr=null;
-    el.addEventListener("pointerenter",function(){cr=el.getBoundingClientRect();});
-    el.addEventListener("pointermove",function(e){
-      var r=cr||(cr=el.getBoundingClientRect());
-      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      el.style.transform="perspective(900px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg)";
-    });
-    el.addEventListener("pointerleave",function(){cr=null;el.style.transform="";});
-  });
-}
+/* magnetic CTAs + exhibit tilt removed for perf */
 /* stagger siblings that reveal together */
 document.querySelectorAll("section").forEach(function(sec){
   sec.querySelectorAll(".reveal").forEach(function(el,i){
-    el.style.transitionDelay=Math.min(i*90,450)+"ms";
+    el.style.transitionDelay=Math.min(i*40,160)+"ms";
   });
 });
 })();
