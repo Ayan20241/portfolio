@@ -2983,17 +2983,17 @@ else{img.addEventListener("load",start);img.addEventListener("error",function(){
    is the identity blend (invisible on light bg), so brackets/dot/label are
    #fff under exclusion — renders black on white, inverts over green/photo,
    which is the black-cursor look he picked. */
-.target-cursor{position:fixed;inset:0;z-index:2147483647;pointer-events:none;
-  mix-blend-mode:exclusion;opacity:0;--tc-color:#ffffff}
+.target-cursor{position:fixed;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none;
+  opacity:0;--tc-color:#000000}
 .target-cursor__corner{position:absolute;top:0;left:0;width:6px;height:6px;
   box-sizing:border-box;border:0 solid var(--tc-color);
-  border-top-width:1px;border-left-width:1px;transform-origin:0 0;will-change:transform}
+  border-top-width:1px;border-left-width:1px;transform-origin:0 0;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
 .target-cursor__dot{position:absolute;top:0;left:0;width:5px;height:5px;
-  border-radius:50%;background:var(--tc-color);will-change:transform}
+  border-radius:50%;background:var(--tc-color);box-shadow:0 0 0 1px #fff}
 .target-cursor__label{position:absolute;top:0;left:0;color:var(--tc-color);
   font-family:var(--mono,monospace);font-size:10px;font-weight:600;
   letter-spacing:.14em;text-transform:uppercase;line-height:1;white-space:nowrap;
-  opacity:0;will-change:transform,opacity}
+  opacity:0;text-shadow:0 0 3px #fff,0 0 3px #fff}
 @media(hover:hover) and (pointer:fine){
   html.tc-on,html.tc-on *{cursor:none!important}
 }
@@ -3044,12 +3044,7 @@ function labelFor(t){
 }
 function findTarget(x,y,el){
   var node=el||document.elementFromPoint(x,y);
-  var found=node&&node.closest?node.closest(SELECTOR):null;
-  if(found){
-    var r=found.getBoundingClientRect();
-    if(r.width<2||r.height<2)found=null;
-  }
-  return found;
+  return node&&node.closest?node.closest(SELECTOR):null;
 }
 function lockOn(next){
   if(next===target)return;
@@ -3099,10 +3094,8 @@ function frame(now){
     cx.x=goalX;cy.x=goalY;halfW.x=goalW;halfH.x=goalH;radius.x=goalR;
     if(locked)turn.x=quarter*QUARTER;
   }else{
-    var follow=locked?snapK:2200;
-    var followC=locked?snapC:2*Math.sqrt(2200);
-    spring(cx,goalX,follow,followC,dt);
-    spring(cy,goalY,follow,followC,dt);
+    if(locked){spring(cx,goalX,snapK,snapC,dt);spring(cy,goalY,snapK,snapC,dt);}
+    else{cx.x=pointer.x;cy.x=pointer.y;cx.v=cy.v=0;}
     spring(halfW,goalW,snapK,snapC,dt);
     spring(halfH,goalH,snapK,snapC,dt);
     spring(radius,goalR,snapK,2*snapW,dt);
@@ -3163,11 +3156,11 @@ addEventListener("pointermove",function(e){
   pointer.x=e.clientX;pointer.y=e.clientY;
   if(!pointer.inside){
     pointer.inside=true;
-    document.documentElement.classList.add("tc-on");
+    document.documentElement.classList.add("tc-on");root.style.opacity="1";presence.x=1;
   }
   drawDot();
   lockOn(findTarget(pointer.x,pointer.y,e.target));
-  wake();
+  if(!target){frame(performance.now());}else wake();
 },{passive:true});
 addEventListener("pointerdown",function(e){
   if(e.pointerType&&e.pointerType!=="mouse")return;
@@ -3176,10 +3169,11 @@ addEventListener("pointerdown",function(e){
 addEventListener("pointerup",function(){
   pointer.pressed=false;wake();
 },{passive:true});
+var scrollQueued=false;
 addEventListener("scroll",function(){
-  if(!pointer.inside)return;
-  lockOn(findTarget(pointer.x,pointer.y));
-  wake();
+  if(!pointer.inside||scrollQueued)return;scrollQueued=true;
+  requestAnimationFrame(function(){scrollQueued=false;
+    if(pointer.inside){lockOn(findTarget(pointer.x,pointer.y));wake();}});
 },{passive:true,capture:true});
 function leave(){
   pointer.inside=false;pointer.pressed=false;lockOn(null);
