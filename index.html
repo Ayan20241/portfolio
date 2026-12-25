@@ -2480,23 +2480,5 @@ var io=new IntersectionObserver(function(es){
 document.querySelectorAll(".dossier,.stamp,.awards,.sec-head,.status-pill,.glitch-zone").forEach(function(el){io.observe(el);});
 })();
 </script>
-<style>
-/* equal-size chips on phone only (<=768px); desktop unchanged */
-@media(max-width:768px){
-  .spec-row .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;line-height:1.15}
-  .spec-row .tools span{display:flex;align-items:center;justify-content:center;height:46px;margin:0;
-    padding:5px 4px;box-sizing:border-box;text-align:center;white-space:normal;overflow-wrap:break-word;
-    border-radius:999px;font-size:10.5px}
-  .stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;line-height:1.15}
-  .stack span{display:flex;align-items:center;justify-content:center;height:44px;min-height:44px;margin:0;
-    padding:5px 4px;box-sizing:border-box;text-align:center;white-space:normal;overflow-wrap:break-word;border-radius:999px}
-  .log .tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;line-height:1.15}
-  .log .tags span{display:flex;align-items:center;justify-content:center;height:42px;margin:0;padding:5px 4px;
-    box-sizing:border-box;text-align:center;white-space:normal;overflow-wrap:break-word;border-radius:999px}
-  .awards{display:grid;grid-template-columns:1fr;gap:8px}
-  .awards span{display:flex;align-items:center;justify-content:center;height:56px;min-height:56px;padding:8px 12px;
-    box-sizing:border-box;text-align:center;line-height:1.35;border-radius:999px}
-}
-</style>
 </body>
 </html>
