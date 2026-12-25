@@ -2238,6 +2238,18 @@ section{padding:112px 0 36px;scroll-margin-top:96px}
 .glitch-zone .foot-links{margin-top:22px}
 @media(max-width:680px){.glitch-zone .foot-nav{margin-top:44px;gap:8px}.foot-nav a{min-height:44px;padding:9px 13px;font-size:10px}}
 </style>
+<style>
+/* subtle forest-green gradient wash + grain at section edges */
+.hero,section{background-image:
+  radial-gradient(rgba(18,59,54,.028) 1px,transparent 1.15px),
+  linear-gradient(180deg,rgba(228,238,234,.62) 0,rgba(228,238,234,0) 190px,rgba(228,238,234,0) calc(100% - 170px),rgba(228,238,234,.5) 100%);
+  background-size:22px 22px,100% 100%}
+#notes{background-image:none}
+@media(max-width:680px){.hero,section{background-image:
+  radial-gradient(rgba(18,59,54,.022) 1px,transparent 1.15px),
+  linear-gradient(180deg,rgba(228,238,234,.5) 0,rgba(228,238,234,0) 130px,rgba(228,238,234,0) calc(100% - 110px),rgba(228,238,234,.42) 100%);
+  background-size:20px 20px,100% 100%}#notes{background-image:none}}
+</style>
 <script>
 /* navbar mobile menu */
 (function(){
