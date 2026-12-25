@@ -521,7 +521,7 @@ html.intro-pending h1.claim{visibility:hidden}
 <header id="topnav">
   <div class="nav-inner">
     <a class="nav-brand" href="#top" aria-label="Ayan Ansari — back to top">
-      <img src="profile-small.jpg" alt="" class="nav-avatar">
+      <img src="profile-small.jpg" alt="" class="nav-avatar" decoding="async">
       <span class="nav-name">Ayan Ansari</span>
     </a>
     <nav class="nav-links" aria-label="Sections"><span class="nav-pill" aria-hidden="true"></span>
@@ -569,7 +569,7 @@ html.intro-pending h1.claim{visibility:hidden}
     </div>
 
     <aside class="dossier" aria-label="About me">
-      <figure class="dossier-photo" tabindex="0" role="button" aria-label="View portrait of Ayan Ansari full size" title="Click to enlarge" data-full="profile.jpg" data-cap="Ayan Ansari · Mumbai, India"><img src="profile.jpg" alt="Portrait of Ayan Ansari"><figcaption>Click to enlarge</figcaption></figure>
+      <figure class="dossier-photo" tabindex="0" role="button" aria-label="View portrait of Ayan Ansari full size" title="Click to enlarge" data-full="profile.jpg" data-cap="Ayan Ansari · Mumbai, India"><img src="profile.jpg" alt="Portrait of Ayan Ansari" fetchpriority="high" decoding="async"><figcaption>Click to enlarge</figcaption></figure>
       <table>
         <tr><td>Education</td><td>B.Tech CSE, CSMU Panvel · Diploma in Computer Engg, 82.29%</td></tr>
         <tr><td>Into</td><td>AI agents, RAG, full stack apps</td></tr>
@@ -687,7 +687,7 @@ html.intro-pending h1.claim{visibility:hidden}
   <article class="exhibit reveal" id="ex-a">
     <div class="ex-top"><span class="ex-id">Project 01</span><span>Self-Verifying Multi-Agent Research Analyst</span><span class="ex-verdict">Live</span></div>
     <div class="ex-body">
-      <figure class="ex-shot" tabindex="0" role="button" aria-label="View QuadAgent landing page screenshot full size" data-full="quadagent.jpg" data-cap="QuadAgent"><span class="shot-frame" style="display:block"><img src="quadagent.jpg" alt="QuadAgent landing page screenshot" loading="lazy" width="1400" height="745"></span><figcaption><span>QuadAgent</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
+      <figure class="ex-shot" tabindex="0" role="button" aria-label="View QuadAgent landing page screenshot full size" data-full="quadagent.jpg" data-cap="QuadAgent"><span class="shot-frame" style="display:block"><img src="quadagent.jpg" alt="QuadAgent landing page screenshot" loading="lazy" decoding="async" width="1400" height="745"></span><figcaption><span>QuadAgent</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
       <div class="ex-info">
         <h3>QuadAgent — research that <em>checks itself</em></h3>
         <p class="ex-claim">Chatbots make up citations all the time. So I built one that can't: four agents — <b>planner, retriever, writer, critic</b> — and every claim has to quote its source and survive the critic before you see it.</p>
@@ -703,7 +703,7 @@ html.intro-pending h1.claim{visibility:hidden}
   <article class="exhibit reveal" id="ex-b">
     <div class="ex-top"><span class="ex-id">Project 02</span><span>Hyperlocal Event Discovery &amp; Community Platform</span><span class="ex-verdict">Live</span></div>
     <div class="ex-body">
-      <figure class="ex-shot" tabindex="0" role="button" aria-label="View Locora landing page screenshot full size" data-full="locora.jpg" data-cap="Locora"><span class="shot-frame" style="display:block"><img src="locora.jpg" alt="Locora landing page screenshot" loading="lazy" width="1400" height="746"></span><figcaption><span>Locora</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
+      <figure class="ex-shot" tabindex="0" role="button" aria-label="View Locora landing page screenshot full size" data-full="locora.jpg" data-cap="Locora"><span class="shot-frame" style="display:block"><img src="locora.jpg" alt="Locora landing page screenshot" loading="lazy" decoding="async" width="1400" height="746"></span><figcaption><span>Locora</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
       <div class="ex-info">
         <h3>Locora — events in your <em>neighbourhood</em></h3>
         <p class="ex-claim">Finding good local events is messy. Locora recommends events near you, lets you book and pay with Razorpay, chat with people, and gives organisers a proper dashboard.</p>
@@ -719,7 +719,7 @@ html.intro-pending h1.claim{visibility:hidden}
   <article class="exhibit reveal" id="ex-c">
     <div class="ex-top"><span class="ex-id">Project 03</span><span>AI trip planner</span><span class="ex-verdict">Live</span></div>
     <div class="ex-body">
-      <figure class="ex-shot" tabindex="0" role="button" aria-label="View TourFlow AI landing page screenshot full size" data-full="tourflow.jpg" data-cap="TourFlow AI"><span class="shot-frame" style="display:block"><img src="tourflow.jpg" alt="TourFlow AI landing page screenshot" loading="lazy" width="1400" height="719"></span><figcaption><span>TourFlow AI</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
+      <figure class="ex-shot" tabindex="0" role="button" aria-label="View TourFlow AI landing page screenshot full size" data-full="tourflow.jpg" data-cap="TourFlow AI"><span class="shot-frame" style="display:block"><img src="tourflow.jpg" alt="TourFlow AI landing page screenshot" loading="lazy" decoding="async" width="1400" height="719"></span><figcaption><span>TourFlow AI</span><span class="hint">Hover / tap — full view</span></figcaption></figure>
       <div class="ex-info">
         <h3>TourFlow AI — trips planned <em>by persona</em></h3>
         <p class="ex-claim">Planning a trip usually means 40 open tabs. TourFlow asks what kind of traveller you are and builds a day-by-day plan inside your budget.</p>
@@ -2462,5 +2462,23 @@ if(window.__moveNavPill)window.__moveNavPill();
 }
 @media(prefers-reduced-motion:reduce){.nav-inner::after{animation:none}#topnav{transition:none}}
 </style>
+<style>
+/* perf: cursor scales via transform, no width/height layout; trim will-change */
+#sqCursor{transition:transform .14s ease,background .14s,border-radius .14s}
+#sqCursor.hovering{width:11px;height:11px;scale:2.6}
+#sqCursor.down{scale:.7}
+.dossier,.shot-frame img{will-change:auto}
+.anim-paused,.anim-paused *{animation-play-state:paused!important}
+</style>
+<script>
+/* perf: pause infinite CSS animations while offscreen */
+(function(){"use strict";
+if(!("IntersectionObserver" in window))return;
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){e.target.classList.toggle("anim-paused",!e.isIntersecting);});
+},{rootMargin:"80px"});
+document.querySelectorAll(".dossier,.stamp,.awards,.sec-head,.status-pill,.glitch-zone").forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>
