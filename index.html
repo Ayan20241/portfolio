@@ -2469,10 +2469,10 @@ document.querySelectorAll(".dossier,.stamp,.awards,.sec-head,.status-pill,.glitc
   .exhibit,.scroll-stack-card,.dossier,.log,.counters{border-radius:20px!important}
 }
 /* chips, buttons, pills: one pill family, one hover */
-.tools span,.stack span,.tags span,.awards span,.ev-chip{
+.spec-row .tools span,.tools span,.stack span,.tags span,.awards span,.ev-chip{
   border:1px solid var(--chip-border)!important;border-radius:999px!important;
   background:var(--accent-tint)!important;color:var(--accent-deep)!important;
-  transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s!important;
+  transition:transform .25s cubic-bezier(.2,1,.3,1)!important;
 }
 .tools span:hover,.stack span:hover,.tags span:hover,.awards span:hover,.ev-chip:hover{
   background:var(--accent-deep)!important;color:#fff!important;border-color:var(--accent-deep)!important;
