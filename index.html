@@ -2975,7 +2975,7 @@ if(window.__whenIntro)window.__whenIntro(arm);else arm();
 (function(){"use strict";
 if(!matchMedia("(hover: hover) and (pointer: fine)").matches)return;
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-var SIZE=21,CORNER=6,PADDING=13,SPIN=reduce?0:4.2,HOVER=0.2;
+var SIZE=21,CORNER=6,PADDING=13,SPIN=0,HOVER=0.2; /* static brackets, instant tracking only */
 var SELECTOR="a,button,.tools span,.stack span,.tags span,.awards span,"+
   ".ex-shot,.dossier-photo,.exhibit,.spec-row,.counter,.stamp";
 var ANGLES=[0,90,180,270],QUARTER=Math.PI/2;
