@@ -2480,5 +2480,16 @@ var io=new IntersectionObserver(function(es){
 document.querySelectorAll(".dossier,.stamp,.awards,.sec-head,.status-pill,.glitch-zone").forEach(function(el){io.observe(el);});
 })();
 </script>
+<style>
+/* equal-size skill chips: uniform 3-column grid, fixed height */
+.spec-row .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;line-height:1.15}
+.spec-row .tools span{display:flex;align-items:center;justify-content:center;height:46px;margin:0;
+  padding:6px 8px;box-sizing:border-box;text-align:center;white-space:normal;overflow-wrap:break-word;
+  border-radius:999px;font-size:11.5px}
+@media(max-width:680px){
+  .spec-row .tools{gap:7px}
+  .spec-row .tools span{height:46px;padding:5px 4px;font-size:10.5px}
+}
+</style>
 </body>
 </html>
